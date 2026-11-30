@@ -125,7 +125,9 @@ lazy val it = project
   .settings(
     publish / skip := true
   )
-  .settings(scalaVersion := currentScalaVersion)
+  .settings(Test / Keys.fork := true,
+    scalaVersion := currentScalaVersion,
+    Test / javaOptions += "-Dlogger.resource=logback-test.xml")
   .settings(majorVersion := 1)
   .settings(
     testForkedParallel := true

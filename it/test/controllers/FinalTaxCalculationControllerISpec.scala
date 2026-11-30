@@ -17,7 +17,7 @@
 package controllers
 
 import enums.{MTDIndividual, MTDSupportingAgent, MTDUserRole}
-import helpers.servicemocks.{MTDIndividualAuthStub, IncomeTaxCalculationStub}
+import helpers.servicemocks.{FeatureSwitchStub, MTDIndividualAuthStub, IncomeTaxCalculationStub}
 import models.liabilitycalculation.LiabilityCalculationError
 import helpers.GetInsourceDetailsStub
 import play.api.http.Status.{INTERNAL_SERVER_ERROR, NOT_FOUND, OK, SEE_OTHER}
@@ -271,11 +271,13 @@ class FinalTaxCalculationControllerISpec extends ControllerISpecHelper {
             "render the error page" when {
               if (mtdUserRole == MTDIndividual) {
                 "there is no name provided in the auth" in {
+                  FeatureSwitchStub.stubGetFeatureSwitches()
                   MTDIndividualAuthStub.stubAuthorisedWithNoName()
                   GetInsourceDetailsStub.stubGetIncomeSourceDetailsResponse(testMtditid)(OK, multipleBusinessesAndPropertyResponseWoMigration)
                   calculationStub()
 
                   val res = buildPOSTMTDPostClient(path, additionalCookies, Map.empty).futureValue
+                  IncomeTaxCalculationStub.verifyGetCalculationResponse(testNino, testYear)
                   res.status shouldBe INTERNAL_SERVER_ERROR
                 }
               }

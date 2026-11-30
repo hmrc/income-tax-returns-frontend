@@ -573,6 +573,8 @@ class TaxYearSummaryControllerISpec extends TaxSummaryISpecHelper {
 
                   stubAuthorised(mtdUserRole)
                   GetInsourceDetailsStub.stubGetIncomeSourceDetailsResponse(testMtditid)(OK, singleBusinessResponseWoMigration)
+                  FinancialDetailsStub.stubGetFinancialDetailsByDateRange(testNino)(NOT_FOUND, Json.obj())
+                  FinancialDetailsStub.stubGetFinancialDetailsByDateRange(testNino, "2022-04-06", "2023-04-05")(NOT_FOUND, Json.obj())
                   IncomeTaxCalculationStub.stubGetCalculationResponseWithFlagResponse(testNino, "2018", "LATEST")(OK, liabilityCalculationModelSuccessful)
                   ObligationsStub.stubGetAllObligations(
                     nino = testNino,
@@ -738,6 +740,7 @@ class TaxYearSummaryControllerISpec extends TaxSummaryISpecHelper {
                   CalculationListStub.stubGetCalculationList(testNino, "22-23")(successResponseNonCrystallised.toString)
                   FinancialDetailsStub.stubGetFinancialDetailsByDateRange(testNino, s"${testYear2023 - 1}-04-06", s"$testYear2023-04-05")(OK,
                     testValidFinancialDetailsModelReviewAndReconcileDebitsJson(2000, 2000, testYear2023.toString, futureDate.toString))
+                  ObligationsStub.stubGetAllObligations(testNino, LocalDate.of(2022, 4, 6), LocalDate.of(2023, 4, 5), ObligationsModel(Seq.empty))
 
                   val res = buildGETMTDClient(path, additionalCookies).futureValue
 
@@ -769,6 +772,7 @@ class TaxYearSummaryControllerISpec extends TaxSummaryISpecHelper {
                   CalculationListStub.stubGetCalculationList(testNino, "22-23")(successResponseNonCrystallised.toString)
                   FinancialDetailsStub.stubGetFinancialDetailsByDateRange(testNino, s"${testYear2023 - 1}-04-06", s"$testYear2023-04-05")(OK,
                     testValidFinancialDetailsModelJson(2000, 2000, testYear2023.toString, testDate.toString))
+                  ObligationsStub.stubGetAllObligations(testNino, LocalDate.of(2022, 4, 6), LocalDate.of(2023, 4, 5), ObligationsModel(Seq.empty))
 
                   val res = buildGETMTDClient(path, additionalCookies).futureValue
 
@@ -785,6 +789,7 @@ class TaxYearSummaryControllerISpec extends TaxSummaryISpecHelper {
                   IncomeTaxCalculationStub.stubGetCalculationResponseWithFlagResponse(testNino, getCurrentTaxYearEnd.getYear.toString, "LATEST")(status = OK, body = liabilityCalculationModelDeductionsMinimal)
                   CalculationListStub.stubGetCalculationList(testNino, "22-23")(successResponseNonCrystallised.toString)
                   FinancialDetailsStub.stubGetFinancialDetailsByDateRange(testNino, s"${testYear2023 - 1}-04-06", s"$testYear2023-04-05")(OK, testEmptyFinancialDetailsModelJson)
+                  ObligationsStub.stubGetAllObligations(testNino, LocalDate.of(2022, 4, 6), LocalDate.of(2023, 4, 5), ObligationsModel(Seq.empty))
 
                   val res = buildGETMTDClient(path, additionalCookies).futureValue
 
@@ -820,6 +825,8 @@ class TaxYearSummaryControllerISpec extends TaxSummaryISpecHelper {
 
                 stubAuthorised(mtdUserRole)
                 GetInsourceDetailsStub.stubGetIncomeSourceDetailsResponse(testMtditid)(OK, singleBusinessResponseWoMigration)
+                FinancialDetailsStub.stubGetFinancialDetailsByDateRange(testNino)(NOT_FOUND, Json.obj())
+                FinancialDetailsStub.stubGetFinancialDetailsByDateRange(testNino, "2022-04-06", "2023-04-05")(NOT_FOUND, Json.obj())
                 IncomeTaxCalculationStub.stubGetCalculationErrorResponseWithFlag(testNino, "2018", "LATEST")(INTERNAL_SERVER_ERROR, LiabilityCalculationError(INTERNAL_SERVER_ERROR, "error"))
                 ObligationsStub.stubGetAllObligations(
                   nino = testNino,
@@ -858,8 +865,8 @@ class TaxYearSummaryControllerISpec extends TaxSummaryISpecHelper {
                 GetInsourceDetailsStub.stubGetIncomeSourceDetailsResponse(testMtditid)(OK, singleBusinessResponseWoMigration)
                 FinancialDetailsStub.stubGetFinancialDetailsByDateRange(
                   nino = testNino,
-                  from = getCurrentTaxYearEnd.minusYears(1).plusDays(1).toString,
-                  to = getCurrentTaxYearEnd.toString
+                  from = LocalDate.of(2017, 4, 6).toString,
+                  to = LocalDate.of(2018, 4, 5).toString
                 )(
                   status = OK,
                   response = Json.toJson(codingOutPartiallyCollected)
@@ -873,6 +880,7 @@ class TaxYearSummaryControllerISpec extends TaxSummaryISpecHelper {
                 GetInsourceDetailsStub.verifyGetIncomeSourceDetails(testMtditid)
                 FinancialDetailsStub.verifyGetFinancialDetailsByDateRange(testNino, LocalDate.of(2017, 4, 6).toString,
                   LocalDate.of(2018, 4, 5).toString)
+                ObligationsStub.verifyGetAllObligations(testNino, LocalDate.of(2017, 4, 6), LocalDate.of(2018, 4, 5))
 
                 res should have(
                   httpStatus(INTERNAL_SERVER_ERROR)
@@ -892,6 +900,7 @@ class TaxYearSummaryControllerISpec extends TaxSummaryISpecHelper {
                   status = OK,
                   response = Json.toJson(codingOutPartiallyCollected)
                 )
+                FinancialDetailsStub.stubGetFinancialDetailsByDateRange(testNino, "2022-04-06", "2023-04-05")(NOT_FOUND, Json.obj())
                 ObligationsStub.stubGetAllObligations(
                   nino = testNino,
                   fromDate = LocalDate.of(2017, 4, 6),
