@@ -31,7 +31,7 @@ import models.audit.TaxDueResponseAuditModel
 import models.liabilitycalculation.viewmodels.TaxDueSummaryViewModel
 
 import java.time.LocalDate
-import helpers.GetInsourceDetailsStub
+import helpers.{GetInsourceDetailsStub, ObligationsStub}
 
 class TaxDueSummaryControllerISpec extends ControllerISpecHelper {
 
@@ -78,6 +78,7 @@ class TaxDueSummaryControllerISpec extends ControllerISpecHelper {
 
                 stubAuthorised(mtdUserRole)
                 GetInsourceDetailsStub.stubGetIncomeSourceDetailsResponse(testMtditid)(OK, businessAndPropertyResponseWoMigration)
+                ObligationsStub.stubGetAllObligations(testNino, LocalDate.of(2017, 4, 6), LocalDate.of(2018, 4, 5), testObligationsModel)
                 IncomeTaxCalculationStub.stubGetCalculationResponseWithFlagResponse(testNino, testYear, "LATEST")(
                   status = OK,
                   body = liabilityCalculationModelSuccessful
@@ -102,6 +103,7 @@ class TaxDueSummaryControllerISpec extends ControllerISpecHelper {
               "has just Gift Aid Additional charges" in {
                 stubAuthorised(mtdUserRole)
                 GetInsourceDetailsStub.stubGetIncomeSourceDetailsResponse(testMtditid)(OK, businessAndPropertyResponseWoMigration)
+                ObligationsStub.stubGetAllObligations(testNino, LocalDate.of(2017, 4, 6), LocalDate.of(2018, 4, 5), ObligationsModel(Seq.empty))
                 IncomeTaxCalculationStub.stubGetCalculationResponseWithFlagResponse(testNino, testYear, "LATEST")(
                   status = OK,
                   body = liabilityCalculationGiftAid
@@ -122,6 +124,7 @@ class TaxDueSummaryControllerISpec extends ControllerISpecHelper {
               "has just Pension Lump Sum Additional charges" in {
                 stubAuthorised(mtdUserRole)
                 GetInsourceDetailsStub.stubGetIncomeSourceDetailsResponse(testMtditid)(OK, businessAndPropertyResponseWoMigration)
+                ObligationsStub.stubGetAllObligations(testNino, LocalDate.of(2017, 4, 6), LocalDate.of(2018, 4, 5), ObligationsModel(Seq.empty))
 
                 IncomeTaxCalculationStub.stubGetCalculationResponseWithFlagResponse(testNino, testYear, "LATEST")(
                   status = OK,
@@ -143,6 +146,7 @@ class TaxDueSummaryControllerISpec extends ControllerISpecHelper {
               "has just Pension Savings Additional charges" in {
                 stubAuthorised(mtdUserRole)
                 GetInsourceDetailsStub.stubGetIncomeSourceDetailsResponse(testMtditid)(OK, businessAndPropertyResponseWoMigration)
+                ObligationsStub.stubGetAllObligations(testNino, LocalDate.of(2017, 4, 6), LocalDate.of(2018, 4, 5), ObligationsModel(Seq.empty))
                 IncomeTaxCalculationStub.stubGetCalculationResponseWithFlagResponse(testNino, testYear, "LATEST")(
                   status = OK,
                   body = liabilityCalculationPensionSavings
@@ -163,6 +167,7 @@ class TaxDueSummaryControllerISpec extends ControllerISpecHelper {
               "uses minimal calculation with no Additional Charges" in {
                 stubAuthorised(mtdUserRole)
                 GetInsourceDetailsStub.stubGetIncomeSourceDetailsResponse(testMtditid)(OK, businessAndPropertyResponseWoMigration)
+                ObligationsStub.stubGetAllObligations(testNino, LocalDate.of(2017, 4, 6), LocalDate.of(2018, 4, 5), ObligationsModel(Seq.empty))
                 IncomeTaxCalculationStub.stubGetCalculationResponseWithFlagResponse(testNino, testYear, "LATEST")(
                   status = OK,
                   body = liabilityCalculationMinimal
@@ -187,6 +192,7 @@ class TaxDueSummaryControllerISpec extends ControllerISpecHelper {
                 "the flag is missing from the calc data" in {
                   stubAuthorised(mtdUserRole)
                   GetInsourceDetailsStub.stubGetIncomeSourceDetailsResponse(testMtditid)(OK, businessAndPropertyResponseWoMigration)
+                  ObligationsStub.stubGetAllObligations(testNino, LocalDate.of(2017, 4, 6), LocalDate.of(2018, 4, 5), ObligationsModel(Seq.empty))
                   IncomeTaxCalculationStub.stubGetCalculationResponseWithFlagResponse(testNino, testYear, "LATEST")(
                     status = OK,
                     body = liabilityCalculationNonVoluntaryClass2Nic
@@ -209,6 +215,7 @@ class TaxDueSummaryControllerISpec extends ControllerISpecHelper {
                 "the flag is returned in the calc data" in {
                   stubAuthorised(mtdUserRole)
                   GetInsourceDetailsStub.stubGetIncomeSourceDetailsResponse(testMtditid)(OK, businessAndPropertyResponseWoMigration)
+                  ObligationsStub.stubGetAllObligations(testNino, LocalDate.of(2017, 4, 6), LocalDate.of(2018, 4, 5), ObligationsModel(Seq.empty))
                   IncomeTaxCalculationStub.stubGetCalculationResponseWithFlagResponse(testNino, testYear, "LATEST")(
                     status = OK,
                     body = liabilityCalculationVoluntaryClass2Nic
