@@ -16,6 +16,7 @@
 
 package models
 
+import models.incomeSourceDetails.TaxYear
 import play.api.i18n.Messages
 
 case class ProofOfYourIncomeCardViewModel(taxYearStart: Int,
@@ -26,7 +27,8 @@ case class ProofOfYourIncomeCardViewModel(taxYearStart: Int,
 
   val calculationTypeIsValid: Boolean = ("DF", "CA", "IF", "IA", "CR", "AM", "IC").toList.contains(calculationType)
   val itsCurrentTaxYear: Boolean = taxYearStart == currentYear
-
+  val taxYear = TaxYear(taxYearStart, taxYearStart+1).formatAsShortYearRange
+  
   def getCardHeader()(implicit messages: Messages): String = {
     if (!isLegacy) {
       if(itsCurrentTaxYear) {

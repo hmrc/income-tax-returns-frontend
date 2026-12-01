@@ -95,3 +95,6 @@ GET         /agents/:taxYear/forecast-tax-calculation                     contro
 
 GET         /mortgage-evidence/proof-of-income                            controllers.ProofOfYourIncomeController.show(origin: Option[String] ?= None)
 GET         /agents/mortgage-evidence/proof-of-income                     controllers.ProofOfYourIncomeController.showAgent()
+
+GET         /:taxYear/mortgage-evidence/proof-of-income/calculation/:calculationId          controllers.ProofOfYourIncomeCalculationController.show(taxYear: String, calculationId: String)
+GET         /agents/:taxYear/mortgage-evidence/proof-of-income/calculation/:calculationId   controllers.ProofOfYourIncomeCalculationController.showAgent(taxYear: String, calculationId: String)

@@ -390,6 +390,9 @@ newHome.overview.tax-year.proofOfIncome.card.taxYearOverviewValue.notAvailable =
 newHome.overview.tax-year.proofOfIncome.card.sa302value.legacy  = Tax years before using Making Tax Digital for Income Tax
 newHome.overview.tax-year.proofOfIncome.card.sa302value.action   = View
 
+proof-of-your-income.calculation.page.title                     = View your calculation
+proof-of-your-income.calculation.title                          = View your calculation
+
 ### Help Tab
 new.home.help.heading                                           = Making Tax Digital
 new.home.help.openInNewTab                                      = All links open in new tab.
