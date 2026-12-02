@@ -3760,19 +3760,19 @@ triggered-migration.completeSteps.ul.li2                                        
 triggered-migration.completeSteps.ul.li3                                                   = anfon eich diweddariad chwarterol mwyaf diweddar
 
 # PDF keys
-label.alt.hmrc_logo=HMRC logo
-label.hm_revenue_and_customs=HM Revenue and Customs
-label.hm_revenue_customs_ni_print.revenue=HM Revenue
-label.hm_revenue_customs_ni_print.customs=&amp; Customs
-label.hm_revenue_customs_ni_print.revenue.pdf=HM Revenue
-label.hm_revenue_customs_ni_print.customs.pdf=& Customs
+label.alt.hmrc_logo=HMRC logo Welsh
+label.hm_revenue_and_customs=HM Revenue and Customs Welsh
+label.hm_revenue_customs_ni_print.revenue=HM Revenue Welsh
+label.hm_revenue_customs_ni_print.customs=&amp; Customs Welsh
+label.hm_revenue_customs_ni_print.revenue.pdf=HM Revenue Welsh
+label.hm_revenue_customs_ni_print.customs.pdf=& Customs Welsh
 
 label.your_tax_calculation_letter=Your tax calculation letter Welsh
-label.your_tax_calculation_letter.returnStatus =Your tax return is {0}
-label.your_tax_calculation_letter.nameLine = {0} tax return: {1} to {2}
-label.your_tax_calculation_letter.h1 = View your calculation
-label.your_tax_calculation_letter.warning = You need to complete and submit your tax return before you can use this as proof of your income
-label.your_tax_calculation_letter.IncomeReceived.h2 = Income received (before tax taken off)
-label.hmrc_date = HMRC {0}
+label.your_tax_calculation_letter.returnStatus =Your tax return is {0} Welsh
+label.your_tax_calculation_letter.nameLine = {0} tax return: {1} to {2} Welsh
+label.your_tax_calculation_letter.h1 = View your calculation Welsh
+label.your_tax_calculation_letter.warning = You need to complete and submit your tax return before you can use this as proof of your income Welsh
+label.your_tax_calculation_letter.IncomeReceived.h2 = Income received (before tax taken off) Welsh
+label.hmrc_date = HMRC Welsh {0}
 label.unique.taxpayer.reference                                  = Unique Taxpayer Reference (Welsh) (UTR): {0}
 label.self-assessment.heading                              = Self Assessment Welsh
