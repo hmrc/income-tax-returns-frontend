@@ -39,7 +39,7 @@ class IncomeTaxCalculationConnector @Inject()(http: HttpClientV2, config: Fronte
     s"$baseUrl/income-tax-calculation/income-tax/nino/$nino/calc-id/$calcId/calculation-details"
 
   def getCalculationsFinalisationSummaryUrl(taxYear: String, taxableEntityId: String, calculationId: String) =
-    s"$baseUrl/calculations-finalisation-summary/taxYear/$taxYear/taxableEntityId/$taxableEntityId/calculationId/$calculationId"
+    s"$baseUrl/income-tax-calculation/calculations-finalisation-summary/taxYear/$taxYear/taxableEntityId/$taxableEntityId/calculationId/$calculationId"
 
   def isErrorLevelStatus(status: Int): Boolean =
     status >= 500 && (status != SERVICE_UNAVAILABLE && status != BAD_GATEWAY)

@@ -20,7 +20,8 @@ import auth.{AuthActions, MtdItUser}
 import config.{FrontendAppConfig, ItvcErrorHandler}
 import config.featureswitch.FeatureSwitching
 import models.admin.MortgageEvidence
-import models.liabilitycalculation.sa302.{TaxLiabilitySummaryDataSA302Error, TaxLiabilitySummaryDataSA302Model}
+import models.liabilitycalculation.sa302.{Data, TaxLiabilitySummaryDataSA302Error, TaxLiabilitySummaryDataSA302Model}
+import models.liabilitycalculation.viewmodels.{IncomeReceivedViewModel, ProofOfYourIncomeCalculationViewModel}
 import play.api.Logging
 import play.api.i18n.I18nSupport
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Result}
@@ -64,9 +65,21 @@ class ProofOfYourIncomeCalculationController @Inject()(authActions: AuthActions,
   def handleRequest(backUrl: String, isAgent: Boolean, mtditid: String, taxYear: String,
                     taxableEntityId: String, calculationId: String)
                    (implicit user: MtdItUser[_], hc: HeaderCarrier, ec: ExecutionContext): Future[Result] = {
-    calculationService.getCalculationsFinalisationSummaryResponse(mtditid, taxYear, taxableEntityId, calculationId) match {
-      case taxLiabilitySummaryDataSA302Model: TaxLiabilitySummaryDataSA302Model => Future.successful(Ok(view(Some(backUrl), isAgent)))
-      case taxLiabilitySummaryDataSA302Error: TaxLiabilitySummaryDataSA302Error => Future.successful(itvcErrorHandler.showInternalServerError())
+    calculationService.getCalculationsFinalisationSummaryResponse(mtditid, taxYear, taxableEntityId, calculationId).map {
+      case successModel: TaxLiabilitySummaryDataSA302Model => {
+        val taxYearStart = "20" + taxYear.take(2)
+        val taxYearEnd = "20" + taxYear.takeRight(2)
+        val viewModel = ProofOfYourIncomeCalculationViewModel(successModel.metadata.map(_.calculationType.name), user.userName, taxYearStart, taxYearEnd, assembleIncomeReceivedViewModel(successModel.data))
+        Ok(view(Some(backUrl), isAgent, viewModel))
+      }
+      case _: TaxLiabilitySummaryDataSA302Error => itvcErrorHandler.showInternalServerError()
     }
+  }
+
+  private def assembleIncomeReceivedViewModel(data: Option[Data]): IncomeReceivedViewModel = {
+     data match {
+       case None => IncomeReceivedViewModel.empty
+       case Some(record) => IncomeReceivedViewModel(record)
+     }
   }
 }

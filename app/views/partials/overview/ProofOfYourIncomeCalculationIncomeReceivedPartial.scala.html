@@ -1,0 +1,101 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import views.html.layouts.unifiedLayout
+@import implicits.ImplicitCurrencyFormatter._
+@import views.html.components._
+@import uk.gov.hmrc.govukfrontend.views.html.components._
+@import models.liabilitycalculation.viewmodels.IncomeReceivedViewModel
+
+@this(
+    mainTemplate: unifiedLayout,
+    govukTable: GovukTable
+
+)
+
+@(viewModel: IncomeReceivedViewModel)(implicit messages: Messages)
+
+@getMessage(message: String) = @{
+    messages(s"proof-of-your-income.calculation.table.$message")
+}
+@incomeReceivedTableHeading = @{
+    Some(Seq(
+        HeadCell(
+            content = Text(""),
+        ),
+        HeadCell(
+            content = Text(messages("taxCal_breakdown.table.amount")),
+            classes = "govuk-table__cell--numeric bold"
+        )
+    ))
+}
+@incomeReceivedTableRows = @{
+Seq(
+    Seq(
+            TableRow(
+                content = Text(getMessage("payFromAllEmployments")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.payFromAllEmployments.getOrElse(BigDecimal(0)).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("benefitsAndExpensesReceived")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.benefitsAndExpensesReceived.getOrElse(BigDecimal(0)).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+     Seq(
+            TableRow(
+                content = Text(getMessage("allowableExpenses")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.allowableExpenses.getOrElse(BigDecimal(0)).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("totalFromAllEmployments")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.totalFromAllEmployments.getOrElse(0).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("shareSchemes")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.shareSchemes.getOrElse(BigDecimal(0)).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+)
+}
+
+@govukTable(Table(
+    head = incomeReceivedTableHeading,
+    rows = incomeReceivedTableRows,
+    caption = Some(messages("proof-of-your-income.calculation.table.head")),
+    captionClasses = "govuk-heading-l govuk-!-margin-bottom-0",
+    attributes = Map("id" -> "income-received-table")
+))
