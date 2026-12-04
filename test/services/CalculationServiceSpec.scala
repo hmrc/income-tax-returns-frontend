@@ -22,6 +22,7 @@ import enums.CalculationReasonType.CustomerRequest
 import enums.CalculationType.DECLARE_FINALISATION
 import enums.TaxRegimeType.UK
 import enums.TaxYearSummary.CalculationRecord.{LATEST, PREVIOUS}
+import enums.TaxRegimeType
 import mocks.connectors.MockIncomeTaxCalculationConnector
 import models.admin.FeatureSwitchName
 import models.liabilitycalculation.*
@@ -67,6 +68,29 @@ class CalculationServiceSpec extends TestSupport with MockIncomeTaxCalculationCo
   val liabilityCalculationNoContentResponse: LiabilityCalculationError = LiabilityCalculationError(Status.NO_CONTENT, "not found")
   val liabilityCalculationErrorResponse: LiabilityCalculationError = LiabilityCalculationError(Status.INTERNAL_SERVER_ERROR, "Internal server error")
 
+  val taxYearOverviewResponse: TaxYearOverview = TaxYearOverview(
+    TaxpayerDetails(testNino, "2018", TaxRegimeType.UK),
+    TaxBalanceDetails(
+      BigDecimal("100.25"),
+      BigDecimal("1.25"),
+      BigDecimal("2.50"),
+      BigDecimal("104.00"),
+      BigDecimal("50.00"),
+      BigDecimal("1.00"),
+      BigDecimal("53.00")
+    )
+  )
+
+  "The CalculationService.getTaxYearOverviewResponse method" should {
+    "return the tax year overview from the connector as a response model" in {
+      mockGetTaxYearOverview(testMtditid, testNino, "2018")(taxYearOverviewResponse)
+
+      val result: TaxYearOverviewResponseModel =
+        new CalculationService(mockIncomeTaxCalculationConnector).getTaxYearOverviewResponse(testMtditid, "2018", testNino).futureValue
+
+      result shouldBe taxYearOverviewResponse
+    }
+  }
 
   object TestCalculationServiceFeatureEnabled extends CalculationService(mockIncomeTaxCalculationConnector) {
     override def isEnabled(featureSwitch: FeatureSwitchName)(implicit user: MtdItUser[_]): Boolean = true

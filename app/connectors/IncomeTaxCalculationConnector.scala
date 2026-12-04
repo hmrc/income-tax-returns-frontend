@@ -19,11 +19,11 @@ package connectors
 import config.FrontendAppConfig
 import enums.TaxYearSummary.CalculationRecord
 import models.liabilitycalculation.sa302.{TaxLiabilitySummaryDataSA302Error, TaxLiabilitySummaryDataSA302Model, TaxLiabilitySummaryDataSA302ResponseModel}
-import models.liabilitycalculation.{LiabilityCalculationError, LiabilityCalculationResponse, LiabilityCalculationResponseModel}
+import models.liabilitycalculation.{LiabilityCalculationError, LiabilityCalculationResponse, LiabilityCalculationResponseModel, TaxYearOverview}
 import play.api.Logging
 import play.api.http.Status.*
 import uk.gov.hmrc.http.client.HttpClientV2
-import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse, StringContextOps}
+import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse, StringContextOps, UpstreamErrorResponse}
 
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
@@ -81,6 +81,7 @@ class IncomeTaxCalculationConnector @Inject()(http: HttpClientV2, config: Fronte
   def getCalculationResponseByCalcId(mtditid: String, nino: String, calcId: String, taxYear: Int)
                                     (implicit headerCarrier: HeaderCarrier,
                                      ec: ExecutionContext): Future[LiabilityCalculationResponseModel] = {
+
     http.get(url"${getCalculationResponseByCalcIdUrl(nino, calcId)}?taxYear=${taxYear.toString}")
       .setHeader("mtditid" -> mtditid)
       .execute[HttpResponse] map { response =>
@@ -131,7 +132,23 @@ class IncomeTaxCalculationConnector @Inject()(http: HttpClientV2, config: Fronte
             TaxLiabilitySummaryDataSA302Error(status, response.body)
           }
       }
-        
+    }
+  }
+
+  def getTaxYearOverview(mtditid: String, nino: String, taxYear: String)
+                        (implicit headerCarrier: HeaderCarrier, ec: ExecutionContext): Future[TaxYearOverview] = {
+    val url = url"$baseUrl/income-tax-calculation/tax-year-overviews/$nino/$taxYear"
+
+    println(s"getTaxYearOverview url: $url")
+
+    http.get(url)
+      .setHeader("mtditid" -> mtditid)
+      .execute[HttpResponse] map { response =>
+      println(s"getTaxYearOverview response: $response")
+      response.status match {
+        case OK => response.json.as[TaxYearOverview]
+        case status => throw UpstreamErrorResponse(s"Unexpected status $status from $url", status)
+      }
     }
   }
 }
