@@ -89,6 +89,168 @@ Seq(
                 classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
 
         ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("selfEmploymentProfit")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.selfEmploymentProfit.getOrElse(0).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("profitFromPartnerships")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.profitFromPartnerships.getOrElse(BigDecimal(0)).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("interestFromPartnerships")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.interestFromPartnerships.getOrElse(BigDecimal(0)).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("dividendsFromPartnerships")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.dividendsFromPartnerships.getOrElse(BigDecimal(0)).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("ukLandAndPropertyProfit")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.ukLandAndPropertyProfit.getOrElse(0).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("foreignProperty")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.foreignProperty.getOrElse(0).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("foreignIncome")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.foreignIncome.getOrElse(BigDecimal(0)).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("dividendsFromForeignCompanies")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.dividendsFromForeignCompanies.getOrElse(0).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("foreignSavings")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.foreignSavings.getOrElse(0).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("foreignGainsOnLifePoliciesAsTaxPaid")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.foreignGainsOnLifePoliciesAsTaxPaid.getOrElse(0).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("interestFromUKBanks")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.interestFromUKBanks.getOrElse(0).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("dividendsFromUKCompanies")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.dividendsFromUKCompanies.getOrElse(0).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("ukPensionsAndStateBenefits")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.ukPensionsAndStateBenefits.getOrElse(BigDecimal(0)).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("gainsOnLifeInsurancePolicies")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.gainsOnLifeInsurancePolicies.getOrElse(0).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("gainsOnLifeInsurancePoliciesAsTaxPaid")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.gainsOnLifeInsurancePoliciesAsTaxPaid.getOrElse(0).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("otherIncome")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.otherIncome.getOrElse(BigDecimal(0)).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("redundancyLumpSumsAndCompensation")),
+            ),
+            TableRow(
+                HtmlContent(viewModel.redundancyLumpSumsAndCompensation.getOrElse(BigDecimal(0)).toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap")
+
+        ),
+    Seq(
+            TableRow(
+                content = Text(getMessage("totalIncomeReceived")),
+                classes = "govuk-table__cell govuk-!-font-weight-bold"),
+            TableRow(
+                HtmlContent(viewModel.totalIncomeReceived.getOrElse(0).toCurrency),
+                classes = "govuk-table__cell govuk-!-font-weight-bold govuk-table__cell--numeric no-wrap bold")
+
+        )
 )
 }
 
@@ -96,6 +258,6 @@ Seq(
     head = incomeReceivedTableHeading,
     rows = incomeReceivedTableRows,
     caption = Some(messages("proof-of-your-income.calculation.table.head")),
-    captionClasses = "govuk-heading-l govuk-!-margin-bottom-0",
+    captionClasses = "govuk-heading-m govuk-!-margin-bottom-0",
     attributes = Map("id" -> "income-received-table")
 ))

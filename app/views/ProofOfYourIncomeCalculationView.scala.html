@@ -40,15 +40,27 @@
     btaAndPtaServiceNavigation = None
 ) {
 
-
-@h1(msg = messages("proof-of-your-income.calculation.title"), id = Some("heading"))
-
-
-@if(viewModel.usersName.isDefined){
+@if(viewModel.utr.isDefined){
+    @messages("proof-of-your-income.calculation.utr", viewModel.utr.get)
+}
+@if(!viewModel.isCalculationConfirmed){
     @p(classes = "govuk-caption-xl hmrc-caption-xl"){
+        @messages("proof-of-your-income.calculation.not-completed.p")
+    }
+
+}else {
+    @p(classes = "govuk-body-l govuk-!-font-weight-bold"){
+        @messages("proof-of-your-income.calculation.completed.p")
+    }
+}
+@if(viewModel.usersName.isDefined){
+    @p(classes = "govuk-body-l govuk-!-font-weight-bold"){
         @messages("proof-of-your-income.calculation.name", viewModel.usersName.get, viewModel.startYear, viewModel.endYear)
     }
 }
+
+@h1(msg = messages("proof-of-your-income.calculation.title"), id = Some("heading"))
+
 @if(!viewModel.isCalculationConfirmed){
     @govukWarningText(WarningText(
         content = Text(messages("proof-of-your-income.calculation.incomplete.warning"))

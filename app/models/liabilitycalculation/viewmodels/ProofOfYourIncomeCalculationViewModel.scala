@@ -23,14 +23,13 @@ case class ProofOfYourIncomeCalculationViewModel(
                                                 name: Option[Name],
                                                 startYear: String,
                                                 endYear: String,
-                                                incomeReceived: IncomeReceivedViewModel
+                                                incomeReceived: IncomeReceivedViewModel,
+                                                utr: Option[String]
                                                 ) {
 
   val isCalculationConfirmed: Boolean = calculationType.exists(t => t == "DF" || t == "CA")
   val usersName: Option[String] =
     name.flatMap: record =>
-      for
-        first <- record.name
-        last  <- record.lastName
-      yield s"$first $last"
+      val parts = Seq(record.name, record.lastName).flatten
+      Option.when(parts.nonEmpty)(parts.mkString(" "))
 }

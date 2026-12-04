@@ -69,7 +69,8 @@ class ProofOfYourIncomeCalculationController @Inject()(authActions: AuthActions,
       case successModel: TaxLiabilitySummaryDataSA302Model => {
         val taxYearStart = "20" + taxYear.take(2)
         val taxYearEnd = "20" + taxYear.takeRight(2)
-        val viewModel = ProofOfYourIncomeCalculationViewModel(successModel.metadata.map(_.calculationType.name), user.userName, taxYearStart, taxYearEnd, assembleIncomeReceivedViewModel(successModel.data))
+        val viewModel = ProofOfYourIncomeCalculationViewModel(successModel.metadata.map(_.calculationType.name), user.userName,
+          taxYearStart, taxYearEnd, assembleIncomeReceivedViewModel(successModel.data), user.saUtr)
         Ok(view(Some(backUrl), isAgent, viewModel))
       }
       case _: TaxLiabilitySummaryDataSA302Error => itvcErrorHandler.showInternalServerError()
