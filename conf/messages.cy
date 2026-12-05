@@ -350,6 +350,41 @@ new.home.yourTasks.overdue-quarterly-submission-single-label           = Dyddiad
 new.home.yourTasks.overdue-quarterly-submission-multiple-body          = Mae gennych {0} o gyflwyniadau chwarterol sy’n hwyr.
 new.home.yourTasks.overdue-quarterly-submission-multiple-label         = Dyddiad Dyledus yr hynaf {0}
 
+proof-of-your-income.calculation.page.title                     = Gweld eich cyfrifiad
+proof-of-your-income.calculation.title                          = Gweld eich cyfrifiad
+proof-of-your-income.calculation.incomplete.warning             = Mae angen i chi gwblhau a chyflwyno’ch Ffurflen Dreth cyn y gallwch ddefnyddio hon fel tystiolaeth o’ch incwm.
+proof-of-your-income.calculation.name                           = {0} tax return: {1} to {2}
+proof-of-your-income.calculation.complete.p1                    = Gallwch ddefnyddio’ch cyfrifiad fel tystiolaeth o’ch incwm.
+proof-of-your-income.calculation.complete.p2                    = Mae hwn yn ddadansoddiad o’ch cyfrifiad llawn ac yn gopi o’r wybodaeth sydd ar eich cyfrif treth â Chyllid a Thollau EF.
+proof-of-your-income.calculation.table.head                     = Incwm a gafwyd (cyn didynnu treth)
+proof-of-your-income.calculation.utr                            = Cyfeirnod Unigryw y Trethdalwr (UTR): {0}
+proof-of-your-income.calculation.completed.p                    = Mae eich Ffurflen Dreth wedi’i chwblhau
+proof-of-your-income.calculation.not-completed.p                = Mae eich Ffurflen Dreth yn anghyflawn
+proof-of-your-income.calculation.table.payFromAllEmployments                                    = Cyflog o bob cyflogaeth
+proof-of-your-income.calculation.table.benefitsAndExpensesReceived                              = plws buddiannau a threuliau a gafwyd
+proof-of-your-income.calculation.table.allowableExpenses                                        = llai Treuliau caniataol
+proof-of-your-income.calculation.table.totalFromAllEmployments                                  = Cyfanswm o bob cyflogaeth
+proof-of-your-income.calculation.table.shareSchemes                                             = Cynlluniau cyfranddaliadau
+proof-of-your-income.calculation.table.selfEmploymentProfit                                     = Elw o hunangyflogaeth
+proof-of-your-income.calculation.table.profitFromPartnerships                                   = Elw o bartneriaethau
+proof-of-your-income.calculation.table.interestFromPartnerships                                 = Llog o bartneriaethau
+proof-of-your-income.calculation.table.dividendsFromPartnerships                                = Difidendau o bartneriaethau
+proof-of-your-income.calculation.table.ukLandAndPropertyProfit                                  = Elw o dir ac eiddo yn y DU
+proof-of-your-income.calculation.table.foreignProperty                                          = Eiddo tramor
+proof-of-your-income.calculation.table.foreignIncome                                            = Incwm tramor
+proof-of-your-income.calculation.table.dividendsFromForeignCompanies                            = Difidendau gan gwmnïau tramor
+proof-of-your-income.calculation.table.foreignSavings                                           = Cynilion tramor
+proof-of-your-income.calculation.table.foreignGainsOnLifePoliciesAsTaxPaid                      = Enillion tramor ar bolisïau yswiriant bywyd, â’r dreth wedi’i thrin fel petai wedi’i thalu
+proof-of-your-income.calculation.table.interestFromUKBanks                                      = Llog o fanciau, cymdeithasau adeiladu a gwarantau yn y DU
+proof-of-your-income.calculation.table.dividendsFromUKCompanies                                 = Difidendau o gwmnïau yn y DU
+proof-of-your-income.calculation.table.ukPensionsAndStateBenefits                               = Pensiynau’r DU a budd-daliadau’r Wladwriaeth
+proof-of-your-income.calculation.table.gainsOnLifeInsurancePolicies                             = Enillion ar bolisïau yswiriant bywyd
+proof-of-your-income.calculation.table.gainsOnLifeInsurancePoliciesAsTaxPaid                    = Enillion ar bolisïau yswiriant bywyd, â’r dreth wedi’i thrin fel petai wedi’i thalu
+proof-of-your-income.calculation.table.otherIncome                                              = Incwm arall
+proof-of-your-income.calculation.table.redundancyLumpSumsAndCompensation                        = Taliadau diswyddo, iawndal a chyfandaliadau
+proof-of-your-income.calculation.table.totalIncomeReceived                                      = Cyfanswm yr incwm a gafwyd
+
+
 ### Overview Tab
 new.home.navigation.tabs.overview                               = Trosolwg
 

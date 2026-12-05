@@ -22,6 +22,7 @@ import config.featureswitch.FeatureSwitching
 import connectors.IncomeTaxCalculationConnector
 import enums.TaxYearSummary.CalculationRecord.{LATEST, PREVIOUS}
 import models.admin.PostFinalisationAmendmentsR18
+import models.liabilitycalculation.sa302.TaxLiabilitySummaryDataSA302ResponseModel
 import models.liabilitycalculation.{LiabilityCalculationResponse, LiabilityCalculationResponseModel}
 import play.api.Logging
 import uk.gov.hmrc.http.HeaderCarrier
@@ -78,5 +79,11 @@ class CalculationService @Inject()(
                                    )(implicit headerCarrier: HeaderCarrier): Future[LiabilityCalculationResponseModel] = {
     val calculationRecord = if (isPrevious) Some(PREVIOUS) else Some(LATEST)
     incomeTaxCalculationConnector.getCalculationResponse(mtditid, nino, taxYear.toString, calculationRecord)
+  }
+  
+  def getCalculationsFinalisationSummaryResponse(mtditid: String, taxYear: String, taxableEntityId: String, calculationId: String)
+                                                (implicit headerCarrier: HeaderCarrier,
+                                                 ec: ExecutionContext): Future[TaxLiabilitySummaryDataSA302ResponseModel] = {
+    incomeTaxCalculationConnector.getCalculationsFinalisationSummaryResponse(mtditid, taxYear, taxableEntityId, calculationId)
   }
 }

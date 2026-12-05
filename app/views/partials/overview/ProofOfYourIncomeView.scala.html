@@ -22,7 +22,7 @@
         card: ProofOfYourIncomeCard
 )
 
-@(backUrl: Option[String], isAgent: Boolean, viewModel: Seq[ProofOfYourIncomeCardViewModel])(implicit request: Request[_], messages: Messages)
+@(backUrl: Option[String], isAgent: Boolean, viewModel: Seq[ProofOfYourIncomeCardViewModel], calculationId: String)(implicit request: Request[_], messages: Messages)
 
  @mainTemplate(
   pageTitle = messages("newHome.overview.tax-year.proofOfIncome.pageTitle"),
@@ -37,6 +37,6 @@
   <p class="govuk-body">@messages("newHome.overview.tax-year.proofOfIncome.p2")</p>
 
  @viewModel.map { model =>
-  @card(model)
+  @card(model, isAgent, calculationId)
  }
  }
