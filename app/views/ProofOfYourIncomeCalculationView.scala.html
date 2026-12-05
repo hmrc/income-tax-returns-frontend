@@ -44,12 +44,12 @@
     @messages("proof-of-your-income.calculation.utr", viewModel.utr.get)
 }
 @if(!viewModel.isCalculationConfirmed){
-    @p(classes = "govuk-caption-xl hmrc-caption-xl"){
+    @p(classes = "govuk-caption-xl hmrc-caption-xl", id = Some("calculation-not-complete-p")){
         @messages("proof-of-your-income.calculation.not-completed.p")
     }
 
 }else {
-    @p(classes = "govuk-body-l govuk-!-font-weight-bold"){
+    @p(classes = "govuk-body-l govuk-!-font-weight-bold", id = Some("calculation-complete-p")){
         @messages("proof-of-your-income.calculation.completed.p")
     }
 }
@@ -66,7 +66,7 @@
         content = Text(messages("proof-of-your-income.calculation.incomplete.warning"))
     ))
 }else {
-    @p(){
+    @p(id = Some("calculation-complete-p1")){
         @messages("proof-of-your-income.calculation.complete.p1")
     }
     @p(){
