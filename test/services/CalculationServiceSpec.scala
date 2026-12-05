@@ -18,16 +18,21 @@ package services
 
 import auth.MtdItUser
 import config.featureswitch.FeatureSwitching
+import enums.CalculationReasonType.CustomerRequest
+import enums.CalculationType.DECLARE_FINALISATION
+import enums.TaxRegimeType.UK
 import enums.TaxYearSummary.CalculationRecord.{LATEST, PREVIOUS}
 import mocks.connectors.MockIncomeTaxCalculationConnector
 import models.admin.FeatureSwitchName
 import models.liabilitycalculation.*
+import models.liabilitycalculation.sa302.{Data, TaxLiabilitySummaryDataSA302Error, TaxLiabilitySummaryDataSA302Model, Metadata as sa302Metadata}
 import testConstants.BaseTestConstants.*
 import testUtils.TestSupport
 import play.api.http.Status
 
 class CalculationServiceSpec extends TestSupport with MockIncomeTaxCalculationConnector with FeatureSwitching {
 
+  val calculationId = "6cfcc45a-cbc1-4b17-b536-48d4100b0f81"
   val liabilityCalculationSuccessResponse: LiabilityCalculationResponse = LiabilityCalculationResponse(
     inputs = Inputs(personalInformation = PersonalInformation(
       taxRegime = "UK", class2VoluntaryContributions = None
@@ -38,8 +43,26 @@ class CalculationServiceSpec extends TestSupport with MockIncomeTaxCalculationCo
     submissionChannel = None
   )
 
-  val calcResponseWithAmendmentCa = liabilityCalculationSuccessResponse.copy(metadata = Metadata(Some("2019-02-15T09:35:15.094Z"), "CA", Some("customerRequest")))
-  val calcResponseWithAmendmentAm = liabilityCalculationSuccessResponse.copy(metadata = Metadata(Some("2019-02-15T09:35:15.094Z"), "AM", Some("customerRequest")))
+  val SA302ResponseModel: TaxLiabilitySummaryDataSA302Model = TaxLiabilitySummaryDataSA302Model(
+    metadata = Some(sa302Metadata(
+      calculationId = calculationId,
+      taxYear = 2026,
+      calculationReason = CustomerRequest,
+      calculationTimestamp = "2026-12-02 10:09:18",
+      calculationType = DECLARE_FINALISATION,
+      taxRegime = UK,
+      uniqueTaxpayerReference = "utr-123"
+    )),
+    data = Some(Data(
+      payFromAllEmployments = Some(BigDecimal(25_000)),
+      totalIncomeReceived = Some(25_000)
+    )),
+    messages = None
+  )
+  val SA302ErrorResponseModel: TaxLiabilitySummaryDataSA302Error = TaxLiabilitySummaryDataSA302Error(500, "Unknown error")
+
+  val calcResponseWithAmendmentCa: LiabilityCalculationResponse = liabilityCalculationSuccessResponse.copy(metadata = Metadata(Some("2019-02-15T09:35:15.094Z"), "CA", Some("customerRequest")))
+  val calcResponseWithAmendmentAm: LiabilityCalculationResponse = liabilityCalculationSuccessResponse.copy(metadata = Metadata(Some("2019-02-15T09:35:15.094Z"), "AM", Some("customerRequest")))
 
   val liabilityCalculationNoContentResponse: LiabilityCalculationError = LiabilityCalculationError(Status.NO_CONTENT, "not found")
   val liabilityCalculationErrorResponse: LiabilityCalculationError = LiabilityCalculationError(Status.INTERNAL_SERVER_ERROR, "Internal server error")
@@ -159,6 +182,23 @@ class CalculationServiceSpec extends TestSupport with MockIncomeTaxCalculationCo
         mockGetCalculationResponse(testMtditid, testNino, "2018", Some(LATEST))(liabilityCalculationSuccessResponse)
 
         TestCalculationServiceFeatureDisabled.getCalculationDetailsWithFlag(testMtditid, testNino, testTaxYear, isPrevious = false).futureValue shouldBe liabilityCalculationSuccessResponse
+      }
+    }
+  }
+
+  "The CalculationService.getCalculationDetailsWithFlag method" when {
+    "successful response is returned from the IncomeTaxCalculationConnector" should {
+      "return a TaxLiabilitySummaryDataSA302ResponseModel" in {
+        mockGetCalculationsFinalisationSummaryResponse(testMtditid, "2026", testNino, calculationId)(SA302ResponseModel)
+
+        TestCalculationServiceFeatureDisabled.getCalculationsFinalisationSummaryResponse(testMtditid, "2026", testNino, calculationId).futureValue shouldBe SA302ResponseModel
+      }
+    }
+    "INTERNAL_SERVER_ERROR response is returned from the IncomeTaxCalculationConnector" should {
+      "return a TaxLiabilitySummaryDataSA302Error" in {
+        mockGetCalculationsFinalisationSummaryResponse(testMtditid, "2026", testNino, calculationId)(SA302ErrorResponseModel)
+
+        TestCalculationServiceFeatureDisabled.getCalculationsFinalisationSummaryResponse(testMtditid, "2026", testNino, calculationId).futureValue shouldBe SA302ErrorResponseModel
       }
     }
   }

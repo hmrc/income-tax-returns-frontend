@@ -19,7 +19,11 @@ package connectors
 import enums.TaxYearSummary.CalculationRecord
 import mocks.MockHttpV2
 import CalculationRecord.PREVIOUS
+import enums.CalculationReasonType.*
+import enums.CalculationType.DECLARE_FINALISATION
+import enums.TaxRegimeType.UK
 import models.liabilitycalculation.*
+import models.liabilitycalculation.sa302.{Data, TaxLiabilitySummaryDataSA302Error, TaxLiabilitySummaryDataSA302Model, TaxLiabilitySummaryDataSA302ResponseModel, Metadata as sa302Metadata}
 import testUtils.TestSupport
 import play.api.http.Status.*
 import play.api.libs.json.{JsObject, Json}
@@ -44,6 +48,13 @@ class IncomeTaxCalculationConnectorSpec extends TestSupport with MockHttpV2 {
     val connector = new IncomeTaxCalculationConnector(mockHttpClientV2, appConfig)
 
     setupMockHttpV2Get(s"${connector.getCalculationResponseByCalcIdUrl(nino, calcId)}?taxYear=${taxYear.toString}")(response)
+  }
+
+  class GetCalculationsFinalisationSummaryResponseTest(taxYear: String, taxableEntityId: String, calculationId: String, response: HttpResponse) {
+
+    val connector = new IncomeTaxCalculationConnector(mockHttpClientV2, appConfig)
+
+    setupMockHttpV2Get(s"${connector.getCalculationsFinalisationSummaryUrl(taxYear, taxableEntityId, calculationId)}")(response)
   }
 
   val mtditid = "XAIT0000123456"
@@ -71,6 +82,35 @@ class IncomeTaxCalculationConnectorSpec extends TestSupport with MockHttpV2 {
       )
     )
 
+  val taxLiabilitySummaryDataSA302Model: TaxLiabilitySummaryDataSA302Model =
+    TaxLiabilitySummaryDataSA302Model(metadata = Some(sa302Metadata(calculationId = calculationId,
+      taxYear = taxYearAsInt,
+      calculationReason = CustomerRequest,
+      calculationTimestamp = "2026-12-01 13:55:23",
+      calculationType = DECLARE_FINALISATION,
+      taxRegime = UK,
+      uniqueTaxpayerReference = "utr-123")),
+      data = Some(Data(
+        payFromAllEmployments = Some(BigDecimal(15_000)),
+        totalIncomeReceived = Some(15_000)
+      )),
+      messages = None)
+  val taxLiabilitySummaryDataSA302ModelJson: JsObject =
+    Json.obj(
+      "metadata" -> Json.obj(
+        "calculationId" -> calculationId,
+        "taxYear" -> taxYearAsInt,
+        "calculationReason" -> "customerRequest",
+        "calculationTimestamp" -> "2026-12-01 13:55:23",
+        "calculationType" -> "DF",
+        "taxRegime" -> "UK",
+        "uniqueTaxpayerReference" -> "utr-123"
+      ),
+      "data" -> Json.obj(
+        "payFromAllEmployments" -> BigDecimal(15_000),
+        "totalIncomeReceived" -> 15_000
+      )
+    )
   "IncomeTaxCalculationConnector.getCalculationResponse" should {
 
     "return a calculation" when {
@@ -158,6 +198,37 @@ class IncomeTaxCalculationConnectorSpec extends TestSupport with MockHttpV2 {
         val result: Future[LiabilityCalculationResponseModel] = connector.getCalculationResponseByCalcId(mtditid, nino, calculationId, taxYearAsInt)
 
         result.futureValue shouldBe LiabilityCalculationError(INTERNAL_SERVER_ERROR, "Json validation error parsing calculation response")
+      }
+    }
+  }
+  "IncomeTaxCalculationConnector.getCalculationsFinalisationSummaryResponse" should {
+    "return a calculation finalisation summary" when {
+      "receiving an OK with valid Calculation json" in new GetCalculationsFinalisationSummaryResponseTest(taxYear, nino, calculationId, HttpResponse(status = OK,
+        json = taxLiabilitySummaryDataSA302ModelJson, headers = Map.empty)) {
+        val result: Future[TaxLiabilitySummaryDataSA302ResponseModel] = connector.getCalculationsFinalisationSummaryResponse(mtditid, taxYear, nino, calculationId)
+
+        result.futureValue shouldBe taxLiabilitySummaryDataSA302Model
+      }
+    }
+
+    "return an error" when {
+      "receiving a 500+ response" in new GetCalculationsFinalisationSummaryResponseTest(taxYear, nino, calculationId, HttpResponse(
+        status = INTERNAL_SERVER_ERROR, json = Json.toJson("Error message"), headers = Map.empty)) {
+        val result: Future[TaxLiabilitySummaryDataSA302ResponseModel] = connector.getCalculationsFinalisationSummaryResponse(mtditid, taxYear, nino, calculationId)
+
+        result.futureValue shouldBe TaxLiabilitySummaryDataSA302Error(INTERNAL_SERVER_ERROR, "Downstream Timeout Error Response")
+      }
+      "receiving a 499- response" in new GetCalculationsFinalisationSummaryResponseTest(taxYear, nino, calculationId, HttpResponse(
+        status = 499, json = Json.toJson("Error message"), headers = Map.empty)) {
+        val result: Future[TaxLiabilitySummaryDataSA302ResponseModel] = connector.getCalculationsFinalisationSummaryResponse(mtditid, taxYear, nino, calculationId)
+
+        result.futureValue shouldBe TaxLiabilitySummaryDataSA302Error(499, """"Error message"""")
+      }
+      "receiving OK with invalid json" in new GetCalculationsFinalisationSummaryResponseTest(
+        taxYear, nino, calculationId, HttpResponse(status = OK, json = Json.toJson(""), headers = Map.empty)) {
+        val result: Future[TaxLiabilitySummaryDataSA302ResponseModel] = connector.getCalculationsFinalisationSummaryResponse(mtditid, taxYear, nino, calculationId)
+
+        result.futureValue shouldBe TaxLiabilitySummaryDataSA302Error(INTERNAL_SERVER_ERROR, "Json validation error parsing calculation response")
       }
     }
   }

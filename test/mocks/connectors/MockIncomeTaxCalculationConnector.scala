@@ -19,6 +19,7 @@ package mocks.connectors
 import connectors.IncomeTaxCalculationConnector
 import enums.TaxYearSummary.CalculationRecord
 import models.liabilitycalculation.LiabilityCalculationResponseModel
+import models.liabilitycalculation.sa302.TaxLiabilitySummaryDataSA302ResponseModel
 import testUtils.UnitSpec
 import org.mockito.ArgumentMatchers
 import org.mockito.Mockito.*
@@ -36,6 +37,15 @@ trait MockIncomeTaxCalculationConnector extends UnitSpec with BeforeAndAfterEach
       ArgumentMatchers.eq(nino),
       ArgumentMatchers.eq(taxYear),
       ArgumentMatchers.eq(calculationRecord)
+    )(ArgumentMatchers.any(), ArgumentMatchers.any())) thenReturn Future.successful(response)
+  }
+  def mockGetCalculationsFinalisationSummaryResponse(mtditid: String, taxYear: String, taxableEntityId: String,
+                                                     calculationId: String)(response: TaxLiabilitySummaryDataSA302ResponseModel): Unit = {
+    when(mockIncomeTaxCalculationConnector.getCalculationsFinalisationSummaryResponse(
+      ArgumentMatchers.eq(mtditid),
+      ArgumentMatchers.eq(taxYear),
+      ArgumentMatchers.eq(taxableEntityId),
+      ArgumentMatchers.eq(calculationId)
     )(ArgumentMatchers.any(), ArgumentMatchers.any())) thenReturn Future.successful(response)
   }
 
