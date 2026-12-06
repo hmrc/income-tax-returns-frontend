@@ -41,20 +41,22 @@
 ) {
 
 @if(viewModel.utr.isDefined){
-    @messages("proof-of-your-income.calculation.utr", viewModel.utr.get)
+    @p(classes = "govuk-body utr-paragraph", id = Some("utr-p")){
+        @messages("proof-of-your-income.calculation.utr", viewModel.utr.get)
+    }
 }
 @if(!viewModel.isCalculationConfirmed){
-    @p(classes = "govuk-caption-xl hmrc-caption-xl", id = Some("calculation-not-complete-p")){
+    @p(classes = "govuk-body tax-return-status", id = Some("calculation-not-complete-p")){
         @messages("proof-of-your-income.calculation.not-completed.p")
     }
 
 }else {
-    @p(classes = "govuk-body-l govuk-!-font-weight-bold", id = Some("calculation-complete-p")){
+    @p(classes = "govuk-body tax-return-status", id = Some("calculation-complete-p")){
         @messages("proof-of-your-income.calculation.completed.p")
     }
 }
 @if(viewModel.usersName.isDefined){
-    @p(classes = "govuk-body-l govuk-!-font-weight-bold"){
+    @p(classes = "govuk-caption-xl"){
         @messages("proof-of-your-income.calculation.name", viewModel.usersName.get, viewModel.startYear, viewModel.endYear)
     }
 }
