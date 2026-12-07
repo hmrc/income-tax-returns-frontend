@@ -28,7 +28,10 @@ class DefaultFopURIResolver @Inject() (val environment: Environment) extends Fop
 trait FopURIResolver extends ResourceResolver with BaseResourceStreamResolver {
   override val environment: Environment
 
-  override def getOutputStream(uri: URI): OutputStream = ???
+  override def getOutputStream(uri: URI): OutputStream =
+    throw new UnsupportedOperationException(
+      "Writing resources is not supported by FopURIResolver"
+    )
 
   override def getResource(uri: URI): Resource = {
     logger.info("[FopURIResolver] URI to convert to resource " + uri.toASCIIString)
