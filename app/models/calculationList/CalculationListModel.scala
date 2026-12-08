@@ -25,7 +25,8 @@ object CalculationListResponseModel {
 }
 
 case class CalculationListModel(
-                                 crystallised: Option[Boolean]
+                                 crystallised: Option[Boolean],
+                                 calculationId: Option[String]
                                ) extends CalculationListResponseModel
 
 object CalculationListModel {
