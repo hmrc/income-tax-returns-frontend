@@ -175,6 +175,12 @@
             TableRow(content = Text(messages("taxCal_breakdown.table.totalRoyaltyPaymentsTaxCharged"))),
             TableRow(content = Text(amount.toCurrencyString), classes = "govuk-table__cell--numeric")
         )
+    }.toSeq ++
+    viewModel.debtCodedOut.map { amount =>
+        Seq(
+            TableRow(content = Text(messages("taxCal_breakdown.table.debtCodedOut"))),
+            TableRow(content = Text(amount.toCurrencyString), classes = "govuk-table__cell--numeric")
+        )
     }.toSeq
 }
 
@@ -549,7 +555,7 @@
 
     @if(viewModel.messages.exists(_.allMessages.exists(_.id=="C22209")) && viewModel.hasModifiedBaseTaxBand){
         @govukInsetText(InsetText(content = HtmlContent(
-            messages(if(isAgent) s"taxCal_breakdown.message.agent.C22209" else s"taxCal_breakdown.message.C22209", 
+            messages(if(isAgent) s"taxCal_breakdown.message.agent.C22209" else s"taxCal_breakdown.message.C22209",
                 BigDecimal(viewModel.getModifiedBaseTaxBandActual.apportionedBandLimit).toCurrencyString)
         )))
     }
@@ -671,7 +677,8 @@
             viewModel.saUnderpaymentsCodedOut.nonEmpty ||
             viewModel.studentLoans.nonEmpty ||
             viewModel.totalAnnuityPaymentsTaxCharged.nonEmpty ||
-            viewModel.totalRoyaltyPaymentsTaxCharged.nonEmpty
+            viewModel.totalRoyaltyPaymentsTaxCharged.nonEmpty ||
+            viewModel.debtCodedOut.nonEmpty
     ) {
         @govukTable(Table(
             head = otherChargesTableHead,

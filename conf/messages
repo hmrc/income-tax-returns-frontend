@@ -1016,6 +1016,7 @@ taxCal_breakdown.table.studentLoanRepaymentsPlanType0X              = Student lo
 taxCal_breakdown.table.studentLoanPostGraduatePlan                  = Postgraduate loan repayments
 taxCal_breakdown.table.totalAnnuityPaymentsTaxCharged               = Tax due on annuity payments
 taxCal_breakdown.table.totalRoyaltyPaymentsTaxCharged               = Tax due on royalty payments
+taxCal_breakdown.table.debtCodedOut                                 = Outstanding debt collected through PAYE
 taxCal_breakdown.table.giftAidTaxReductionWhereBasicRateDiffers     = Basic rate difference tax reduction
 taxCal_breakdown.table.giftAidTaxChargeWhereBasicRateDiffers        = Basic rate difference tax charge
 
@@ -2801,7 +2802,7 @@ yourSelfAssessmentChargeSummary.chargeHistory.hmrcCorrection.caption.text       
 yourSelfAssessmentChargeSummary.itsaReturnAmendmentCredit.p1                        = HMRC has added a credit to your account because your amended tax return shows that your {0} to {1} tax bill was too high.
 yourSelfAssessmentChargeSummary.itsaReturnAmendmentCredit.p2                        = This credit may be used automatically by HMRC to cover your future tax bills when they become due.
 
-yourSelfAssessmentChargeSummary.correction.p1.1                                     = HMRC corrected your tax return. This changed your 
+yourSelfAssessmentChargeSummary.correction.p1.1                                     = HMRC corrected your tax return. This changed your
 yourSelfAssessmentChargeSummary.correction.p1.link-text                             = tax calculation for {0} to {1}
 yourSelfAssessmentChargeSummary.correction.p1.2                                     = resulting in a credit being added to your account.
 
