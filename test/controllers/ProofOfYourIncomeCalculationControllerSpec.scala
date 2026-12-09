@@ -81,7 +81,7 @@ with MockCalculationService with MockCalculationListService {
     val fakeRequest = fakeGetRequestBasedOnMTDUserType(mtdRole)
     val isAgent = mtdRole != MTDIndividual
     s"show(isAgent = $isAgent)" when {
-      val action = if (isAgent) testController.showAgent(taxYear, calculationId) else testController.show(taxYear, calculationId)
+      val action = if (isAgent) testController.showAgent(taxYear) else testController.show(taxYear)
       s"the user is authenticated as $mtdRole" should {
         "render view your calculation page" when{
           "return is complete and FS is enabled" in {
