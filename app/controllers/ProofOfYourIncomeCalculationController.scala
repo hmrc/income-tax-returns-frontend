@@ -23,8 +23,8 @@ import models.admin.MortgageEvidence
 import models.calculationList.{CalculationListErrorModel, CalculationListModel}
 import models.core.Nino
 import models.incomeSourceDetails.TaxYear
-import models.liabilitycalculation.sa302.{Data, TaxLiabilitySummaryDataSA302Error, TaxLiabilitySummaryDataSA302Model}
-import models.liabilitycalculation.viewmodels.{IncomeReceivedViewModel, ProofOfYourIncomeCalculationViewModel}
+import models.liabilitycalculation.sa302.{TaxLiabilitySummaryDataSA302Error, TaxLiabilitySummaryDataSA302Model}
+import models.liabilitycalculation.viewmodels.ProofOfYourIncomeCalculationViewModel
 import play.api.Logging
 import play.api.i18n.I18nSupport
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Result}
@@ -77,7 +77,7 @@ class ProofOfYourIncomeCalculationController @Inject()(authActions: AuthActions,
         calculationService.getCalculationsFinalisationSummaryResponse(mtditid, taxYearTemp.formatAsShortYearRange, taxableEntityId, res.calculationId.get).map {
                 case successModel: TaxLiabilitySummaryDataSA302Model => {
                   val viewModel = ProofOfYourIncomeCalculationViewModel(successModel.metadata.map(_.calculationType.name), user.userName,
-                    taxYearTemp.startYear.toString, taxYearTemp.endYear.toString, assembleIncomeReceivedViewModel(successModel.data), user.saUtr)
+                    taxYearTemp.startYear.toString, taxYearTemp.endYear.toString, successModel.data, user.saUtr)
                   Ok(view(Some(backUrl), isAgent, viewModel))
                 }
                 case _: TaxLiabilitySummaryDataSA302Error => itvcErrorHandler.showInternalServerError()
@@ -85,12 +85,5 @@ class ProofOfYourIncomeCalculationController @Inject()(authActions: AuthActions,
       }
       case _: CalculationListErrorModel => Future.successful(itvcErrorHandler.showInternalServerError())
     }
-  }
-
-  private def assembleIncomeReceivedViewModel(data: Option[Data]): IncomeReceivedViewModel = {
-     data match {
-       case None => IncomeReceivedViewModel.empty
-       case Some(record) => IncomeReceivedViewModel(record)
-     }
   }
 }

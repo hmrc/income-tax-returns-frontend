@@ -29,9 +29,9 @@ appConfig: config.FrontendAppConfig
         appConfig.saViewLandPService(model.saUtr.get)
     }else {
        if(isAgent){
-            controllers.routes.ProofOfYourIncomeCalculationController.showAgent(model.taxYear).url
+            controllers.routes.ProofOfYourIncomeCalculationController.showAgent(model.taxYearEnd.toString).url
         }else {
-            controllers.routes.ProofOfYourIncomeCalculationController.show(model.taxYear).url
+            controllers.routes.ProofOfYourIncomeCalculationController.show(model.taxYearEnd.toString).url
         }
     }
 }

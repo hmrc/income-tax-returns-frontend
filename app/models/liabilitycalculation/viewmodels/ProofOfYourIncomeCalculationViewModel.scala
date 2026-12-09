@@ -16,14 +16,17 @@
 
 package models.liabilitycalculation.viewmodels
 
+import models.liabilitycalculation.sa302.Data
 import uk.gov.hmrc.auth.core.retrieve.Name
+
+case class DefinedField(name: String, value: BigDecimal)
 
 case class ProofOfYourIncomeCalculationViewModel(
                                                 calculationType: Option[String],
                                                 name: Option[Name],
                                                 startYear: String,
                                                 endYear: String,
-                                                incomeReceived: IncomeReceivedViewModel,
+                                                sa302Data: Option[Data],
                                                 utr: Option[String]
                                                 ) {
 
@@ -32,4 +35,17 @@ case class ProofOfYourIncomeCalculationViewModel(
     name.flatMap: record =>
       val parts = Seq(record.name, record.lastName).flatten
       Option.when(parts.nonEmpty)(parts.mkString(" "))
+
+  def definedFields: List[DefinedField] =
+    sa302Data
+      .map { data =>
+        data.productElementNames
+          .zip(data.productIterator)
+          .collect {
+            case (name, Some(v: BigDecimal)) if v != BigDecimal(0) => DefinedField(name, v)
+            case (name, Some(v: Int)) if v != 0                      => DefinedField(name, BigDecimal(v))
+          }
+          .toList
+      }
+      .getOrElse(Nil)
 }
