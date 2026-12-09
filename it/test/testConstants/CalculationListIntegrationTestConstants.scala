@@ -39,7 +39,8 @@ object CalculationListIntegrationTestConstants {
 
   val calculationListCrystallised: CalculationListModel = {
     CalculationListModel(
-      crystallised = Some(true)
+      crystallised = Some(true),
+      calculationId = Some("id1")
     )
   }
 
@@ -53,13 +54,15 @@ object CalculationListIntegrationTestConstants {
 
   val calculationListNonCrystallised: CalculationListModel = {
     CalculationListModel(
-      crystallised = Some(false)
+      crystallised = Some(false),
+      calculationId = Some("id1")
     )
   }
 
   val calculationListMin: CalculationListModel = {
     CalculationListModel(
-      crystallised = None
+      crystallised = None,
+      calculationId = Some("id1")
     )
   }
 
