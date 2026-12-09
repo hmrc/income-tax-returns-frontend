@@ -1,0 +1,53 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import views.html.layouts.unifiedLayout
+@import models.liabilitycalculation.TaxYearOverview
+@import views.html.components._
+@import views.html.partials.overview._
+@import views.html.partials.taxYearSummary.TaxYearOverviewContentTable
+
+@this(
+  mainTemplate: unifiedLayout,
+  card: ProofOfYourIncomeCard,
+  taxYearOverviewContentTable: TaxYearOverviewContentTable,
+  h1WithCaption: h1WithCaption
+)
+
+@(taxYear: Int, backUrl: Option[String], isAgent: Boolean, viewModel: TaxYearOverview)(implicit request: Request[_], messages: Messages)
+
+@mainTemplate(
+    pageTitle = messages("proof-of-your-tax.overview.pageTitle"),
+    backUrl = backUrl,
+    isAgent = isAgent,
+    useFallbackBackLink = true,
+    btaAndPtaServiceNavigation = None
+) {
+    <div class="govuk-grid-row">
+        <div class="govuk-grid-column-three-quarters">
+            @h1WithCaption(
+                heading = messages("proof-of-your-tax.overview.pageTitle"),
+                captionMsg = {
+                    messages("proof-of-your-tax.overview.caption", (taxYear - 1).toString, taxYear.toString)
+                },
+                headingId = Some("heading")
+            )
+            <p class="govuk-body">@messages("proof-of-your-tax.overview.taxRegime", viewModel.taxpayerDetails.incomeTaxRegion.toString)</p>
+        </div>
+    </div>
+
+    @taxYearOverviewContentTable(viewModel = viewModel, isAgent = isAgent)
+}

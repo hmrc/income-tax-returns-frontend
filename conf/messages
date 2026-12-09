@@ -425,6 +425,21 @@ proof-of-your-income.calculation.table.otherIncome                              
 proof-of-your-income.calculation.table.redundancyLumpSumsAndCompensation                        = Redundancy, lump sums and compensation
 proof-of-your-income.calculation.table.totalIncomeReceived                                      = Total income received
 
+proof-of-your-tax.overview.pageTitle                            = Tax Overview
+proof-of-your-tax.overview.caption                              = {0} to {1} tax year
+proof-of-your-tax.overview.taxRegime                            = Income tax status: {0}
+proof-of-your-tax.overview.table-heading.description            = Description
+proof-of-your-tax.overview.table-heading.amount                 = Amount (£)
+proof-of-your-tax.overview.table-row.tax                        = Tax
+proof-of-your-tax.overview.table-row.overpaid                   = Tax overpaid from return filed
+proof-of-your-tax.overview.table-row.interest                   = Interest
+proof-of-your-tax.overview.table-row.penalties                  = Penalties
+proof-of-your-tax.overview.table-row.subTotal                   = Sub total
+proof-of-your-tax.overview.table-row.repaid                     = Tax repaid
+proof-of-your-tax.overview.table-row.payments                   = Less payments for this year
+proof-of-your-tax.overview.table-row.adjustments                = Less other adjustments
+proof-of-your-tax.overview.table-row.total                      = Total
+
 ### Help Tab
 new.home.help.heading                                           = Making Tax Digital
 new.home.help.openInNewTab                                      = All links open in new tab.
