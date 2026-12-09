@@ -74,10 +74,10 @@ class ProofOfYourIncomeController @Inject()(val authActions: AuthActions,
 
       resultFuture.map { viewModels =>
         val sortedModels = viewModels.sortBy(_.taxYearStart).reverse
-        Ok(view(Some(backUrl), isAgent, sortedModels, "1d35cfe4-cd23-22b2-b074-fae6052024a8"))
+        Ok(view(Some(backUrl), isAgent, sortedModels))
       }.recover {
         case e: Exception =>
-          Ok(view(Some(backUrl), isAgent, Seq.empty, "1d35cfe4-cd23-22b2-b074-fae6052024a8"))
+          Ok(view(Some(backUrl), isAgent, Seq.empty))
       }
 }
 

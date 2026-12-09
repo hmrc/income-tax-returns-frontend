@@ -43,7 +43,7 @@ trait ExternalRedirectHelper {
   lazy val agentYourTasksUrl: String = s"$hubAgentBaseUrl/your-tasks"
 
   lazy val individualProofOfYourIncome = s"$hubBaseUrl/mortgage-evidence/proof-of-income"
-  lazy val agentProofOfYourIncome = s"$hubBaseUrl/agents/mortgage-evidence/proof-of-income"
+  lazy val agentProofOfYourIncome = s"$hubAgentBaseUrl/mortgage-evidence/proof-of-income"
 
   lazy val enterClientsUTRUrl: String = s"$hubAgentBaseUrl/client-utr"
 

@@ -22,7 +22,7 @@ govukSummaryList: GovukSummaryList,
 appConfig: config.FrontendAppConfig
 )
 
-@(model: ProofOfYourIncomeCardViewModel, isAgent: Boolean, calculationId: String)(implicit messages: Messages)
+@(model: ProofOfYourIncomeCardViewModel, isAgent: Boolean)(implicit messages: Messages)
 
 @getLegacyLink() = @{
     if(model.isLegacy) {
