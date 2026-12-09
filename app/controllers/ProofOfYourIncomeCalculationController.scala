@@ -19,7 +19,6 @@ package controllers
 import auth.{AuthActions, MtdItUser}
 import config.{FrontendAppConfig, ItvcErrorHandler}
 import config.featureswitch.FeatureSwitching
-import connectors.CalculationListConnector
 import models.admin.MortgageEvidence
 import models.calculationList.{CalculationListErrorModel, CalculationListModel}
 import models.core.Nino
@@ -28,7 +27,7 @@ import models.liabilitycalculation.viewmodels.{IncomeReceivedViewModel, ProofOfY
 import play.api.Logging
 import play.api.i18n.I18nSupport
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Result}
-import services.CalculationService
+import services.{CalculationListService, CalculationService}
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import views.html.ProofOfYourIncomeCalculationView
@@ -40,7 +39,7 @@ import scala.concurrent.{ExecutionContext, Future}
 class ProofOfYourIncomeCalculationController @Inject()(authActions: AuthActions,
                                                        view: ProofOfYourIncomeCalculationView,
                                                        calculationService: CalculationService,
-                                                       calculationListConnector: CalculationListConnector,
+                                                       calculationListService: CalculationListService,
                                                        itvcErrorHandler: ItvcErrorHandler)
                                                       (implicit val ec: ExecutionContext,
                                                        mcc: MessagesControllerComponents,
@@ -71,7 +70,7 @@ class ProofOfYourIncomeCalculationController @Inject()(authActions: AuthActions,
                    (implicit user: MtdItUser[_], hc: HeaderCarrier, ec: ExecutionContext): Future[Result] = {
     val taxYearStart = "20" + taxYear.take(2)
     val taxYearEnd = "20" + taxYear.takeRight(2)
-    calculationListConnector.getCalculationList(Nino(taxableEntityId), taxYearEnd, mtditid).flatMap{
+    calculationListService.getCalculationList(Nino(taxableEntityId), taxYearEnd, mtditid).flatMap{
       case res: CalculationListModel => {
         calculationService.getCalculationsFinalisationSummaryResponse(mtditid, taxYear, taxableEntityId, res.calculationId.get).map {
                 case successModel: TaxLiabilitySummaryDataSA302Model => {
