@@ -425,6 +425,22 @@ newHome.overview.tax-year.proofOfIncome.card.taxYearOverviewValue.proof = Tystio
 newHome.overview.tax-year.proofOfIncome.card.taxYearOverviewValue.notAvailable = Ddim ar gael eto
 newHome.overview.tax-year.proofOfIncome.card.sa302value.legacy  = Blynyddoedd treth cyn defnyddio Troi Treth yn Ddigidol ar gyfer Treth Incwm
 newHome.overview.tax-year.proofOfIncome.card.sa302value.action   = Bwrw golwg dros
+
+proof-of-your-tax.overview.pageTitle                            = Trosolwg Treth
+proof-of-your-tax.overview.caption                              = Blwyddyn dreth {0} i {1}
+proof-of-your-tax.overview.taxRegime                            = Statws Treth Incwm: {0}
+proof-of-your-tax.overview.table-heading.description            = Disgrifiad
+proof-of-your-tax.overview.table-heading.amount                 = Swm (£)
+proof-of-your-tax.overview.table-row.tax                        = Treth
+proof-of-your-tax.overview.table-row.overpaid                   = Treth a ordalwyd o Ffurflen Dreth a gyflwynwyd
+proof-of-your-tax.overview.table-row.interest                   = Llog
+proof-of-your-tax.overview.table-row.penalties                  = Cosbau
+proof-of-your-tax.overview.table-row.subTotal                   = Is-gyfanswm
+proof-of-your-tax.overview.table-row.repaid                     = Treth a ad-dalwyd
+proof-of-your-tax.overview.table-row.payments                   = Llai taliadau ar gyfer y flwyddyn hon
+proof-of-your-tax.overview.table-row.adjustments                = Llai addasiadau eraill
+proof-of-your-tax.overview.table-row.total                      = Cyfanswm
+
 ### Help Tab
 new.home.help.heading                                           = Troi Treth yn Ddigidol
 new.home.help.openInNewTab                                      = Mae pob cysylltiad yn agor mewn tab newydd.

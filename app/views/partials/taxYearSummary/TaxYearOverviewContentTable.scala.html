@@ -1,0 +1,63 @@
+@*
+ * Copyright 2025 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import models.liabilitycalculation.TaxYearOverview
+@import uk.gov.hmrc.govukfrontend.views.html.components._
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.content.Text
+@import views.html.components.link
+@import _root_.implicits.ImplicitCurrencyFormatter._
+
+@this(govukTable: GovukTable, link: link)
+
+@(viewModel: TaxYearOverview, isAgent: Boolean)(implicit messages: Messages)
+
+@tableRow(messageKey: String, amount: Option[BigDecimal], isBold: Boolean = false): Option[Seq[TableRow]] = @{
+    amount.map { value =>
+        Seq(
+            TableRow(
+                content = Text(messages(s"proof-of-your-tax.overview.table-row.$messageKey")),
+                classes = if (isBold) "govuk-!-font-weight-bold" else "govuk-!-font-weight-regular"
+            ),
+            TableRow(
+                content = Text(value.toCurrencyString),
+                classes = if (isBold) "govuk-!-font-weight-bold" else "govuk-!-font-weight-regular",
+                format = Some("numeric")
+            )
+        )
+    }
+}
+
+@{
+    govukTable(Table(
+        head = Some(Seq(
+            HeadCell(content = Text(messages("proof-of-your-tax.overview.table-heading.description"))),
+            HeadCell(content = Text(messages("proof-of-your-tax.overview.table-heading.amount")), format = Some("numeric"))
+        )),
+        rows = Seq(
+            tableRow("tax", Some(viewModel.taxbalanceDetails.totalTaxAmount)),
+            tableRow("overpaid", viewModel.taxbalanceDetails.taxOverpaidfromReturnfiled),
+            tableRow("interest", Some(viewModel.taxbalanceDetails.interest)),
+            tableRow("penalties", Some(viewModel.taxbalanceDetails.penalties)),
+            tableRow("subTotal", Some(viewModel.taxbalanceDetails.subTotal), isBold = true),
+            tableRow("repaid", viewModel.taxbalanceDetails.taxRepaid),
+            tableRow("payments", Some(viewModel.taxbalanceDetails.totalPayments)),
+            tableRow("adjustments", Some(viewModel.taxbalanceDetails.totalOtherAdjustments)),
+            tableRow("total", Some(viewModel.taxbalanceDetails.total), isBold = true)
+        ).flatten,
+        classes = "forecast_table",
+        firstCellIsHeader = true
+    ))
+}
