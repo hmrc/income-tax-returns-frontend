@@ -68,7 +68,7 @@
         content = Text(messages("proof-of-your-income.calculation.incomplete.warning"))
     ))
 }else {
-    @p(id = Some("calculation-complete-p1")){
+    @p(id = Some("calculation-complete-p1"), classes = "govuk-body proof-of-income"){
         @messages("proof-of-your-income.calculation.complete.p1")
     }
     @p(){

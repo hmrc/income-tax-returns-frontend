@@ -23,7 +23,6 @@
 @this(
     mainTemplate: unifiedLayout,
     govukTable: GovukTable
-
 )
 
 @(viewModel: ProofOfYourIncomeCalculationViewModel)(implicit messages: Messages)
@@ -31,35 +30,44 @@
 @getMessage(message: String) = @{
     messages(s"proof-of-your-income.calculation.table.$message")
 }
+
 @incomeReceivedTableHeading = @{
     Some(Seq(
         HeadCell(
-            content = Text(""),
+            content = Text("")
         ),
         HeadCell(
-            content = Text(messages("taxCal_breakdown.table.amount")),
+            content = Text(messages("proof-of-your-income.calculation.table.total")),
             classes = "govuk-table__cell--numeric bold"
         )
     ))
 }
+
 @incomeReceivedTableRows = @{
-    val rows: Seq[Seq[TableRow]] = viewModel.definedFields.map { field =>
+    viewModel.incomeReceivedRowData.map { case (messageKey, amount, bold) =>
+        val labelClasses = if (bold) "govuk-table__cell govuk-!-font-weight-bold" else "govuk-table__cell"
+        val valueClasses = if (bold) {
+            "govuk-table__cell govuk-!-font-weight-bold govuk-table__cell--numeric no-wrap bold"
+        } else {
+            "govuk-table__cell govuk-table__cell--numeric no-wrap"
+        }
+
         Seq(
             TableRow(
-                content = Text(getMessage(field.name))
+                content = HtmlContent(getMessage(messageKey)),
+                classes = labelClasses
             ),
             TableRow(
-                content = HtmlContent(field.value.toCurrency),
-                classes = "govuk-table__cell--numeric no-wrap"
+                content = HtmlContent(amount.toCurrency),
+                classes = valueClasses
             )
         )
     }
-    Some(rows)
 }
 
 @govukTable(Table(
     head = incomeReceivedTableHeading,
-    rows = incomeReceivedTableRows.getOrElse(Seq.empty),
+    rows = incomeReceivedTableRows,
     caption = Some(messages("proof-of-your-income.calculation.table.head")),
     captionClasses = "govuk-heading-m govuk-!-margin-bottom-0",
     attributes = Map("id" -> "income-received-table")
