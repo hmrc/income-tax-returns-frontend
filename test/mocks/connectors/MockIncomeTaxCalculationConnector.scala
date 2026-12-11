@@ -44,8 +44,7 @@ trait MockIncomeTaxCalculationConnector extends UnitSpec with BeforeAndAfterEach
     when(mockIncomeTaxCalculationConnector.getCalculationsFinalisationSummaryResponse(
       ArgumentMatchers.eq(mtditid),
       ArgumentMatchers.eq(taxYear),
-      ArgumentMatchers.eq(taxableEntityId),
-      ArgumentMatchers.eq(calculationId)
+      ArgumentMatchers.eq(taxableEntityId)
     )(ArgumentMatchers.any(), ArgumentMatchers.any())) thenReturn Future.successful(response)
   }
 

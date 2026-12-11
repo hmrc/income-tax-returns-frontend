@@ -38,8 +38,8 @@ class IncomeTaxCalculationConnector @Inject()(http: HttpClientV2, config: Fronte
   def getCalculationResponseByCalcIdUrl(nino: String, calcId: String): String =
     s"$baseUrl/income-tax-calculation/income-tax/nino/$nino/calc-id/$calcId/calculation-details"
 
-  def getCalculationsFinalisationSummaryUrl(taxYear: String, taxableEntityId: String, calculationId: String) =
-    s"$baseUrl/income-tax-calculation/calculations-finalisation-summary/taxYear/$taxYear/taxableEntityId/$taxableEntityId/calculationId/$calculationId"
+  def getCalculationsFinalisationSummaryUrl(taxYear: String, taxableEntityId: String) =
+    s"$baseUrl/income-tax-calculation/calculations-finalisation-summary/taxYear/$taxYear/taxableEntityId/$taxableEntityId"
 
   def isErrorLevelStatus(status: Int): Boolean =
     status >= 500 && (status != SERVICE_UNAVAILABLE && status != BAD_GATEWAY)
@@ -107,11 +107,11 @@ class IncomeTaxCalculationConnector @Inject()(http: HttpClientV2, config: Fronte
     }
   }
 
-  def getCalculationsFinalisationSummaryResponse(mtditid: String, taxYear: String, taxableEntityId: String, calculationId: String)
+  def getCalculationsFinalisationSummaryResponse(mtditid: String, taxYear: String, taxableEntityId: String)
                                                 (implicit headerCarrier: HeaderCarrier,
                                                  ec: ExecutionContext): Future[TaxLiabilitySummaryDataSA302ResponseModel] = {
 
-    http.get(url"${getCalculationsFinalisationSummaryUrl(taxYear, taxableEntityId, calculationId)}")
+    http.get(url"${getCalculationsFinalisationSummaryUrl(taxYear, taxableEntityId)}")
       .setHeader("mtditid" -> mtditid)
       .execute[HttpResponse] map { response =>
       response.status match {

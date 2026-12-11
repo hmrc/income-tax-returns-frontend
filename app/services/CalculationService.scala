@@ -81,9 +81,9 @@ class CalculationService @Inject()(
     incomeTaxCalculationConnector.getCalculationResponse(mtditid, nino, taxYear.toString, calculationRecord)
   }
   
-  def getCalculationsFinalisationSummaryResponse(mtditid: String, taxYear: String, taxableEntityId: String, calculationId: String)
+  def getCalculationsFinalisationSummaryResponse(mtditid: String, taxYear: String, taxableEntityId: String)
                                                 (implicit headerCarrier: HeaderCarrier,
                                                  ec: ExecutionContext): Future[TaxLiabilitySummaryDataSA302ResponseModel] = {
-    incomeTaxCalculationConnector.getCalculationsFinalisationSummaryResponse(mtditid, taxYear, taxableEntityId, calculationId)
+    incomeTaxCalculationConnector.getCalculationsFinalisationSummaryResponse(mtditid, taxYear, taxableEntityId)
   }
 }

@@ -20,15 +20,13 @@ import auth.{AuthActions, MtdItUser}
 import config.{FrontendAppConfig, ItvcErrorHandler}
 import config.featureswitch.FeatureSwitching
 import models.admin.MortgageEvidence
-import models.calculationList.{CalculationListErrorModel, CalculationListModel}
-import models.core.Nino
 import models.incomeSourceDetails.TaxYear
 import models.liabilitycalculation.sa302.{TaxLiabilitySummaryDataSA302Error, TaxLiabilitySummaryDataSA302Model}
 import models.liabilitycalculation.viewmodels.ProofOfYourIncomeCalculationViewModel
 import play.api.Logging
 import play.api.i18n.I18nSupport
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Result}
-import services.{CalculationListService, CalculationService}
+import services.CalculationService
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import views.html.ProofOfYourIncomeCalculationView
@@ -40,7 +38,6 @@ import scala.concurrent.{ExecutionContext, Future}
 class ProofOfYourIncomeCalculationController @Inject()(authActions: AuthActions,
                                                        view: ProofOfYourIncomeCalculationView,
                                                        calculationService: CalculationService,
-                                                       calculationListService: CalculationListService,
                                                        itvcErrorHandler: ItvcErrorHandler)
                                                       (implicit val ec: ExecutionContext,
                                                        mcc: MessagesControllerComponents,
@@ -72,18 +69,13 @@ class ProofOfYourIncomeCalculationController @Inject()(authActions: AuthActions,
     val tyAsInt = taxYear.toInt
     val taxYearTemp = TaxYear(tyAsInt - 1, tyAsInt)
 
-    calculationListService.getCalculationList(Nino(taxableEntityId), taxYear, mtditid).flatMap{
-      case res: CalculationListModel => {
-        calculationService.getCalculationsFinalisationSummaryResponse(mtditid, taxYearTemp.formatAsShortYearRange, taxableEntityId, res.calculationId.get).map {
-                case successModel: TaxLiabilitySummaryDataSA302Model => {
-                  val viewModel = ProofOfYourIncomeCalculationViewModel(successModel.metadata.map(_.calculationType.name), user.userName,
-                    taxYearTemp.startYear.toString, taxYearTemp.endYear.toString, successModel.data, user.saUtr)
-                  Ok(view(Some(backUrl), isAgent, viewModel))
-                }
-                case _: TaxLiabilitySummaryDataSA302Error => itvcErrorHandler.showInternalServerError()
+      calculationService.getCalculationsFinalisationSummaryResponse(mtditid, taxYearTemp.formatAsShortYearRange, taxableEntityId).map {
+              case successModel: TaxLiabilitySummaryDataSA302Model => {
+                val viewModel = ProofOfYourIncomeCalculationViewModel(successModel.metadata.map(_.calculationType.name), user.userName,
+                  taxYearTemp.startYear.toString, taxYearTemp.endYear.toString, successModel.data, user.saUtr)
+                Ok(view(Some(backUrl), isAgent, viewModel))
               }
-      }
-      case _: CalculationListErrorModel => Future.successful(itvcErrorHandler.showInternalServerError())
+              case _: TaxLiabilitySummaryDataSA302Error => itvcErrorHandler.showInternalServerError()
+            }
     }
-  }
 }

@@ -191,14 +191,14 @@ class CalculationServiceSpec extends TestSupport with MockIncomeTaxCalculationCo
       "return a TaxLiabilitySummaryDataSA302ResponseModel" in {
         mockGetCalculationsFinalisationSummaryResponse(testMtditid, "2026", testNino, calculationId)(SA302ResponseModel)
 
-        TestCalculationServiceFeatureDisabled.getCalculationsFinalisationSummaryResponse(testMtditid, "2026", testNino, calculationId).futureValue shouldBe SA302ResponseModel
+        TestCalculationServiceFeatureDisabled.getCalculationsFinalisationSummaryResponse(testMtditid, "2026", testNino).futureValue shouldBe SA302ResponseModel
       }
     }
     "INTERNAL_SERVER_ERROR response is returned from the IncomeTaxCalculationConnector" should {
       "return a TaxLiabilitySummaryDataSA302Error" in {
         mockGetCalculationsFinalisationSummaryResponse(testMtditid, "2026", testNino, calculationId)(SA302ErrorResponseModel)
 
-        TestCalculationServiceFeatureDisabled.getCalculationsFinalisationSummaryResponse(testMtditid, "2026", testNino, calculationId).futureValue shouldBe SA302ErrorResponseModel
+        TestCalculationServiceFeatureDisabled.getCalculationsFinalisationSummaryResponse(testMtditid, "2026", testNino).futureValue shouldBe SA302ErrorResponseModel
       }
     }
   }

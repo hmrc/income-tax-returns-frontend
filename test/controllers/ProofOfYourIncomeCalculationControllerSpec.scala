@@ -22,9 +22,8 @@ import enums.CalculationType.{DECLARE_FINALISATION, INTENT_TO_AMEND}
 import enums.TaxRegimeType.UK
 import enums.{CalculationType, MTDIndividual, MTDPrimaryAgent, MTDUserRole}
 import mocks.auth.MockAuthActions
-import mocks.services.{MockCalculationListService, MockCalculationService}
+import mocks.services.MockCalculationService
 import models.admin.MortgageEvidence
-import models.calculationList.CalculationListModel
 import models.liabilitycalculation.sa302.{Data, Metadata, TaxLiabilitySummaryDataSA302Model}
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
@@ -34,18 +33,17 @@ import play.api
 import play.api.Application
 import play.api.http.Status
 import play.api.test.Helpers.*
-import services.{CalculationListService, CalculationService}
+import services.CalculationService
 import views.html.ProofOfYourIncomeCalculationView
 
 import scala.concurrent.Future
 
 class ProofOfYourIncomeCalculationControllerSpec extends MockAuthActions
-with MockCalculationService with MockCalculationListService {
+with MockCalculationService {
 
   override lazy val app: Application = applicationBuilderWithAuthBindings
     .overrides(
       api.inject.bind[CalculationService].toInstance(mockCalculationService),
-      api.inject.bind[CalculationListService].toInstance(mockCalculationListService)
     ).build()
 
   val view: ProofOfYourIncomeCalculationView = app.injector.instanceOf(classOf[ProofOfYourIncomeCalculationView])
@@ -86,10 +84,8 @@ with MockCalculationService with MockCalculationListService {
         "render view your calculation page" when{
           "return is complete and FS is enabled" in {
             mockSingleBusinessIncomeSource()
-            when(mockCalculationService.getCalculationsFinalisationSummaryResponse(any(), any(), any(), any())(any(), any()))
+            when(mockCalculationService.getCalculationsFinalisationSummaryResponse(any(), any(), any())(any(), any()))
               .thenReturn(Future.successful(getSA302Response(DECLARE_FINALISATION)))
-            when(mockCalculationListService.getCalculationList(any(), any(), any())(any()))
-              .thenReturn(Future.successful(CalculationListModel(crystallised = Some(true), calculationId = Some("calcId-123"))))
             val activeSwitches = List(MortgageEvidence)
             setupMockSuccess(mtdRole, enabledFeatures = activeSwitches)
             val result = action(fakeRequest)
@@ -103,10 +99,8 @@ with MockCalculationService with MockCalculationListService {
 
           "return is incomplete and FS is enabled" in {
             mockSingleBusinessIncomeSource()
-            when(mockCalculationService.getCalculationsFinalisationSummaryResponse(any(), any(), any(), any())(any(), any()))
+            when(mockCalculationService.getCalculationsFinalisationSummaryResponse(any(), any(), any())(any(), any()))
               .thenReturn(Future.successful(getSA302Response(INTENT_TO_AMEND)))
-            when(mockCalculationListService.getCalculationList(any(), any(), any())(any()))
-              .thenReturn(Future.successful(CalculationListModel(crystallised = Some(true), calculationId = Some("calcId-123"))))
             val activeSwitches = List(MortgageEvidence)
             setupMockSuccess(mtdRole, enabledFeatures = activeSwitches)
             val result = action(fakeRequest)
