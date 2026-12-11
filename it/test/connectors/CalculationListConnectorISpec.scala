@@ -53,7 +53,7 @@ class CalculationListConnectorISpec extends AnyWordSpec with ComponentSpecBase w
 
           val result = connector.getCalculationList(Nino(nino), taxYearEnd, testMtditid).futureValue
 
-          result shouldBe CalculationListModel(Some(false))
+          result shouldBe CalculationListModel(Some(false), calculationId = Some("TEST_ID"))
           WiremockHelper.verifyGet(s"/income-tax-calculation/calculation-list/$nino/$taxYearEnd")
         }
         "return a successful response (crystallised, not the first entry in the calculations list)" in {
@@ -80,7 +80,7 @@ class CalculationListConnectorISpec extends AnyWordSpec with ComponentSpecBase w
 
           val result = connector.getCalculationList(Nino(nino), taxYearEnd, testMtditid).futureValue
 
-          result shouldBe CalculationListModel(Some(true))
+          result shouldBe CalculationListModel(Some(true), calculationId = Some("TEST_ID_1"))
           WiremockHelper.verifyGet(s"/income-tax-calculation/calculation-list/$nino/$taxYearEnd")
         }
         "return an error when the request fails" in {

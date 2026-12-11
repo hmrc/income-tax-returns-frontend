@@ -23,7 +23,8 @@ object CalculationListTestConstants {
   val jsonResponseFull: JsValue = Json.parse(
     """
       |{
-      |   "crystallised": true
+      |   "crystallised": true,
+      |   "calculationId": "id1"
       |}
       |""".stripMargin)
 
@@ -66,19 +67,20 @@ object CalculationListTestConstants {
 
   val calculationListFull: CalculationListResponseModel = {
     CalculationListModel(
-      crystallised = Some(true)
-    )
+      crystallised = Some(true),
+      calculationId = Some("id1")    )
   }
 
   val calculationListFalseFull: CalculationListResponseModel = {
     CalculationListModel(
-      crystallised = Some(false)
+      crystallised = Some(false),
+      calculationId = Some("id1")
     )
   }
   
   val calculationListMin: CalculationListResponseModel = {
     CalculationListModel(
-      crystallised = None
-    )
+      crystallised = None,
+      calculationId = Some("id1")    )
   }
 }

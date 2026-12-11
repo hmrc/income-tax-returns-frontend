@@ -1,0 +1,81 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import views.html.layouts.unifiedLayout
+@import views.html.components._
+@import uk.gov.hmrc.govukfrontend.views.html.components._
+@import models.liabilitycalculation.viewmodels.ProofOfYourIncomeCalculationViewModel
+@import views.html.partials.overview.ProofOfYourIncomeCalculationIncomeReceivedPartial
+
+
+@this(
+    mainTemplate: unifiedLayout,
+    govukWarningText : GovukWarningText,
+    h1: h1,
+    p: p,
+    incomeReceivedPartial: ProofOfYourIncomeCalculationIncomeReceivedPartial
+)
+
+@(backUrl: Option[String], isAgent: Boolean, viewModel: ProofOfYourIncomeCalculationViewModel)(implicit request: Request[_], messages: Messages)
+
+
+@mainTemplate(
+    pageTitle = messages("proof-of-your-income.calculation.page.title"),
+    backUrl = backUrl,
+    isAgent = isAgent,
+    useFallbackBackLink = true,
+    btaAndPtaServiceNavigation = None
+) {
+
+@if(viewModel.utr.isDefined){
+    @p(classes = "govuk-body utr-paragraph", id = Some("utr-p")){
+        @messages("proof-of-your-income.calculation.utr", viewModel.utr.get)
+    }
+}
+@if(!viewModel.isCalculationConfirmed){
+    @p(classes = "govuk-body tax-return-status", id = Some("calculation-not-complete-p")){
+        @messages("proof-of-your-income.calculation.not-completed.p")
+    }
+
+}else {
+    @p(classes = "govuk-body tax-return-status", id = Some("calculation-complete-p")){
+        @messages("proof-of-your-income.calculation.completed.p")
+    }
+}
+@if(viewModel.usersName.isDefined){
+    @p(classes = "govuk-caption-xl"){
+        @messages("proof-of-your-income.calculation.name", viewModel.usersName.get, viewModel.startYear, viewModel.endYear)
+    }
+}
+
+@h1(msg = messages("proof-of-your-income.calculation.title"), id = Some("heading"))
+
+@if(!viewModel.isCalculationConfirmed){
+    @govukWarningText(WarningText(
+        content = Text(messages("proof-of-your-income.calculation.incomplete.warning")),
+        attributes = Map("id" -> "not-completed-warning")
+    ))
+}else {
+    @p(id = Some("calculation-complete-p1"), classes = "govuk-body proof-of-income"){
+        @messages("proof-of-your-income.calculation.complete.p1")
+    }
+    @p(){
+        @messages("proof-of-your-income.calculation.complete.p2")
+    }
+}
+
+@incomeReceivedPartial(viewModel)
+}

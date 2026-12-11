@@ -88,3 +88,15 @@ $govuk-suppressed-warnings: ("libsass");
 .govuk-tag {
     max-width: none;
 }
+.tax-return-status {
+    text-align: right;
+    font-weight: 600;
+}
+
+.utr-paragraph {
+    text-align: right;
+    margin-bottom: 0;
+}
+.proof-of-income{
+    font-weight: bold;
+}

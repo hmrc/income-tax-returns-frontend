@@ -26,7 +26,7 @@ case class ProofOfYourIncomeCardViewModel(taxYearStart: Int,
 
   val calculationTypeIsValid: Boolean = ("DF", "CA", "IF", "IA", "CR", "AM", "IC").toList.contains(calculationType)
   val itsCurrentTaxYear: Boolean = taxYearStart == currentYear
-
+  val taxYearEnd = taxYearStart + 1
   def getCardHeader()(implicit messages: Messages): String = {
     if (!isLegacy) {
       if(itsCurrentTaxYear) {

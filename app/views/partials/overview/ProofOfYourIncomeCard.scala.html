@@ -22,13 +22,17 @@ govukSummaryList: GovukSummaryList,
 appConfig: config.FrontendAppConfig
 )
 
-@(model: ProofOfYourIncomeCardViewModel)(implicit messages: Messages)
+@(model: ProofOfYourIncomeCardViewModel, isAgent: Boolean)(implicit messages: Messages)
 
 @getLegacyLink() = @{
     if(model.isLegacy) {
         appConfig.saViewLandPService(model.saUtr.get)
     }else {
-        "#"
+       if(isAgent){
+            controllers.routes.ProofOfYourIncomeCalculationController.showAgent(model.taxYearEnd.toString).url
+        }else {
+            controllers.routes.ProofOfYourIncomeCalculationController.show(model.taxYearEnd.toString).url
+        }
     }
 }
 @getSummaryList = @{
