@@ -26,24 +26,23 @@ class ProofOfYourIncomeCardSpec extends TestSupport {
   private val view = app.injector.instanceOf[ProofOfYourIncomeCard]
   private val appConfig = app.injector.instanceOf[FrontendAppConfig]
   private val model = ProofOfYourIncomeCardViewModel(2021, "DF", 2023, false, None)
-  private val calculationId = "test-calculation"
 
   Seq(false, true).foreach { isAgent =>
     val prefix = if (isAgent) "/agents" else ""
 
     s"the card for isAgent=$isAgent" should {
       "link the income and tax rows to their respective destinations" in {
-        val rows = Jsoup.parse(view(model, isAgent, calculationId).body).select(".govuk-summary-list__row")
+        val rows = Jsoup.parse(view(model, isAgent).body).select(".govuk-summary-list__row")
 
         rows.size() shouldBe 2
         rows.get(0).select("a").attr("href") shouldBe
-          s"/manage-self-assessment/calculations$prefix/manage-self-assessment/calculations/proof-of-income/21-22/sa302"
+          s"/manage-self-assessment/calculations$prefix/manage-self-assessment/calculations/proof-of-income/2022/sa302"
         rows.get(1).select("a").attr("href") shouldBe
-          s"/manage-self-assessment/calculations$prefix/mortgage-evidence/proof-of-tax/2022"
+          s"/manage-self-assessment/calculations$prefix/manage-self-assessment/calculations/proof-of-income/2022/tax-overview"
       }
 
       "not link the unavailable tax row for an incomplete calculation" in {
-        val rows = Jsoup.parse(view(model.copy(calculationType = "IF"), isAgent, calculationId).body)
+        val rows = Jsoup.parse(view(model.copy(calculationType = "IF"), isAgent).body)
           .select(".govuk-summary-list__row")
 
         rows.size() shouldBe 2
@@ -53,7 +52,7 @@ class ProofOfYourIncomeCardSpec extends TestSupport {
 
       "keep the legacy row linked to the SA viewer" in {
         val utr = "1234567890"
-        val rows = Jsoup.parse(view(model.copy(isLegacy = true, saUtr = Some(utr)), isAgent, calculationId).body)
+        val rows = Jsoup.parse(view(model.copy(isLegacy = true, saUtr = Some(utr)), isAgent).body)
           .select(".govuk-summary-list__row")
 
         rows.size() shouldBe 1

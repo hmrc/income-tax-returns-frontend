@@ -28,8 +28,8 @@ import testConstants.ReturnIntegrationTestConstants.businessAndPropertyResponseW
 class ProofOfYourTaxCalculationControllerISpec extends ControllerISpecHelper {
 
   val taxYear = "2024"
-  val endpoint = s"/mortgage-evidence/proof-of-tax/$taxYear"
-  val agentEndpoint = s"/agents/mortgage-evidence/proof-of-tax/$taxYear"
+  val endpoint = s"/manage-self-assessment/calculations/proof-of-income/$taxYear/tax-overview"
+  val agentEndpoint = s"/agents/manage-self-assessment/calculations/proof-of-income/$taxYear/tax-overview"
   val downstreamPath = s"/income-tax-calculation/tax-year-overviews/$testNino/$taxYear"
   val taxYearOverviewJson =
     """
