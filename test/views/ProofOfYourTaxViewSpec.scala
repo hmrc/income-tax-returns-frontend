@@ -32,7 +32,7 @@ class ProofOfYourTaxViewSpec extends TestSupport {
     "show the income tax region immediately below the heading in English and Welsh" in {
       for {
         region <- TaxRegimeType.values.toSeq
-        (language, prefix) <- Seq("en" -> "Income tax status:", "cy" -> "Statws treth incwm:")
+        (language, prefix) <- Seq("en" -> "Income tax status:", "cy" -> "Statws Treth Incwm:")
         isAgent <- Seq(false, true)
       } {
         val overview = TaxYearOverview(TaxpayerDetails("AA123456A", "2024", region), balance)

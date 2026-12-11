@@ -101,5 +101,5 @@ GET         /manage-self-assessment/calculations/proof-of-income/:taxYear/sa302 
 GET         /agents/manage-self-assessment/calculations/proof-of-income/:taxYear/sa302    controllers.ProofOfYourIncomeCalculationController.showAgent(taxYear: String)
 
 #Proof of your tax
-GET         /mortgage-evidence/proof-of-tax/:taxYear                     controllers.ProofOfYourTaxCalculationController.show(taxYear: String)
-GET         /agents/mortgage-evidence/proof-of-tax/:taxYear              controllers.ProofOfYourTaxCalculationController.showAgent(taxYear: String)
+GET         /manage-self-assessment/calculations/proof-of-income/:taxYear/tax-overview         controllers.ProofOfYourTaxCalculationController.show(taxYear: String)
+GET         /agents/manage-self-assessment/calculations/proof-of-income/:taxYear/tax-overview  controllers.ProofOfYourTaxCalculationController.showAgent(taxYear: String)

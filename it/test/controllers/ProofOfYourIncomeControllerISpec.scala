@@ -35,7 +35,7 @@ class ProofOfYourIncomeControllerISpec extends ControllerISpecHelper {
   Seq(MTDIndividual, MTDPrimaryAgent).foreach { role =>
     val prefix = if (role == MTDIndividual) "" else "/agents"
     val incomePath = s"$prefix/mortgage-evidence/proof-of-income"
-    val taxPath = s"$prefix/mortgage-evidence/proof-of-tax/2022"
+    val taxPath = s"$prefix/manage-self-assessment/calculations/proof-of-income/2022/tax-overview"
     val cookies = getAdditionalCookies(role)
 
     def stubPage(calculationType: String): Unit = {
