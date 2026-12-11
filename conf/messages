@@ -406,7 +406,7 @@ proof-of-your-income.calculation.table.benefitsAndExpensesReceived              
 proof-of-your-income.calculation.table.allowableExpenses                                        = <em>minus</em> Allowable expenses
 proof-of-your-income.calculation.table.totalFromAllEmployments                                  = Total from all employments
 proof-of-your-income.calculation.table.shareSchemes                                             = Share schemes
-proof-of-your-income.calculation.table.selfEmploymentProfit                                     = Profit from self-employments
+proof-of-your-income.calculation.table.selfEmploymentProfit                                     = Profit from self-employment
 proof-of-your-income.calculation.table.profitFromPartnerships                                   = Profit from partnerships
 proof-of-your-income.calculation.table.interestFromPartnerships                                 = Interest from partnerships
 proof-of-your-income.calculation.table.dividendsFromPartnerships                                = Dividends from partnerships
