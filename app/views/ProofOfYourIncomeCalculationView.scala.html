@@ -65,7 +65,8 @@
 
 @if(!viewModel.isCalculationConfirmed){
     @govukWarningText(WarningText(
-        content = Text(messages("proof-of-your-income.calculation.incomplete.warning"))
+        content = Text(messages("proof-of-your-income.calculation.incomplete.warning")),
+        attributes = Map("id" -> "not-completed-warning")
     ))
 }else {
     @p(id = Some("calculation-complete-p1"), classes = "govuk-body proof-of-income"){
