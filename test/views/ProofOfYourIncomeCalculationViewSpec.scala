@@ -190,7 +190,7 @@ class ProofOfYourIncomeCalculationViewSpec extends ViewSpec {
         document.getElementById("calculation-not-complete-p").text shouldBe messages("proof-of-your-income.calculation.not-completed.p")
       }
       "have table present" in new Setup(view) {
-        Option(document.getElementById("income-received-table")).isDefined shouldBe true
+        document.select(Selectors.id("income-received-table")).nonEmpty shouldBe true
       }
       "have warning since return is not complete" in new Setup(view) {
         document.getElementById("not-completed-warning").text shouldBe s"! Warning ${messages("proof-of-your-income.calculation.incomplete.warning")}"

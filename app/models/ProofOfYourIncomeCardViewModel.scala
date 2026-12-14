@@ -26,16 +26,17 @@ case class ProofOfYourIncomeCardViewModel(taxYearStart: Int,
 
   val calculationTypeIsValid: Boolean = ("DF", "CA", "IF", "IA", "CR", "AM", "IC").toList.contains(calculationType)
   val itsCurrentTaxYear: Boolean = taxYearStart == currentYear
-  val taxYearEnd = taxYearStart + 1
+  val taxYearEnd: Int = taxYearStart + 1
+
   def getCardHeader()(implicit messages: Messages): String = {
     if (!isLegacy) {
       if(itsCurrentTaxYear) {
-        messages("newHome.overview.tax-year.proofOfIncome.card.currentTY.header", taxYearStart.toString, (taxYearStart + 1).toString)
+        messages("newHome.overview.tax-year.proofOfIncome.card.currentTY.header", taxYearStart.toString, taxYearEnd.toString)
       }else {
-        messages("newHome.overview.tax-year.proofOfIncome.card.previousTY.header", taxYearStart.toString, (taxYearStart + 1).toString)
+        messages("newHome.overview.tax-year.proofOfIncome.card.previousTY.header", taxYearStart.toString, taxYearEnd.toString)
       }
     } else {
-      messages("newHome.overview.tax-year.proofOfIncome.card.legacy.header", taxYearStart.toString, (taxYearStart + 1).toString)
+      messages("newHome.overview.tax-year.proofOfIncome.card.legacy.header", taxYearStart.toString, taxYearEnd.toString)
     }
   }
 
