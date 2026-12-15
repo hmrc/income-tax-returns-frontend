@@ -69,12 +69,13 @@
         attributes = Map("id" -> "not-completed-warning")
     ))
 }else {
-    @p(id = Some("calculation-complete-p1"), classes = "govuk-body proof-of-income"){
-        @messages("proof-of-your-income.calculation.complete.p1")
-    }
     @p(){
         @messages("proof-of-your-income.calculation.complete.p2")
     }
+
+     @p(id = Some("calculation-complete-p1"), classes = "govuk-body proof-of-income"){
+            @messages("proof-of-your-income.calculation.complete.p1")
+        }
 }
 
 @incomeReceivedPartial(viewModel)
