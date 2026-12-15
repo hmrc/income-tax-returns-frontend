@@ -575,6 +575,7 @@ abstract class TaxCalcBreakdownViewBehaviour extends ViewSpec {
       lazy val viewAdChPensionLumpSum = taxCalcBreakdown(taxDueSummaryViewModelPensionLumpSum, taxYear, backUrl)
       lazy val viewAdChWinterFuelPaymentCharge = taxCalcBreakdown(taxDueSummaryViewModelWinterFuelPayment, taxYear, backUrl)
       lazy val viewAdChPensionSavings = taxCalcBreakdown(taxDueSummaryViewModelPensionSavings, taxYear, backUrl)
+      lazy val viewDebtCodedOut = taxCalcBreakdown(TaxDueSummaryViewModel(debtCodedOut = Some(123.45)), taxYear, backUrl)
       lazy val zeroIncome = taxCalcBreakdown(taxDueSummaryViewModelZeroIncome, taxYear, backUrl)
 
       "have the correct title" in new Setup(view) {
@@ -906,6 +907,18 @@ abstract class TaxCalcBreakdownViewBehaviour extends ViewSpec {
             (3, messages("taxCal_breakdown.table.saUnderpaymentsCodedOut", "2017", "2018"), "£400.00"),
             (4, messages("taxCal_breakdown.table.totalAnnuityPaymentsTaxCharged"), "£367.21"),
             (5, messages("taxCal_breakdown.table.totalRoyaltyPaymentsTaxCharged"), "£240.35")
+          )
+        )
+      }
+
+      "have an other charges table with outstanding debt collected through PAYE" which {
+        shouldHaveACorrectTableContent(viewDebtCodedOut)(
+          tableNumber = 1,
+          expectedCaption = messages("taxCal_breakdown.table.other_charges"),
+          expectedTableRows = Table(
+            ("row index", "column 1", "column 2"),
+            (0, messages("taxCal_breakdown.table.head.charge_type"), amountTableHeader),
+            (1, messages("taxCal_breakdown.table.debtCodedOut"), "£123.45")
           )
         )
       }
