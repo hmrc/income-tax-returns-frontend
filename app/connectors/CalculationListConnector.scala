@@ -54,9 +54,11 @@ class CalculationListConnector @Inject()(val http: HttpClientV2,
           val nestedCrystallised: Option[Boolean] =
             (response.json \ "calculations").validate[Seq[CalculationListModel]].asOpt
               .map(_.exists(_.crystallised.contains(true)))
-
+          val calculationsOpt: Option[Seq[CalculationListModel]] =
+            (response.json \ "calculations").validate[Seq[CalculationListModel]].asOpt
+          val calcId = calculationsOpt.flatMap(_.view.flatMap(_.calculationId).headOption)
           nestedCrystallised
-            .map(isCrystallised => CalculationListModel(Some(isCrystallised)))
+            .map(isCrystallised => CalculationListModel(Some(isCrystallised), calcId))
             .orElse(response.json.validate[CalculationListModel].asOpt)
             .getOrElse {
               logger.error("Json validation error parsing calculation list response")

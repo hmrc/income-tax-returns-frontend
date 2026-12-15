@@ -37,6 +37,6 @@
   <p class="govuk-body">@messages("newHome.overview.tax-year.proofOfIncome.p2")</p>
 
  @viewModel.map { model =>
-  @card(model)
+  @card(model, isAgent)
  }
  }

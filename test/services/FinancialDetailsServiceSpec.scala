@@ -50,11 +50,11 @@ class FinancialDetailsServiceSpec extends TestSupport with MockFinancialDetailsC
     financialDetailsService
   }
 
-  val calculationListSuccessResponseModelNonCrystallised: CalculationListResponseModel = CalculationListModel(crystallised = Some(false))
+  val calculationListSuccessResponseModelNonCrystallised: CalculationListResponseModel = CalculationListModel(crystallised = Some(false), calculationId = Some("calcId-123"))
 
-  val calculationListSuccessResponseModelCrystallisationMissing: CalculationListResponseModel = CalculationListModel(crystallised = None)
+  val calculationListSuccessResponseModelCrystallisationMissing: CalculationListResponseModel = CalculationListModel(crystallised = None, calculationId = Some("calcId-123"))
   val calculationListSuccessResponseModelCrystallised: CalculationListResponseModel =
-    CalculationListModel(crystallised = Some(true))
+    CalculationListModel(crystallised = Some(true), calculationId = Some("calcId-123"))
 
   lazy val financialDetailsService = newFixture()
 
