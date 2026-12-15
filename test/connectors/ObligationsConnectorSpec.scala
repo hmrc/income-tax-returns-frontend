@@ -64,66 +64,10 @@ class ObligationsConnectorSpec extends TestSupport with MockHttpV2 with MockAudi
     val connector = new ObligationsConnector(mockHttpClientV2, mockAuditingService, getAppConfig)
   }
 
-  "getOpenObligationsUrl" should {
-    "return the correct url" in new Setup {
-      connector.getOpenObligationsUrl(testNino) shouldBe s"$baseUrl/income-tax-obligations/$testNino/open-obligations"
-    }
-  }
-
   "getAllObligationsUrl" should {
     "return the correct url" in new Setup {
       connector.getAllObligationsDateRangeUrl(fromDate, toDate, testNino) shouldBe s"$baseUrl/income-tax-obligations/$testNino/obligations/from/$fromDate/to/$toDate"
     }
-  }
-
-  "getOpenObligations" should {
-
-    val successResponse = HttpResponse(status = Status.OK, json = obligationsDataFromJson, headers = Map.empty)
-    val successResponseBadJson = HttpResponse(status = Status.OK, json = Json.parse("{}"), headers = Map.empty)
-    val emptyResponse = HttpResponse(status = Status.NOT_FOUND, json = Json.parse("{}"), headers = Map.empty)
-    val badResponse = HttpResponse(status = Status.BAD_REQUEST, body = "Error Message")
-
-    val getNextUpdatesTestUrl = s"http://localhost:9999/income-tax-obligations/$testNino/open-obligations"
-
-    "return a SuccessResponse with JSON in case of success" in new Setup {
-      setupMockHttpV2Get(s"$getNextUpdatesTestUrl")(successResponse)
-
-      val result: Future[ObligationsResponseModel] = connector.getOpenObligations()
-      result.futureValue shouldBe obligationsDataSelfEmploymentOnlySuccessModel
-
-      verifyViewObligationsResponseAuditEvent(testSelfEmploymentId, nextUpdatesDataSelfEmploymentSuccessModel.obligations)
-    }
-
-    "return ErrorResponse model in case of failure" in new Setup {
-      setupMockHttpV2Get(s"$getNextUpdatesTestUrl")(badResponse)
-
-      val result: Future[ObligationsResponseModel] = connector.getOpenObligations()
-      result.futureValue shouldBe ObligationsErrorModel(Status.BAD_REQUEST, "Error Message")
-
-    }
-
-    "return BusinessListError model when bad JSON is received" in new Setup {
-      setupMockHttpV2Get(s"$getNextUpdatesTestUrl")(successResponseBadJson)
-
-      val result: Future[ObligationsResponseModel] = connector.getOpenObligations()
-      result.futureValue shouldBe ObligationsErrorModel(Status.INTERNAL_SERVER_ERROR, "Json Validation Error. Parsing Next Updates Data Response")
-
-    }
-
-    "return NextUpdatesErrorModel model in case of future failed scenario" in new Setup {
-      setupMockFailedHttpV2Get(s"$getNextUpdatesTestUrl")
-
-      val result: Future[ObligationsResponseModel] = connector.getOpenObligations()
-      result.futureValue shouldBe ObligationsErrorModel(Status.INTERNAL_SERVER_ERROR, s"Unexpected future failed error, unknown error")
-
-    }
-
-    s"return a empty SuccessResponse when $NOT_FOUND or $FORBIDDEN" in new Setup {
-      setupMockHttpV2Get(s"$getNextUpdatesTestUrl")(emptyResponse)
-      val result: Future[ObligationsResponseModel] = connector.getOpenObligations()
-      result.futureValue shouldBe ObligationsModel(Seq.empty)
-    }
-
   }
 
   "getAllObligations" should {

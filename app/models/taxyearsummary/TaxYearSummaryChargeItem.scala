@@ -116,11 +116,6 @@ case class TaxYearSummaryChargeItem(
     case _ => false
   }
 
-  def isCodingOut: Boolean = {
-    val codingOutSubTypes = Seq(Nics2, Accepted, Cancelled)
-    codedOutStatus.exists(subType => codingOutSubTypes.contains(subType))
-  }
-
   def isCodingOutAccepted: Boolean ={
     codedOutStatus.contains(Accepted)
   }
@@ -128,11 +123,6 @@ case class TaxYearSummaryChargeItem(
   def interestIsPaid: Boolean = interestOutstandingAmount match {
     case Some(amount) if amount == 0 => true
     case _ => false
-  }
-
-  def remainingToPay: BigDecimal = {
-    if (isPaid) BigDecimal(0)
-    else outstandingAmount
   }
 
   val isPartPaid: Boolean = outstandingAmount != originalAmount
@@ -149,11 +139,6 @@ case class TaxYearSummaryChargeItem(
     if (isPaid) "paid"
     else if (isPartPaid) "part-paid"
     else "unpaid"
-  }
-
-  def checkIsPaid(isInterestCharge: Boolean): Boolean = {
-    if (isInterestCharge) interestIsPaid
-    else isPaid
   }
 
   def interestRemainingToPay: BigDecimal = {
