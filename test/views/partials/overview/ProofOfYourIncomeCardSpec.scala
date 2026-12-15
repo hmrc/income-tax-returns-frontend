@@ -36,9 +36,9 @@ class ProofOfYourIncomeCardSpec extends TestSupport {
 
         rows.size() shouldBe 2
         rows.get(0).select("a").attr("href") shouldBe
-          s"/manage-self-assessment/calculations$prefix/manage-self-assessment/calculations/proof-of-income/2022/sa302"
+          s"/manage-self-assessment/calculations$prefix/proof-of-income/2022/sa302"
         rows.get(1).select("a").attr("href") shouldBe
-          s"/manage-self-assessment/calculations$prefix/manage-self-assessment/calculations/proof-of-income/2022/tax-overview"
+          s"/manage-self-assessment/calculations$prefix/proof-of-income/2022/tax-overview"
       }
 
       "not link the unavailable tax row for an incomplete calculation" in {
