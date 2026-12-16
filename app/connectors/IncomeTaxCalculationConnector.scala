@@ -139,12 +139,9 @@ class IncomeTaxCalculationConnector @Inject()(http: HttpClientV2, config: Fronte
                         (implicit headerCarrier: HeaderCarrier, ec: ExecutionContext): Future[TaxYearOverview] = {
     val url = url"$baseUrl/income-tax-calculation/tax-year-overviews/$nino/$taxYear"
 
-    println(s"getTaxYearOverview url: $url")
-
     http.get(url)
       .setHeader("mtditid" -> mtditid)
       .execute[HttpResponse] map { response =>
-      println(s"getTaxYearOverview response: $response")
       response.status match {
         case OK => response.json.as[TaxYearOverview]
         case status => throw UpstreamErrorResponse(s"Unexpected status $status from $url", status)
