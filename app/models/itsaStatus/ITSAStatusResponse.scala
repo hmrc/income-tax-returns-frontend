@@ -31,10 +31,6 @@ object ITSAStatusResponseModel {
   given format: Format[ITSAStatusResponseModel] = Json.format[ITSAStatusResponseModel]
 }
 
-object ITSAStatusResponseError {
-  given format: Format[ITSAStatusResponseError] = Json.format[ITSAStatusResponseError]
-}
-
 object ITSAStatusYearOfMigrationModel {
   given format: Format[ITSAStatusYearOfMigrationModel] = Json.format[ITSAStatusYearOfMigrationModel]
 }

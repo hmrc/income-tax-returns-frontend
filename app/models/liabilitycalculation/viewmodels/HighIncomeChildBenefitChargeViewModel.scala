@@ -16,16 +16,9 @@
 
 package models.liabilitycalculation.viewmodels
 
-import play.api.libs.json.{Json, OFormat}
-
 case class HighIncomeChildBenefitChargeViewModel (adjustedNetIncome: BigDecimal,
                                                   amountOfChildBenefitReceived: BigDecimal,
                                                   incomeThreshold: BigDecimal,
                                                   childBenefitChargeTaper: BigDecimal,
                                                   rate: Short,
                                                   highIncomeChildBenefitCharge: BigDecimal)
-
-object HighIncomeChildBenefitChargeViewModel {
-  implicit val format: OFormat[HighIncomeChildBenefitChargeViewModel] = Json.format[HighIncomeChildBenefitChargeViewModel]
-
-}

@@ -117,7 +117,3 @@ object FinancialDetailsModel {
 }
 
 case class FinancialDetailsErrorModel(code: Int, message: String) extends FinancialDetailsResponseModel
-
-object FinancialDetailsErrorModel {
-  implicit val format: Format[FinancialDetailsErrorModel] = Json.format[FinancialDetailsErrorModel]
-}

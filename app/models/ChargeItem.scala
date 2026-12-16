@@ -19,7 +19,6 @@ package models
 import exceptions.CouldNotCreateChargeItemException
 import models.incomeSourceDetails.TaxYear
 import services.DateServiceInterface
-import play.api.libs.json.{Format, Json}
 
 import java.time.LocalDate
 
@@ -58,8 +57,6 @@ case class ChargeItem(
 }
 
 object ChargeItem {
-
-  implicit val format: Format[ChargeItem] = Json.format[ChargeItem]
 
   def filterAllowedCharges(isChargeTypeEnabled: Boolean, chargeType: ChargeType*)
                           (chargeItem: TransactionItem): Boolean = {

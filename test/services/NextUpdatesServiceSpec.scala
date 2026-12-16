@@ -69,9 +69,6 @@ class NextUpdatesServiceSpec extends TestSupport with MockObligationsConnector w
         )(ObligationsModel(Seq(
           GroupedObligationsModel("idOne", List(previousObligation))
         )))
-        setupMockNextUpdates(ObligationsModel(Seq(
-          GroupedObligationsModel("idTwo", List(currentObligation(fixedDate.plusDays(3))))
-        )))
 
         val result = TestNextUpdatesService.getAllObligationsWithinDateRange(
           fromDate = fixedDate.minusDays(1),

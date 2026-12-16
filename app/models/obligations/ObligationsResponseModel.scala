@@ -99,7 +99,3 @@ object ObligationsModel {
 case class ObligationWithIncomeType(incomeType: String, obligation: SingleObligationModel)
 
 case class ObligationsErrorModel(code: Int, message: String) extends ObligationsResponseModel
-
-object ObligationsErrorModel {
-  implicit val format: Format[ObligationsErrorModel] = Json.format[ObligationsErrorModel]
-}

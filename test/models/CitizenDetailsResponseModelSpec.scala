@@ -16,11 +16,11 @@
 
 package models
 
-import models.citizenDetails.{CitizenDetailsErrorModel, CitizenDetailsModel}
+import models.citizenDetails.CitizenDetailsModel
+import org.scalatest.matchers.should.Matchers
+import play.api.libs.json.Json
 import testConstants.CitizenDetailsTestConstants.*
 import testUtils.UnitSpec
-import org.scalatest.matchers.should.Matchers
-import play.api.libs.json.{JsSuccess, Json}
 
 class CitizenDetailsResponseModelSpec extends UnitSpec with Matchers {
 
@@ -32,16 +32,5 @@ class CitizenDetailsResponseModelSpec extends UnitSpec with Matchers {
         valid => valid) shouldBe testValidCitizenDetailsModel
     }
 
-  }
-
-  "The CitizenDetailsErrorModel" should {
-
-    "be formatted to JSON correctly" in {
-      Json.toJson[CitizenDetailsErrorModel](testCitizenDetailsErrorModel) shouldBe testCitizenDetailsErrorModelJson
-    }
-
-    "be able to parse a JSON into the Model" in {
-      Json.fromJson[CitizenDetailsErrorModel](testCitizenDetailsErrorModelJson) shouldBe JsSuccess(testCitizenDetailsErrorModel)
-    }
   }
 }
