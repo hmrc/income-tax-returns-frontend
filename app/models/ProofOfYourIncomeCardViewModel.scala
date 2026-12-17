@@ -16,6 +16,7 @@
 
 package models
 
+import models.incomeSourceDetails.TaxYear
 import play.api.i18n.Messages
 
 case class ProofOfYourIncomeCardViewModel(taxYearStart: Int,
@@ -26,7 +27,9 @@ case class ProofOfYourIncomeCardViewModel(taxYearStart: Int,
 
   val calculationTypeIsValid: Boolean = ("DF", "CA", "IF", "IA", "CR", "AM", "IC").toList.contains(calculationType)
   val itsCurrentTaxYear: Boolean = taxYearStart == currentYear
-  val taxYearEnd = taxYearStart + 1
+  val taxYearEnd: Int = taxYearStart + 1
+  val taxYear = TaxYear(taxYearStart, taxYearEnd).formatAsShortYearRange
+  
   def getCardHeader()(implicit messages: Messages): String = {
     if (!isLegacy) {
       if(itsCurrentTaxYear) {
@@ -39,14 +42,16 @@ case class ProofOfYourIncomeCardViewModel(taxYearStart: Int,
     }
   }
 
-  def getCardRows()(implicit messages: Messages): Seq[CardRows] = {
+  def getCardRows()(implicit messages: Messages): Seq[CardRow] = {
     if (!isLegacy) {
-      val sa302CardBase = CardRows(messages("newHome.overview.tax-year.proofOfIncome.card.sa302key"),
+      val sa302CardBase = CardRow(messages("newHome.overview.tax-year.proofOfIncome.card.sa302key"),
         "",
+        RowType.Income,
         Some(messages("newHome.overview.tax-year.proofOfIncome.card.sa302value.action")))
 
-      val taxYearOverviewCardBase = CardRows(messages("newHome.overview.tax-year.proofOfIncome.card.taxYearOverviewKey"),
+      val taxYearOverviewCardBase = CardRow(messages("newHome.overview.tax-year.proofOfIncome.card.taxYearOverviewKey"),
         "",
+        RowType.Tax,
         Some(messages("newHome.overview.tax-year.proofOfIncome.card.sa302value.action")))
 
       calculationType match {
@@ -62,10 +67,16 @@ case class ProofOfYourIncomeCardViewModel(taxYearStart: Int,
         case _ => Seq.empty
       }
     }else {
-      Seq(CardRows(messages("newHome.overview.tax-year.proofOfIncome.card.legacy"),
+      Seq(CardRow(messages("newHome.overview.tax-year.proofOfIncome.card.legacy"),
         messages("newHome.overview.tax-year.proofOfIncome.card.sa302value.legacy"),
+        RowType.Income,
         Some(messages("newHome.overview.tax-year.proofOfIncome.card.sa302value.action"))))
     }
   }
 }
-case class CardRows(rowHeader: String, rowDescription: String, action: Option[String])
+
+enum RowType:
+  case Income, Tax
+
+case class CardRow(rowHeader: String, rowDescription: String, rowType: RowType, action: Option[String])
+

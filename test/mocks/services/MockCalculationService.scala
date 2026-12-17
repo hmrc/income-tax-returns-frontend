@@ -16,7 +16,7 @@
 
 package mocks.services
 
-import models.liabilitycalculation.{LiabilityCalculationError, LiabilityCalculationResponseModel}
+import models.liabilitycalculation.{LiabilityCalculationError, LiabilityCalculationResponseModel, TaxYearOverviewResponseModel}
 import testConstants.BaseTestConstants.*
 import testUtils.UnitSpec
 import org.mockito.ArgumentMatchers
@@ -43,6 +43,16 @@ trait MockCalculationService extends UnitSpec with BeforeAndAfterEach {
         ArgumentMatchers.eq(nino),
         ArgumentMatchers.eq(taxYear)
       )(ArgumentMatchers.any()))
+      .thenReturn(Future.successful(response))
+  }
+
+  def setupMockGetTaxYearOverviewResponse(mtditid: String, taxYear: String, nino: String)(response: TaxYearOverviewResponseModel): Unit = {
+    when(mockCalculationService
+      .getTaxYearOverviewResponse(
+        ArgumentMatchers.eq(mtditid),
+        ArgumentMatchers.eq(taxYear),
+        ArgumentMatchers.eq(nino)
+      )(ArgumentMatchers.any(), ArgumentMatchers.any()))
       .thenReturn(Future.successful(response))
   }
 
