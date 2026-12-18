@@ -148,7 +148,7 @@ object TaxLiabilitySummaryDataSA302TestConstants {
           )
         ),
         totalChargedTaxableIncome = 95000,
-        incomeTaxDueAfterAllowancesAndReliefs = Some(BigDecimal(62000.00)),
+        incomeTaxDueAfterAllowancesAndReliefs = BigDecimal(62000.00),
         taxDueOnTransitionProfit = Some(BigDecimal(1000.34)),
         totalIncomeTaxDueAfterAllowancesAndReliefs = Some(BigDecimal(18000.00)),
         deficiencyRelief = Some(BigDecimal(200.00)),
