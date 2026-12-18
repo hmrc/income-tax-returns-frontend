@@ -31,10 +31,13 @@ val compile = Seq(
   ws,
   "uk.gov.hmrc"   %% s"bootstrap-frontend-$playVersion" % bootstrapPlayVersion,
   "uk.gov.hmrc"   %% s"play-partials-$playVersion"      % playPartialsVersion,
+  "org.apache.xmlgraphics"        % "fop"                                         % "2.11",
+  "org.apache.xmlgraphics"        % "fop-pdf-images"                              % "2.11",
   "org.typelevel" %% "cats-core"                        % catsVersion,
   "uk.gov.hmrc"   %% s"play-frontend-hmrc-$playVersion" % playFrontendHMRCVersion,
   "uk.gov.hmrc"   %% s"crypto-json-$playVersion"        % cryptoJsonVersion,
   "org.jsoup"      % "jsoup"                            % jsoupVersion,
+  "com.fasterxml.jackson.module" %% "jackson-module-scala"                        % "2.21.2"
 )
 
 def test(scope: String = "test"): Seq[ModuleID] = Seq(
@@ -68,8 +71,8 @@ lazy val scoverageSettings = {
     ScoverageKeys.coverageExcludedPackages := "<empty>;controllers\\..*Reverse.*;models/.data/..*;" +
       "filters.*;.handlers.*;components.*;.*BuildInfo.*;.*standardError*.*;.*Routes.*;views.html.*;appConfig.*;" +
       "controllers.feedback.*;app.*;prod.*;appConfig.*;com.*;testOnlyDoNotUseInAppConf.*;testOnly.*;\"",
-    ScoverageKeys.coverageMinimumStmtTotal := 70.0,
-    ScoverageKeys.coverageFailOnMinimum := false,
+    ScoverageKeys.coverageMinimumStmtTotal := 85,
+    ScoverageKeys.coverageFailOnMinimum := true,
     ScoverageKeys.coverageHighlighting := true
   )
 }
@@ -125,7 +128,9 @@ lazy val it = project
   .settings(
     publish / skip := true
   )
-  .settings(scalaVersion := currentScalaVersion)
+  .settings(Test / Keys.fork := true,
+    scalaVersion := currentScalaVersion,
+    Test / javaOptions += "-Dlogger.resource=logback-test.xml")
   .settings(majorVersion := 1)
   .settings(
     testForkedParallel := true

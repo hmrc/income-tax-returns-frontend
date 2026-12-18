@@ -30,7 +30,8 @@ case class TaxCalculation(
                            totalAnnuityPaymentsTaxCharged: Option[BigDecimal] = None,
                            totalRoyaltyPaymentsTaxCharged: Option[BigDecimal] = None,
                            taxRefundedOrSetOff: Option[BigDecimal] = None,
-                           totalTaxAndNicsDue: Option[BigDecimal] = None
+                           totalTaxAndNicsDue: Option[BigDecimal] = None,
+                           debtCodedOut: Option[BigDecimal] = None
                          )
 
 object TaxCalculation {

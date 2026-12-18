@@ -36,95 +36,12 @@ class ObligationsConnector @Inject()(val http: HttpClientV2,
                                      val appConfig: FrontendAppConfig
                                     )(implicit val ec: ExecutionContext) extends RawResponseReads with Logging {
 
-  def getOpenObligationsUrl(nino: String): String = {
-    s"${appConfig.incomeTaxObligationsService}/income-tax-obligations/$nino/open-obligations"
-  }
-
   def getAllObligationsDateRangeUrl(fromDate: LocalDate, toDate: LocalDate, nino: String): String = {
     s"${appConfig.incomeTaxObligationsService}/income-tax-obligations/$nino/obligations/from/$fromDate/to/$toDate"
   }
 
-  private def getFulfilledObligationsUrl(nino: String, fromDate: LocalDate, toDate: LocalDate): String = {
-    s"${appConfig.incomeTaxObligationsService}/income-tax-obligations/$nino/fulfilled-obligations/from/$fromDate/to/$toDate"
-  }
-
   def isErrorLevelStatus(status: Int): Boolean =
     status >= 500 && (status != SERVICE_UNAVAILABLE && status != BAD_GATEWAY)
-
-  def getOpenObligations()(implicit headerCarrier: HeaderCarrier, mtdUser: MtdItUser[_]): Future[ObligationsResponseModel] = {
-
-    val url = getOpenObligationsUrl(mtdUser.nino)
-    logger.debug(s"[getOpenObligations] GET $url")
-
-    http.get(url"$url").execute[HttpResponse] map { response =>
-      response.status match {
-        case OK =>
-          logger.debug(s"[getOpenObligations] RESPONSE status: ${response.status}, json: ${response.json}")
-          response.json.validate[ObligationsModel].fold(
-            invalid => {
-              logger.error(s"[getOpenObligations] Json Validation Error: $invalid")
-              ObligationsErrorModel(Status.INTERNAL_SERVER_ERROR, "Json Validation Error. Parsing Next Updates Data Response")
-            },
-            valid => {
-              valid.obligations.foreach { data =>
-                auditingService.sendViewObligationsResponseAuditEvent(data.identification, data.obligations)
-              }
-              valid
-            }
-          )
-        case NOT_FOUND | FORBIDDEN =>
-          logger.warn(s"[getOpenObligations] Status: ${response.status}, body: ${response.body}")
-          ObligationsModel(Seq.empty)
-        case status =>
-          if (isErrorLevelStatus(status)) {
-            logger.error(s"[getOpenObligations] RESPONSE status: ${response.status}, body: ${response.body}")
-          } else {
-            logger.warn(s"[getOpenObligations] RESPONSE status: ${response.status}, body: ${response.body}")
-          }
-          ObligationsErrorModel(response.status, response.body)
-      }
-    } recover {
-      case ex =>
-        logger.error(s"[getOpenObligations] Unexpected future failed error, ${ex.getMessage}")
-        ObligationsErrorModel(Status.INTERNAL_SERVER_ERROR, s"Unexpected future failed error, ${ex.getMessage}")
-    }
-  }
-
-  def getFulfilledObligations(fromDate: LocalDate, toDate: LocalDate)(implicit headerCarrier: HeaderCarrier, mtdUser: MtdItUser[_]): Future[ObligationsResponseModel] = {
-
-    val url = getFulfilledObligationsUrl(mtdUser.nino, fromDate, toDate)
-    logger.debug(s"[getFulfilledObligations] GET $url")
-
-    http.get(url"$url").execute[HttpResponse] map { response =>
-      response.status match {
-        case OK =>
-          logger.debug(s"[getFulfilledObligations] RESPONSE status: ${response.status}, json: ${response.json}")
-          response.json.validate[ObligationsModel].fold(
-            invalid => {
-              logger.error(s"[getFulfilledObligations] Json Validation Error: $invalid")
-              ObligationsErrorModel(Status.INTERNAL_SERVER_ERROR, "Json Validation Error. Parsing Next Updates Data Response")
-            },
-            valid => {
-              valid
-            }
-          )
-        case NOT_FOUND | FORBIDDEN =>
-          logger.warn(s"[getFulfilledObligations] Status: ${response.status}, body: ${response.body}")
-          ObligationsModel(Seq.empty)
-        case status =>
-          if (isErrorLevelStatus(status)) {
-            logger.error(s"[getFulfilledObligations] RESPONSE status: ${response.status}, body: ${response.body}")
-          } else {
-            logger.warn(s"[getFulfilledObligations] RESPONSE status: ${response.status}, body: ${response.body}")
-          }
-          ObligationsErrorModel(response.status, response.body)
-      }
-    } recover {
-      case ex =>
-        logger.error(s"[getFulfilledObligations] Unexpected future failed error, ${ex.getMessage}")
-        ObligationsErrorModel(Status.INTERNAL_SERVER_ERROR, s"Unexpected future failed error, ${ex.getMessage}")
-    }
-  }
 
   def getAllObligationsDateRange(fromDate: LocalDate, toDate: LocalDate)
                                 (implicit headerCarrier: HeaderCarrier, mtdUser: MtdItUser[_]): Future[ObligationsResponseModel] = {

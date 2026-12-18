@@ -28,10 +28,6 @@ case class CitizenDetailsModel(firstName: Option[String],
 
 case class CitizenDetailsErrorModel(code: Int, message: String) extends CitizenDetailsResponseModel
 
-object CitizenDetailsErrorModel {
-  implicit val format: Format[CitizenDetailsErrorModel] = Json.format[CitizenDetailsErrorModel]
-}
-
 object CitizenDetailsModel {
   private def readNullable[T](path: JsPath)(implicit reads: Reads[T]): Reads[Option[T]] = 
     path.readNullable[T] orElse Reads.pure[Option[T]](None) 
@@ -41,5 +37,5 @@ object CitizenDetailsModel {
       readNullable[String](__ \ "name" \ "current" \ "lastName") and
       readNullable[String](__ \ "ids" \ "nino")
     ) (CitizenDetailsModel.apply _)
-  implicit val writes: OWrites[CitizenDetailsModel] = Json.writes[CitizenDetailsModel]
+
 }

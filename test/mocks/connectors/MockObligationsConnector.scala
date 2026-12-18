@@ -35,11 +35,6 @@ trait MockObligationsConnector extends UnitSpec with BeforeAndAfterEach {
     reset(mockObligationsConnector)
   }
 
-  def setupMockNextUpdates(response: ObligationsResponseModel): Unit = {
-    when(mockObligationsConnector.getOpenObligations()(any(), any()))
-      .thenReturn(Future.successful(response))
-  }
-
   def setupMockAllObligationsWithDates(from: LocalDate, to: LocalDate)(response: ObligationsResponseModel): Unit = {
     when(mockObligationsConnector.getAllObligationsDateRange(
       fromDate = matches(from), toDate = matches(to))(any(), any()))

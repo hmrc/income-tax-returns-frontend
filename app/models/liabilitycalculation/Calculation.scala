@@ -43,7 +43,8 @@ case class Calculation(
                         pensionSavingsTaxCharges: Option[PensionSavingsTaxCharges] = None,
                         transitionProfit: Option[TransitionProfit] = None,
                         highIncomeChildBenefitCharge: Option[HighIncomeChildBenefitCharge] = None,
-                        pensionContributionReliefs: Option[PensionContributionReliefs] = None
+                        pensionContributionReliefs: Option[PensionContributionReliefs] = None,
+                        codedOutUnderpayments: Option[CodedOutUnderpayments] = None
                       )
 
 object Calculation {
@@ -208,4 +209,41 @@ case class PensionContributionDetail(regularPensionContributions: Option[BigDeci
 
 object PensionContributionDetail {
   implicit val format: OFormat[PensionContributionDetail] = Json.format[PensionContributionDetail]
+}
+
+case class CodedOutUnderpayments(totalPayeUnderpayments: Option[BigDecimal],
+                                 payeUnderpaymentsDetail: Option[Seq[CodedOutUnderpaymentsDetail]],
+                                 totalSelfAssessmentUnderpayments: Option[BigDecimal],
+                                 totalCollectedSelfAssessmentUnderpayments: Option[BigDecimal],
+                                 totalUncollectedSelfAssessmentUnderpayments: Option[BigDecimal],
+                                 selfAssessmentUnderpaymentsDetail: Option[Seq[SelfAssessmentUnderpaymentsDetail]],
+                                 debt: Option[Seq[DebtDetail]]
+                                )
+
+object CodedOutUnderpayments {
+  implicit val format: OFormat[CodedOutUnderpayments] = Json.format[CodedOutUnderpayments]
+}
+
+case class CodedOutUnderpaymentsDetail(amount: BigDecimal, relatedTaxYear: String, source: Option[String])
+
+object CodedOutUnderpaymentsDetail {
+  implicit val format: OFormat[CodedOutUnderpaymentsDetail] = Json.format[CodedOutUnderpaymentsDetail]
+}
+
+case class SelfAssessmentUnderpaymentsDetail(amount: BigDecimal,
+                                             relatedTaxYear: String,
+                                             saAccountingSystem: Option[String],
+                                             source: Option[String],
+                                             codingReference: Option[String],
+                                             collectedAmount: Option[BigDecimal],
+                                             uncollectedAmount: Option[BigDecimal])
+
+object SelfAssessmentUnderpaymentsDetail {
+  implicit val format: OFormat[SelfAssessmentUnderpaymentsDetail] = Json.format[SelfAssessmentUnderpaymentsDetail]
+}
+
+case class DebtDetail(amount: BigDecimal, source: Option[String], collectedAmount: BigDecimal, uncollectedAmount: BigDecimal)
+
+object DebtDetail {
+  implicit val format: OFormat[DebtDetail] = Json.format[DebtDetail]
 }

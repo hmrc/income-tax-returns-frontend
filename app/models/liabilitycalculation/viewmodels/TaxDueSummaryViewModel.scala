@@ -67,7 +67,8 @@ case class TaxDueSummaryViewModel(
                                    pensionContributionReliefs: Option[PensionContributionReliefs] = None,
                                    taxRefundedOrSetOff: Option[BigDecimal] = None,
                                    totalTaxAndNicsDue: Option[BigDecimal] = None,
-                                   totalIncomeTaxAndNicsAndCgt:Option[BigDecimal] = None
+                                   totalIncomeTaxAndNicsAndCgt:Option[BigDecimal] = None,
+                                   debtCodedOut: Option[BigDecimal] = None
                                  ) {
 
   def getRateHeaderKey: String = {
@@ -176,7 +177,8 @@ object TaxDueSummaryViewModel {
         pensionContributionReliefs = calc.pensionContributionReliefs,
         taxRefundedOrSetOff = calc.taxCalculation.flatMap(_.taxRefundedOrSetOff),
         totalTaxAndNicsDue = calc.taxCalculation.flatMap(_.totalTaxAndNicsDue),
-        totalIncomeTaxAndNicsAndCgt = calc.taxCalculation.flatMap(_.totalIncomeTaxAndNicsAndCgt)
+        totalIncomeTaxAndNicsAndCgt = calc.taxCalculation.flatMap(_.totalIncomeTaxAndNicsAndCgt),
+        debtCodedOut = calc.taxCalculation.flatMap(_.debtCodedOut)
       )
       case None => TaxDueSummaryViewModel()
     }

@@ -17,12 +17,13 @@
 package models
 
 import mocks.services.MockDateService
-import models.incomeSourceDetails.PropertyDetailsModel
+import models.incomeSourceDetails.{BusinessDetailsModel, PropertyDetailsModel}
+import org.scalatest.matchers.should.Matchers
+import play.api.libs.json.Json
 import testConstants.BaseTestConstants.*
 import testConstants.BusinessDetailsTestConstants.*
 import testConstants.IncomeSourceDetailsTestConstants.*
 import testUtils.{TestSupport, UnitSpec}
-import org.scalatest.matchers.should.Matchers
 
 import java.time.LocalDate
 
@@ -96,6 +97,27 @@ class IncomeSourceDetailsModelSpec extends UnitSpec with Matchers with MockDateS
       "return None for both business and property sources" in {
         noIncomeDetails.properties shouldBe List.empty
         noIncomeDetails.businesses shouldBe List.empty
+      }
+    }
+  }
+
+  "The BusinessDetailsModel" when {
+    "the business has ceased" should {
+      "convert from json to model" in {
+        Json.fromJson[BusinessDetailsModel](Json.toJson(ceasedBusiness)).get shouldBe ceasedBusiness
+      }
+    }
+    "the business has a quarter type election" should {
+      "convert from json to model" in {
+        Json.fromJson[BusinessDetailsModel](Json.toJson(soleTraderBusiness)).get shouldBe soleTraderBusiness
+      }
+    }
+  }
+
+  "The PropertyDetailsModel" when {
+    "the property has a quarter type election" should {
+      "convert from json to model" in {
+        Json.fromJson[PropertyDetailsModel](Json.toJson(foreignPropertyDetails)).get shouldBe foreignPropertyDetails
       }
     }
   }
