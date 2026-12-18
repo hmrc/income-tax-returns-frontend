@@ -32,7 +32,7 @@ class ProofOfYourIncomeCalculationViewSpec extends ViewSpec {
   "Proof of your income calculation view" when {
     "provided with values in viewModel and calculation is confirmed" should {
       val viewModel = ProofOfYourIncomeCalculationViewModel(
-        calculationType = Some("DF"),
+        calculationType = "DF",
         name = Some(Name(Some("John"), Some("Doe"))),
         startYear = "2025",
         endYear = "2026",
@@ -59,7 +59,10 @@ class ProofOfYourIncomeCalculationViewSpec extends ViewSpec {
           gainsOnLifeInsurancePoliciesAsTaxPaid = Some(3_050),
           otherIncome = Some(BigDecimal(1_000)),
           redundancyLumpSumsAndCompensation = Some(BigDecimal(1_300)),
-          totalIncomeReceived = Some(29_100)
+          totalAllowancesAndDeductions = 100,
+          totalTaxableIncomeDue = 300,
+          totalChargedTaxableIncome = 200,
+          totalIncomeReceived = 29_700
         )),
 
         utr = Some("utr-123"))
@@ -145,12 +148,12 @@ class ProofOfYourIncomeCalculationViewSpec extends ViewSpec {
       rows.get(21).select("td").get(1).text shouldBe "£1,300.00"
 
       rows.get(22).select("td").get(0).text shouldBe messages("proof-of-your-income.calculation.table.totalIncomeReceived")
-      rows.get(22).select("td").get(1).text shouldBe "£29,100.00"
+      rows.get(22).select("td").get(1).text shouldBe "£29,700.00"
       }
     }
     "provided with values in viewModel and calculation is not confirmed" should {
       val viewModel = ProofOfYourIncomeCalculationViewModel(
-        calculationType = Some("IF"),
+        calculationType = "IF",
         name = Some(Name(Some("John"), Some("Doe"))),
         startYear = "2025",
         endYear = "2026",
@@ -177,7 +180,10 @@ class ProofOfYourIncomeCalculationViewSpec extends ViewSpec {
           gainsOnLifeInsurancePoliciesAsTaxPaid = Some(3_050),
           otherIncome = Some(BigDecimal(1_000)),
           redundancyLumpSumsAndCompensation = Some(BigDecimal(1_300)),
-          totalIncomeReceived = Some(29_100)
+          totalAllowancesAndDeductions = 100,
+          totalTaxableIncomeDue = 300,
+          totalChargedTaxableIncome = 200,
+          totalIncomeReceived = 29_700
         )),
 
         utr = Some("utr-123"))
@@ -266,7 +272,7 @@ class ProofOfYourIncomeCalculationViewSpec extends ViewSpec {
         rows.get(21).select("td").get(1).text shouldBe "£1,300.00"
 
         rows.get(22).select("td").get(0).text shouldBe messages("proof-of-your-income.calculation.table.totalIncomeReceived")
-        rows.get(22).select("td").get(1).text shouldBe "£29,100.00"
+        rows.get(22).select("td").get(1).text shouldBe "£29,700.00"
       }
     }
 

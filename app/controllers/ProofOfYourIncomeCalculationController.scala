@@ -71,7 +71,7 @@ class ProofOfYourIncomeCalculationController @Inject()(authActions: AuthActions,
 
       calculationService.getCalculationsFinalisationSummaryResponse(mtditid, taxYearTemp.formatAsShortYearRange, taxableEntityId).map {
               case successModel: TaxLiabilitySummaryDataSA302Model => {
-                val viewModel = ProofOfYourIncomeCalculationViewModel(successModel.metadata.map(_.calculationType.name), user.userName,
+                val viewModel = ProofOfYourIncomeCalculationViewModel(successModel.metadata.calculationType.name, user.userName,
                   taxYearTemp.startYear.toString, taxYearTemp.endYear.toString, successModel.data, user.saUtr)
                 Ok(view(Some(backUrl), isAgent, viewModel))
               }

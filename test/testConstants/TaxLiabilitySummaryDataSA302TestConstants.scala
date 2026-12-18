@@ -22,7 +22,7 @@ import models.liabilitycalculation.sa302.*
 object TaxLiabilitySummaryDataSA302TestConstants {
 
   val successTaxLiabilitySummaryDataSA302ModelFull: TaxLiabilitySummaryDataSA302Model = TaxLiabilitySummaryDataSA302Model(
-    metadata = Some(
+    metadata =
       Metadata(
         calculationId = "f2fb30e5-4ab6-4a29-b3c1-c7264259ff1c",
         taxYear = 2027,
@@ -31,7 +31,6 @@ object TaxLiabilitySummaryDataSA302TestConstants {
         calculationType = CalculationType.DECLARE_FINALISATION,
         taxRegime = TaxRegimeType.UK,
         uniqueTaxpayerReference = "1234567890"
-      )
     ),
     data = Some(
       Data(
@@ -57,7 +56,7 @@ object TaxLiabilitySummaryDataSA302TestConstants {
         gainsOnLifeInsurancePoliciesAsTaxPaid = Some(300),
         otherIncome = Some(BigDecimal(3500.00)),
         redundancyLumpSumsAndCompensation = Some(BigDecimal(12000.00)),
-        totalIncomeReceived = Some(65000),
+        totalIncomeReceived = 65000,
         paymentsToRetirementAnnuityContract = Some(BigDecimal(400.00)),
         incomeTaxRelief = Some(12500),
         capitalGainLosses = Some(4000),
@@ -69,8 +68,8 @@ object TaxLiabilitySummaryDataSA302TestConstants {
         personalAllowance = Some(12500),
         reducedPersonalAllowance = Some(2000),
         marriageAllowanceTransfer = Some(BigDecimal(4300.00)),
-        totalAllowancesAndDeductions = Some(4300),
-        totalTaxableIncomeDue = Some(85000),
+        totalAllowancesAndDeductions = 4300,
+        totalTaxableIncomeDue = 85000,
         basicRateLimitExtension = Some(
           BasicRateLimitExtension(
             extendedBasicRateBand = Some(BigDecimal(125.55)),
@@ -148,8 +147,8 @@ object TaxLiabilitySummaryDataSA302TestConstants {
             )
           )
         ),
-        totalChargedTaxableIncome = Some(95000),
-        incomeTaxDueAfterAllowancesAndReliefs = Some(BigDecimal(62000.00)),
+        totalChargedTaxableIncome = 95000,
+        incomeTaxDueAfterAllowancesAndReliefs = BigDecimal(62000.00),
         taxDueOnTransitionProfit = Some(BigDecimal(1000.34)),
         totalIncomeTaxDueAfterAllowancesAndReliefs = Some(BigDecimal(18000.00)),
         deficiencyRelief = Some(BigDecimal(200.00)),
@@ -173,7 +172,6 @@ object TaxLiabilitySummaryDataSA302TestConstants {
             totalResidentialFinanceCostsRelief = BigDecimal(1500.00)
           )
         ),
-        loanInterestFromInvestmentsRelief = Some(BigDecimal(1300.00)),
         basicRateDifferenceTaxReduction = Some(BigDecimal(3000.00)),
         foreignTaxCreditRelief = Some(BigDecimal(2300.00)),
         reliefClaimedOnQualifyingDistribution = Some(BigDecimal(4000.30)),
@@ -235,7 +233,6 @@ object TaxLiabilitySummaryDataSA302TestConstants {
             )
           )
         ),
-        taxDueOnAnnuityAndRoyaltyPayments = Some(BigDecimal(1200.00)),
         taxDeductedFromAllEmploymentsAndUkPensionsAndStateBenefits = Some(BigDecimal(3200.00)),
         saUnderpaymentsCodedOut = Some(BigDecimal(460.10)),
         balanceOfPayeTax = Some(BigDecimal(1220.00)),
@@ -301,7 +298,6 @@ object TaxLiabilitySummaryDataSA302TestConstants {
         incomeTaxAndNics4AndCgtDue = Some(BigDecimal(300.50)),
         incomeTaxAndNics2AndNics4AndCgtDue = Some(BigDecimal(400.00)),
         incomeTaxAndCgtDue = Some(BigDecimal(1200.00)),
-        incomeTaxOverpaid = Some(BigDecimal(320.10)),
         totalTaxAndNationalInsuranceContributionsDue = Some(BigDecimal(2500.30)),
         totalTaxDue = Some(BigDecimal(19300.30))
       )

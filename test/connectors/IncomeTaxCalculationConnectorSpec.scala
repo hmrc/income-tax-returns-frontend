@@ -83,16 +83,19 @@ class IncomeTaxCalculationConnectorSpec extends TestSupport with MockHttpV2 {
     )
 
   val taxLiabilitySummaryDataSA302Model: TaxLiabilitySummaryDataSA302Model =
-    TaxLiabilitySummaryDataSA302Model(metadata = Some(sa302Metadata(calculationId = calculationId,
+    TaxLiabilitySummaryDataSA302Model(metadata = sa302Metadata(calculationId = calculationId,
       taxYear = taxYearAsInt,
       calculationReason = CustomerRequest,
       calculationTimestamp = "2026-12-01 13:55:23",
       calculationType = DECLARE_FINALISATION,
       taxRegime = UK,
-      uniqueTaxpayerReference = "utr-123")),
+      uniqueTaxpayerReference = "utr-123"),
       data = Some(Data(
         payFromAllEmployments = Some(BigDecimal(15_000)),
-        totalIncomeReceived = Some(15_000)
+        totalIncomeReceived = 15_000,
+        totalAllowancesAndDeductions = 0,
+        totalTaxableIncomeDue = 0,
+        totalChargedTaxableIncome = 0,
       )),
       messages = None)
   val taxLiabilitySummaryDataSA302ModelJson: JsObject =
@@ -108,7 +111,10 @@ class IncomeTaxCalculationConnectorSpec extends TestSupport with MockHttpV2 {
       ),
       "data" -> Json.obj(
         "payFromAllEmployments" -> BigDecimal(15_000),
-        "totalIncomeReceived" -> 15_000
+        "totalIncomeReceived" -> 15_000,
+        "totalAllowancesAndDeductions" -> 0,
+        "totalTaxableIncomeDue" -> 0,
+        "totalChargedTaxableIncome" -> 0,
       )
     )
   "IncomeTaxCalculationConnector.getCalculationResponse" should {
