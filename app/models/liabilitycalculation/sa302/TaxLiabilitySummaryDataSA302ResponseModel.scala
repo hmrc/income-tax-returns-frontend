@@ -25,7 +25,7 @@ sealed trait TaxLiabilitySummaryDataSA302ResponseModel
 case class TaxLiabilitySummaryDataSA302Error(status: Int, message: String) extends TaxLiabilitySummaryDataSA302ResponseModel
 
 case class TaxLiabilitySummaryDataSA302Model(
-                                              metadata: Option[Metadata],
+                                              metadata: Metadata,
                                               data: Option[Data],
                                               messages: Option[Messages]) extends TaxLiabilitySummaryDataSA302ResponseModel
 
@@ -70,7 +70,7 @@ case class Data(
                  gainsOnLifeInsurancePoliciesAsTaxPaid: Option[Int] = None,
                  otherIncome: Option[BigDecimal] = None,
                  redundancyLumpSumsAndCompensation: Option[BigDecimal] = None,
-                 totalIncomeReceived: Option[Int] = None,
+                 totalIncomeReceived: Int = 0,
                  paymentsToRetirementAnnuityContract: Option[BigDecimal] = None,
                  incomeTaxRelief: Option[Int] = None,
                  capitalGainLosses: Option[Int] = None,
@@ -82,16 +82,18 @@ case class Data(
                  personalAllowance: Option[Int] = None,
                  reducedPersonalAllowance: Option[Int] = None,
                  marriageAllowanceTransfer: Option[BigDecimal] = None,
-                 totalAllowancesAndDeductions: Option[Int] = None,
-                 totalTaxableIncomeDue: Option[Int] = None,
+                 totalAllowancesAndDeductions: Int = 0,
+                 totalTaxableIncomeDue: Int = 0,
                  basicRateLimitExtension: Option[BasicRateLimitExtension] = None,
                  payPensionsProfit: Option[PayPensionsProfit] = None,
+                 property: Option[Property] = None,
                  savingsAndGains: Option[SavingsAndGains] = None,
                  dividends: Option[Dividends] = None,
                  redundancyAndLumpSumsAndCompensation: Option[RedundancyAndLumpSumsAndCompensation] = None,
                  gainsOnLifePolicies: Option[GainsOnLifePolicies] = None,
-                 totalChargedTaxableIncome: Option[Int] = None,
-                 incomeTaxDueAfterAllowancesAndReliefs: Option[BigDecimal] = None,
+                 totalChargedTaxableIncome: Int = 0,
+                 incomeTaxDueAfterAllowancesAndReliefs: BigDecimal = BigDecimal(0),
+                 totalTaxableTransitionProfit: Option[BigDecimal] = None,
                  taxDueOnTransitionProfit: Option[BigDecimal] = None,
                  totalIncomeTaxDueAfterAllowancesAndReliefs: Option[BigDecimal] = None,
                  deficiencyRelief: Option[BigDecimal] = None,
@@ -103,7 +105,7 @@ case class Data(
                  maintenanceAndAlimonyPaid: Option[BigDecimal] = None,
                  marriageAllowanceTransferDetails: Option[MarriageAllowanceTransferDetails] = None,
                  reliefForFinanceCosts: Option[ReliefForFinanceCosts] = None,
-                 loanInterestFromInvestmentsRelief: Option[BigDecimal] = None,
+                 reliefForLoanInterestFromInvestments: Option[ReliefForLoanInterestFromInvestments] = None,
                  basicRateDifferenceTaxReduction: Option[BigDecimal] = None,
                  foreignTaxCreditRelief: Option[BigDecimal] = None,
                  reliefClaimedOnQualifyingDistribution: Option[BigDecimal] = None,
@@ -114,12 +116,16 @@ case class Data(
                  pensionSavingsTaxCharges: Option[PensionSavingsTaxCharges] = None,
                  statePensionLumpSum: Option[StatePensionLumpSum] = None,
                  highIncomeChildBenefitCharge: Option[BigDecimal] = None,
+                 winterFuelPayments: Option[BigDecimal] = None,
                  underpaidTaxForEarlierYears: Option[BigDecimal] = None,
                  incomeTaxLiability: Option[BigDecimal] = None,
                  incomeTaxDue: Option[BigDecimal] = None,
                  nics: Option[Nics] = None,
                  studentLoanRepayments: Option[Seq[StudentLoanRepayments]] = None,
-                 taxDueOnAnnuityAndRoyaltyPayments: Option[BigDecimal] = None,
+                 annuityAndRoyaltyPayments: Option[AnnuityAndRoyaltyPayments] = None,
+                 incomeTaxAndClass2NicsCharged: Option[BigDecimal] = None,
+                 incomeTaxAndClass4NicsCharged: Option[BigDecimal] = None,
+                 incomeTaxAndClass2NicsAndClass4NicsCharged: Option[BigDecimal] = None,
                  taxDeductedFromAllEmploymentsAndUkPensionsAndStateBenefits: Option[BigDecimal] = None,
                  saUnderpaymentsCodedOut: Option[BigDecimal] = None,
                  balanceOfPayeTax: Option[BigDecimal] = None,
@@ -153,10 +159,12 @@ case class Data(
                  incomeTaxAndNics4AndCgtDue: Option[BigDecimal] = None,
                  incomeTaxAndNics2AndNics4AndCgtDue: Option[BigDecimal] = None,
                  incomeTaxAndCgtDue: Option[BigDecimal] = None,
-                 incomeTaxOverpaid: Option[BigDecimal] = None,
+                 taxAlreadyRefundedInTheYear: Option[BigDecimal] = None,
+                 taxOverpaid: Option[BigDecimal] = None,
                  totalTaxAndNationalInsuranceContributionsDue: Option[BigDecimal] = None,
                  totalTaxDue: Option[BigDecimal] = None
                )
+
 
 object Data {
   given format: OFormat[Data] = Json.format[Data]
@@ -187,6 +195,12 @@ case class PayPensionsProfit(taxBands: Option[Seq[TaxBands]])
 
 object PayPensionsProfit {
   given format: OFormat[PayPensionsProfit] = Json.format[PayPensionsProfit]
+}
+
+case class Property(taxBands: Seq[TaxBands])
+
+object Property {
+  given format: OFormat[Property] = Json.format[Property]
 }
 
 case class SavingsAndGains(taxBands: Option[Seq[TaxBands]])
@@ -233,6 +247,11 @@ object ReliefForFinanceCosts {
   given format: OFormat[ReliefForFinanceCosts] = Json.format[ReliefForFinanceCosts]
 }
 
+case class ReliefForLoanInterestFromInvestments(amount: BigDecimal, rate: Float, loanInterestFromInvestmentsRelief: BigDecimal)
+
+object ReliefForLoanInterestFromInvestments {
+  given format: OFormat[ReliefForLoanInterestFromInvestments] = Json.format[ReliefForLoanInterestFromInvestments]
+}
 case class GiftAid(
                     incomeTaxDueOnGiftAidPayments: BigDecimal,
                     rate: BigDecimal,
@@ -303,6 +322,12 @@ case class StudentLoanRepayments(
 
 object StudentLoanRepayments {
   given format: OFormat[StudentLoanRepayments] = Json.format[StudentLoanRepayments]
+}
+
+case class AnnuityAndRoyaltyPayments (amount: BigDecimal, rate: Float, taxDueOnAnnuityAndRoyaltyPayments: BigDecimal)
+
+object AnnuityAndRoyaltyPayments {
+  given format: OFormat[AnnuityAndRoyaltyPayments] = Json.format[AnnuityAndRoyaltyPayments]
 }
 
 case class BusinessAssetsDisposalAndInvestorsRelief(

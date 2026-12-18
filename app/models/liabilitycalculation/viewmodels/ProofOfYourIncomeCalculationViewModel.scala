@@ -22,7 +22,7 @@ import uk.gov.hmrc.auth.core.retrieve.Name
 case class DefinedField(name: String, value: BigDecimal)
 
 case class ProofOfYourIncomeCalculationViewModel(
-                                                calculationType: Option[String],
+                                                calculationType: String,
                                                 name: Option[Name],
                                                 startYear: String,
                                                 endYear: String,
@@ -30,7 +30,7 @@ case class ProofOfYourIncomeCalculationViewModel(
                                                 utr: Option[String]
                                                 ) {
 
-  val isCalculationConfirmed: Boolean = calculationType.exists(t => t == "DF" || t == "CA")
+  val isCalculationConfirmed: Boolean = Set("DF", "CA").contains(calculationType)
 
   val usersName: Option[String] =
     name.flatMap: record =>
@@ -71,7 +71,7 @@ case class ProofOfYourIncomeCalculationViewModel(
         amountRow("gainsOnLifeInsurancePoliciesAsTaxPaid", sa302Data.flatMap(_.gainsOnLifeInsurancePoliciesAsTaxPaid).map(BigDecimal(_))),
         amountRow("otherIncome", sa302Data.flatMap(_.otherIncome)),
         amountRow("redundancyLumpSumsAndCompensation", sa302Data.flatMap(_.redundancyLumpSumsAndCompensation)),
-        amountRow("totalIncomeReceived", sa302Data.flatMap(_.totalIncomeReceived).map(BigDecimal(_)), bold = true)
+        amountRow("totalIncomeReceived", sa302Data.map(_.totalIncomeReceived).map(BigDecimal(_)), bold = true)
       ).flatten
     } else {
       Seq.empty
