@@ -65,9 +65,42 @@
     }
 }
 
+@incomeReceivedTableLastPartRows = @{
+    viewModel.incomeReceivedRowDataLastPart.map { case (messageKey, amount, bold) =>
+        val labelClasses = if (bold) "govuk-table__cell govuk-!-font-weight-bold" else "govuk-table__cell"
+        val valueClasses = if (bold) {
+            "govuk-table__cell govuk-!-font-weight-bold govuk-table__cell--numeric no-wrap bold"
+        } else {
+            "govuk-table__cell govuk-table__cell--numeric no-wrap"
+        }
+
+        Seq(
+            TableRow(
+                content = HtmlContent(getMessage(messageKey)),
+                classes = labelClasses
+            ),
+            TableRow(
+                content = HtmlContent(amount.toCurrency),
+                classes = valueClasses
+            )
+        )
+    }
+}
+
+@emptyTableRow = @{
+    Seq(
+        Seq.fill(2)(
+            TableRow(
+                content = Text(""),
+                classes = "govuk-table__cell sa302-empty-row no-wrap"
+            )
+        )
+    )
+}
+
 @govukTable(Table(
     head = incomeReceivedTableHeading,
-    rows = incomeReceivedTableRows,
+    rows = incomeReceivedTableRows ++ emptyTableRow ++ incomeReceivedTableLastPartRows,
     caption = Some(messages("proof-of-your-income.calculation.table.head")),
     captionClasses = "govuk-heading-m govuk-!-margin-bottom-0",
     attributes = Map("id" -> "income-received-table")

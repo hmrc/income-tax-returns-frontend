@@ -390,6 +390,14 @@ newHome.overview.tax-year.proofOfIncome.card.taxYearOverviewValue.notAvailable =
 newHome.overview.tax-year.proofOfIncome.card.sa302value.legacy  = Tax years before using Making Tax Digital for Income Tax
 newHome.overview.tax-year.proofOfIncome.card.sa302value.action   = View
 
+proof-of-your-income.calculation.howWeHaveWorkedOutYourIncomeTax     = How we have worked out your Income Tax
+
+proof-of-your-income.calculation.message.C22201     = Your Basic Rate limit has been increased by {0} to {1} for Gift Aid payments.
+proof-of-your-income.calculation.message.C22208     = Your Basic Rate limit has been increased by {0} to {1} for Pension Contribution.
+proof-of-your-income.calculation.message.C22209     = Your Basic Rate limit has been increased to {0} for Pension Contribution and Gift Aid payments.
+
+proof-of-your-income.calculation.message.C22220     = If your taxable profits are £6,845 or above you will not need to pay Class 2 National Insurance. Your entitlement to the State Pension, and certain benefits will still apply.
+
 proof-of-your-income.calculation.page.title                     = View your calculation
 proof-of-your-income.calculation.title                          = View your calculation
 proof-of-your-income.calculation.incomplete.warning             = You need to complete and submit your tax return before you can use this as proof of your income.
@@ -438,6 +446,8 @@ proof-of-your-income.calculation.table.reducedPersonalAllowance                 
 proof-of-your-income.calculation.table.marriageAllowanceTransfer                                = <em>less</em> Marriage Allowance transfer
 proof-of-your-income.calculation.table.totalAllowancesAndDeductions                             = Total
 proof-of-your-income.calculation.table.totalTaxableIncomeDue                                    = Total income on which tax is due
+
+proof-of-your-income.calculation.table.percentage                                    = x {0}%
 
 proof-of-your-income.calculation.table.payPensionsAndProfit.header                              = Pay, pensions and profit (UK rate for England and Northern Ireland)
 proof-of-your-income.calculation.table.payPensionsAndProfit.amountHeader                        = Amount
@@ -505,23 +515,23 @@ proof-of-your-income.calculation.table.gainsOnLifePolicies.higherRate           
 proof-of-your-income.calculation.table.gainsOnLifePolicies.additionalRate                                 = Additional rate
 proof-of-your-income.calculation.table.gainsOnLifePolicies.totalChargedTaxableIncome                      = Total income on which tax has been charged
 proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxDueAfterAllowancesAndReliefs          = Income Tax due after allowances and reliefs
-proof-of-your-income.calculation.table.gainsOnLifePolicies.totalTaxableTransitionProfit                   = <em>plus</> Total taxable transition profit
-proof-of-your-income.calculation.table.gainsOnLifePolicies.taxDueOnTransitionProfit                       = <em>plus</> Tax due on transition profit of £transition profit
+proof-of-your-income.calculation.table.gainsOnLifePolicies.totalTaxableTransitionProfit                   = <em>plus</em> Total taxable transition profit
+proof-of-your-income.calculation.table.gainsOnLifePolicies.taxDueOnTransitionProfit                       = <em>plus</em> Tax due on transition profit of £transition profit
 proof-of-your-income.calculation.table.gainsOnLifePolicies.totalIncomeTaxDueAfterAllowancesAndReliefs     = Income Tax due after allowances and reliefs
-proof-of-your-income.calculation.table.gainsOnLifePolicies.deficiencyRelief                               = <em>minus</> Deficiency Relief
-proof-of-your-income.calculation.table.gainsOnLifePolicies.topSlicingRelief                               = <em>minus</> Top Slicing Relief
-proof-of-your-income.calculation.table.gainsOnLifePolicies.ventureCapitalTrustRelief                      = <em>minus</> Venture Capital Trust relief
-proof-of-your-income.calculation.table.gainsOnLifePolicies.enterpriseInvestmentSchemeRelief               = <em>minus</> Enterprise Investment Scheme relief
-proof-of-your-income.calculation.table.gainsOnLifePolicies.seedEnterpriseInvestmentSchemeRelief           = <em>minus</> Seed Enterprise Investment Scheme relief
-proof-of-your-income.calculation.table.gainsOnLifePolicies.communityInvestmentTaxRelief                   = <em>minus</> Community Investment Tax Relief
-proof-of-your-income.calculation.table.gainsOnLifePolicies.maintenanceAndAlimonyPaid                      = <em>minus</> Maintenance and alimony paid
-proof-of-your-income.calculation.table.gainsOnLifePolicies.marriageAllowanceTransferDetails               = <em>minus</> Marriage Allowance Transfer
-proof-of-your-income.calculation.table.gainsOnLifePolicies.reliefForFinanceCosts                          = <em>minus</> Relief for finance costs
-proof-of-your-income.calculation.table.gainsOnLifePolicies.reliefForLoanInterestFromInvestments           = <em>minus</> Relief for loan interest from investments
-proof-of-your-income.calculation.table.gainsOnLifePolicies.basicRateDifferenceTaxReduction                = <em>minus</> Basic rate difference Tax Reduction
-proof-of-your-income.calculation.table.gainsOnLifePolicies.foreignTaxCreditRelief                         = <em>minus</> Foreign Tax Credit Relief
-proof-of-your-income.calculation.table.gainsOnLifePolicies.reliefClaimedOnQualifyingDistribution          = <em>minus</> Relief claimed on a qualifying distribution
-proof-of-your-income.calculation.table.gainsOnLifePolicies.notionalTaxFromGainsOnLifePolicies             = <em>minus</> Notional tax from gains on life policies
+proof-of-your-income.calculation.table.gainsOnLifePolicies.deficiencyRelief                               = <em>minus</em> Deficiency Relief
+proof-of-your-income.calculation.table.gainsOnLifePolicies.topSlicingRelief                               = <em>minus</em> Top Slicing Relief
+proof-of-your-income.calculation.table.gainsOnLifePolicies.ventureCapitalTrustRelief                      = <em>minus</em> Venture Capital Trust relief
+proof-of-your-income.calculation.table.gainsOnLifePolicies.enterpriseInvestmentSchemeRelief               = <em>minus</em> Enterprise Investment Scheme relief
+proof-of-your-income.calculation.table.gainsOnLifePolicies.seedEnterpriseInvestmentSchemeRelief           = <em>minus</em> Seed Enterprise Investment Scheme relief
+proof-of-your-income.calculation.table.gainsOnLifePolicies.communityInvestmentTaxRelief                   = <em>minus</em> Community Investment Tax Relief
+proof-of-your-income.calculation.table.gainsOnLifePolicies.maintenanceAndAlimonyPaid                      = <em>minus</em> Maintenance and alimony paid
+proof-of-your-income.calculation.table.gainsOnLifePolicies.marriageAllowanceTransferDetails               = <em>minus</em> Marriage Allowance Transfer
+proof-of-your-income.calculation.table.gainsOnLifePolicies.reliefForFinanceCosts                          = <em>minus</em> Relief for finance costs
+proof-of-your-income.calculation.table.gainsOnLifePolicies.reliefForLoanInterestFromInvestments           = <em>minus</em> Relief for loan interest from investments
+proof-of-your-income.calculation.table.gainsOnLifePolicies.basicRateDifferenceTaxReduction                = <em>minus</em> Basic rate difference Tax Reduction
+proof-of-your-income.calculation.table.gainsOnLifePolicies.foreignTaxCreditRelief                         = <em>minus</em> Foreign Tax Credit Relief
+proof-of-your-income.calculation.table.gainsOnLifePolicies.reliefClaimedOnQualifyingDistribution          = <em>minus</em> Relief claimed on a qualifying distribution
+proof-of-your-income.calculation.table.gainsOnLifePolicies.notionalTaxFromGainsOnLifePolicies             = <em>minus</em> Notional tax from gains on life policies
 proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxDueAfterTaxDeductions                 = Income Tax due after tax reductions
 proof-of-your-income.calculation.table.gainsOnLifePolicies.giftAid                                        = <em>plus</em> Tax due on Gift Aid payments
 proof-of-your-income.calculation.table.gainsOnLifePolicies.basicRateDifferenceTaxCharged                  = <em>plus</em> Basic rate difference Tax Charge
@@ -535,6 +545,7 @@ proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxDue         
 proof-of-your-income.calculation.table.gainsOnLifePolicies.class4NationalInsuranceContributions           = <em>plus</em> Class 4 National Insurance contributions
 proof-of-your-income.calculation.table.gainsOnLifePolicies.class4NationalInsuranceContributionsDue        = Class 4 National Insurance contributions due
 proof-of-your-income.calculation.table.gainsOnLifePolicies.class2NationalInsuranceContributions           = <em>plus</em> Class 2 National Insurance contributions
+proof-of-your-income.calculation.table.gainsOnLifePolicies.totalClass2NationalInsuranceContributionsDue   = Total Class 2 National Insurance contributions due
 proof-of-your-income.calculation.table.gainsOnLifePolicies.totalClass2AndClass4NicsDue                    = Total Class 2 and Class 4 National Insurance contributions due
 proof-of-your-income.calculation.table.gainsOnLifePolicies.totalClass4NationalInsuranceContributionsDue   = Total Class 4 National Insurance contributions due
 proof-of-your-income.calculation.table.gainsOnLifePolicies.studentLoanRepayments01                        = <em>plus</em> Student Loan repayments (plan 01)
@@ -569,7 +580,7 @@ proof-of-your-income.calculation.table.taxDeducted.incomeTaxAndClass2NicsAndClas
 proof-of-your-income.calculation.table.taxDeducted.totalIncomeTaxDue                                               = Total Income Tax due
 
 proof-of-your-income.calculation.table.capitalGainsTax.heading                                                     = Capital Gains Tax
-proof-of-your-income.calculation.table.capitalGainsTax.businessAssetsDisposalAndInvestorsRelief                    = Business Asset Disposal Relief and or Investors' Relief gains
+proof-of-your-income.calculation.table.capitalGainsTax.businessAssetsDisposalAndInvestorsRelief                    = Business Asset Disposal Relief and or Investors’ Relief gains
 proof-of-your-income.calculation.table.capitalGainsTax.residentialPropertyBasicRate                                = Residential property basic rate
 proof-of-your-income.calculation.table.capitalGainsTax.residentialProperty                                         = Residential property
 proof-of-your-income.calculation.table.capitalGainsTax.otherGainsBasicRate                                         = Other gains basic rate

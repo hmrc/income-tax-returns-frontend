@@ -350,6 +350,15 @@ new.home.yourTasks.overdue-quarterly-submission-single-label           = Dyddiad
 new.home.yourTasks.overdue-quarterly-submission-multiple-body          = Mae gennych {0} o gyflwyniadau chwarterol sy’n hwyr.
 new.home.yourTasks.overdue-quarterly-submission-multiple-label         = Dyddiad Dyledus yr hynaf {0}
 
+proof-of-your-income.calculation.howWeHaveWorkedOutYourIncomeTax     = Sut rydym wedi cyfrifo’ch Treth Incwm
+
+proof-of-your-income.calculation.message.C22201                      = Mae eich terfyn Cyfradd Sylfaenol wedi’i gynyddu o {0} i {1} ar gyfer taliadau Rhodd Cymorth.
+proof-of-your-income.calculation.message.C22208                      = Mae eich terfyn Cyfradd Sylfaenol wedi’i gynyddu o {0} i {1} ar gyfer cyfraniadau pensiwn.
+proof-of-your-income.calculation.message.C22209                      = Mae eich terfyn Cyfradd Sylfaenol wedi’i gynyddu i {0} ar gyfer Cyfraniad Pensiwn a thaliadau Rhodd Cymorth.
+
+proof-of-your-income.calculation.message.C22220                      = Os yw eich elw trethadwy yn £6,845 neu’n fwy, ni fydd angen i chi dalu cyfraniadau Yswiriant Gwladol Dosbarth 2. Bydd eich hawl i Bensiwn y Wladwriaeth, ac i rai budd-daliadau penodol, yn dal i fod yn gymwys.
+
+
 proof-of-your-income.calculation.page.title                     = Gweld eich cyfrifiad
 proof-of-your-income.calculation.title                          = Gweld eich cyfrifiad
 proof-of-your-income.calculation.incomplete.warning             = Mae angen i chi gwblhau a chyflwyno’ch Ffurflen Dreth cyn y gallwch ddefnyddio hon fel tystiolaeth o’ch incwm.
@@ -398,6 +407,8 @@ proof-of-your-income.calculation.table.reducedPersonalAllowance                 
 proof-of-your-income.calculation.table.marriageAllowanceTransfer                                = <em>llai</em> Trosglwyddiad Lwfans Priodasol
 proof-of-your-income.calculation.table.totalAllowancesAndDeductions                             = Total
 proof-of-your-income.calculation.table.totalTaxableIncomeDue                                    = Cyfanswm yr incwm y mae treth yn ddyledus arno
+
+proof-of-your-income.calculation.table.percentage                                    = x {0}%
 
 proof-of-your-income.calculation.table.payPensionsAndProfit.header                              = Cyflog, pensiynau ac elw (Cyfradd y DU ar gyfer Lloegr a Gogledd Iwerddon)
 proof-of-your-income.calculation.table.payPensionsAndProfit.amountHeader                        = Swm
@@ -465,23 +476,23 @@ proof-of-your-income.calculation.table.gainsOnLifePolicies.higherRate           
 proof-of-your-income.calculation.table.gainsOnLifePolicies.additionalRate                                 = Cyfradd ychwanegol
 proof-of-your-income.calculation.table.gainsOnLifePolicies.totalChargedTaxableIncome                      = Cyfanswm yr Incwm y codwyd treth arno
 proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxDueAfterAllowancesAndReliefs          = Treth Incwm sy’n ddyledus ar ôl lwfansau a rhyddhadau
-proof-of-your-income.calculation.table.gainsOnLifePolicies.totalTaxableTransitionProfit                   = <em>plws</> Cyfanswm yr elw trosiannol
-proof-of-your-income.calculation.table.gainsOnLifePolicies.taxDueOnTransitionProfit                       = <em>plws</> Treth sy’n ddyledus ar elw trosiannol o £{0}
+proof-of-your-income.calculation.table.gainsOnLifePolicies.totalTaxableTransitionProfit                   = <em>plws</em> Cyfanswm yr elw trosiannol
+proof-of-your-income.calculation.table.gainsOnLifePolicies.taxDueOnTransitionProfit                       = <em>plws</em> Treth sy’n ddyledus ar elw trosiannol o £{0}
 proof-of-your-income.calculation.table.gainsOnLifePolicies.totalIncomeTaxDueAfterAllowancesAndReliefs     = Treth Incwm sy’n ddyledus ar ôl lwfansau a rhyddhadau
-proof-of-your-income.calculation.table.gainsOnLifePolicies.deficiencyRelief                               = <em>llai</> Rhyddhad am Ddiffyg
-proof-of-your-income.calculation.table.gainsOnLifePolicies.topSlicingRelief                               = <em>llai</> Rhyddhad Haenen Uchaf
-proof-of-your-income.calculation.table.gainsOnLifePolicies.ventureCapitalTrustRelief                      = <em>llai</> Rhyddhad Ymddiriedolaeth Cyfalaf Menter
-proof-of-your-income.calculation.table.gainsOnLifePolicies.enterpriseInvestmentSchemeRelief               = <em>llai</> Rhyddhad Cynllun Buddsoddiad Menter
-proof-of-your-income.calculation.table.gainsOnLifePolicies.seedEnterpriseInvestmentSchemeRelief           = <em>llai</> Rhyddhad Cynllun Buddsoddiad Menter Seed
-proof-of-your-income.calculation.table.gainsOnLifePolicies.communityInvestmentTaxRelief                   = <em>llai</> Rhyddhad Treth ar gyfer Buddsoddiad Cymunedol
-proof-of-your-income.calculation.table.gainsOnLifePolicies.maintenanceAndAlimonyPaid                      = <em>llai</> Cynhaliaeth ac alimoni a dalwyd
-proof-of-your-income.calculation.table.gainsOnLifePolicies.marriageAllowanceTransferDetails               = <em>llai</> Trosglwyddiad Lwfans Priodasol
-proof-of-your-income.calculation.table.gainsOnLifePolicies.reliefForFinanceCosts                          = <em>llai</> Rhyddhad am gostau ariannol
-proof-of-your-income.calculation.table.gainsOnLifePolicies.reliefForLoanInterestFromInvestments           = <em>llai</> Rhyddhad ar gyfer llog ar fenthyciadau o fuddsoddiadau
-proof-of-your-income.calculation.table.gainsOnLifePolicies.basicRateDifferenceTaxReduction                = <em>llai</> Gostyngiad Treth ar gyfer y gwahaniaeth yn y gyfradd sylfaenol
-proof-of-your-income.calculation.table.gainsOnLifePolicies.foreignTaxCreditRelief                         = <em>llai</> Rhyddhad Credyd Treth Tramor
-proof-of-your-income.calculation.table.gainsOnLifePolicies.reliefClaimedOnQualifyingDistribution          = <em>llai</> Rhyddhad a hawliwyd ar ddosbarthiad cymhwysol
-proof-of-your-income.calculation.table.gainsOnLifePolicies.notionalTaxFromGainsOnLifePolicies             = <em>llai</> Treth dybiannol ar enillion o bolisïau yswiriant bywyd
+proof-of-your-income.calculation.table.gainsOnLifePolicies.deficiencyRelief                               = <em>llai</em> Rhyddhad am Ddiffyg
+proof-of-your-income.calculation.table.gainsOnLifePolicies.topSlicingRelief                               = <em>llai</em> Rhyddhad Haenen Uchaf
+proof-of-your-income.calculation.table.gainsOnLifePolicies.ventureCapitalTrustRelief                      = <em>llai</em> Rhyddhad Ymddiriedolaeth Cyfalaf Menter
+proof-of-your-income.calculation.table.gainsOnLifePolicies.enterpriseInvestmentSchemeRelief               = <em>llai</em> Rhyddhad Cynllun Buddsoddiad Menter
+proof-of-your-income.calculation.table.gainsOnLifePolicies.seedEnterpriseInvestmentSchemeRelief           = <em>llai</em> Rhyddhad Cynllun Buddsoddiad Menter Seed
+proof-of-your-income.calculation.table.gainsOnLifePolicies.communityInvestmentTaxRelief                   = <em>llai</em> Rhyddhad Treth ar gyfer Buddsoddiad Cymunedol
+proof-of-your-income.calculation.table.gainsOnLifePolicies.maintenanceAndAlimonyPaid                      = <em>llai</em> Cynhaliaeth ac alimoni a dalwyd
+proof-of-your-income.calculation.table.gainsOnLifePolicies.marriageAllowanceTransferDetails               = <em>llai</em> Trosglwyddiad Lwfans Priodasol
+proof-of-your-income.calculation.table.gainsOnLifePolicies.reliefForFinanceCosts                          = <em>llai</em> Rhyddhad am gostau ariannol
+proof-of-your-income.calculation.table.gainsOnLifePolicies.reliefForLoanInterestFromInvestments           = <em>llai</em> Rhyddhad ar gyfer llog ar fenthyciadau o fuddsoddiadau
+proof-of-your-income.calculation.table.gainsOnLifePolicies.basicRateDifferenceTaxReduction                = <em>llai</em> Gostyngiad Treth ar gyfer y gwahaniaeth yn y gyfradd sylfaenol
+proof-of-your-income.calculation.table.gainsOnLifePolicies.foreignTaxCreditRelief                         = <em>llai</em> Rhyddhad Credyd Treth Tramor
+proof-of-your-income.calculation.table.gainsOnLifePolicies.reliefClaimedOnQualifyingDistribution          = <em>llai</em> Rhyddhad a hawliwyd ar ddosbarthiad cymhwysol
+proof-of-your-income.calculation.table.gainsOnLifePolicies.notionalTaxFromGainsOnLifePolicies             = <em>llai</em> Treth dybiannol ar enillion o bolisïau yswiriant bywyd
 proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxDueAfterTaxDeductions                 = Treth Incwm sy’n ddyledus ar ôl gostyngiadau treth
 proof-of-your-income.calculation.table.gainsOnLifePolicies.giftAid                                        = <em>plws</em> Treth sy’n ddyledus ar daliadau Rhodd Cymorth
 proof-of-your-income.calculation.table.gainsOnLifePolicies.basicRateDifferenceTaxCharged                  = <em>plws</em> Tâl Treth ar y gwahaniaeth yn y gyfradd sylfaenol
