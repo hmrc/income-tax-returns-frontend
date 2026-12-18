@@ -352,6 +352,7 @@ new.home.yourTasks.overdue-quarterly-submission-multiple-label         = Dyddiad
 
 proof-of-your-income.calculation.page.title                     = Gweld eich cyfrifiad
 proof-of-your-income.calculation.title                          = Gweld eich cyfrifiad
+proof-of-your-income.calculation.print.button                   = Argraffu neu lawrlwytho eich cyfrifiad treth SA302
 proof-of-your-income.calculation.incomplete.warning             = Mae angen i chi gwblhau a chyflwyno’ch Ffurflen Dreth cyn y gallwch ddefnyddio hon fel tystiolaeth o’ch incwm.
 proof-of-your-income.calculation.name                           = {0} tax return: {1} to {2}
 proof-of-your-income.calculation.complete.p1                    = Gallwch ddefnyddio’ch cyfrifiad fel tystiolaeth o’ch incwm.

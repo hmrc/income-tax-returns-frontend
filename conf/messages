@@ -392,6 +392,7 @@ newHome.overview.tax-year.proofOfIncome.card.sa302value.action   = View
 
 proof-of-your-income.calculation.page.title                     = View your calculation
 proof-of-your-income.calculation.title                          = View your calculation
+proof-of-your-income.calculation.print.button                   = Print or download your SA302 tax calculation
 proof-of-your-income.calculation.incomplete.warning             = You need to complete and submit your tax return before you can use this as proof of your income.
 proof-of-your-income.calculation.name                           = {0} tax return: {1} to {2}
 proof-of-your-income.calculation.complete.p1                    = You can use this calculation as proof of your income.

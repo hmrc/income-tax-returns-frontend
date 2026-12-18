@@ -24,6 +24,7 @@
 @this(
     mainTemplate: unifiedLayout,
     govukWarningText : GovukWarningText,
+    govukButton: GovukButton,
     h1: h1,
     p: p,
     incomeReceivedPartial: ProofOfYourIncomeCalculationIncomeReceivedPartial
@@ -79,4 +80,11 @@
 }
 
 @incomeReceivedPartial(viewModel)
+
+@govukButton(Button(
+    content = Text(messages("proof-of-your-income.calculation.print.button")),
+    href = Some(""),
+    attributes = Map("id" -> "print-sa302-button"),
+    classes = "govuk-!-margin-top-6"
+))
 }
