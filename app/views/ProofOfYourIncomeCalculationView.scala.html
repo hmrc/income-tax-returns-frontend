@@ -15,22 +15,74 @@
  *@
 
 @import views.html.layouts.unifiedLayout
+@import implicits.ImplicitCurrencyFormatter._
 @import views.html.components._
 @import uk.gov.hmrc.govukfrontend.views.html.components._
+@import uk.gov.hmrc.govukfrontend.views.html.components.GovukInsetText
 @import models.liabilitycalculation.viewmodels.ProofOfYourIncomeCalculationViewModel
-@import views.html.partials.overview.ProofOfYourIncomeCalculationIncomeReceivedPartial
-
+@import views.html.partials.overview.{ProofOfYourIncomeCalculationIncomeReceivedPartial, ProofOfYourIncomeCalculationPayPensionsAndProfitPatrial, ProofOfYourIncomeCalculationSavingsAndGainsPatrial, ProofOfYourIncomeCalculationDividendsFromCompaniesPatrial, ProofOfYourIncomeCalculationRedundancyAndLumpSumsAndCompensationPatrial, ProofOfYourIncomeCalculationPropertyPatrial, ProofOfYourIncomeCalculationGainsOnLifePoliciesPatrial, ProofOfYourIncomeCalculationNicPatrial, ProofOfYourIncomeCalculationNicPart2Patrial, ProofOfYourIncomeCalculationTaxDeductedPatrial, ProofOfYourIncomeCalculationCapitalGainsTaxPatrial}
 
 @this(
     mainTemplate: unifiedLayout,
     govukWarningText : GovukWarningText,
+    govUkInsetText: GovukInsetText,
     h1: h1,
+    h2: h2,
     p: p,
-    incomeReceivedPartial: ProofOfYourIncomeCalculationIncomeReceivedPartial
+    incomeReceivedPartial: ProofOfYourIncomeCalculationIncomeReceivedPartial,
+    payPensionsAndProfitPatrial: ProofOfYourIncomeCalculationPayPensionsAndProfitPatrial,
+    savingsAndGainsPatrial: ProofOfYourIncomeCalculationSavingsAndGainsPatrial,
+    dividendsFromCompaniesPatrial: ProofOfYourIncomeCalculationDividendsFromCompaniesPatrial,
+    redundancyAndLumpSumsAndCompensation: ProofOfYourIncomeCalculationRedundancyAndLumpSumsAndCompensationPatrial,
+    propertyPatrial: ProofOfYourIncomeCalculationPropertyPatrial,
+    gainsOnLifePolicies: ProofOfYourIncomeCalculationGainsOnLifePoliciesPatrial,
+    nicPartial: ProofOfYourIncomeCalculationNicPatrial,
+    nicPart2Partial: ProofOfYourIncomeCalculationNicPart2Patrial,
+    taxDeducted: ProofOfYourIncomeCalculationTaxDeductedPatrial,
+    capitalGainsTaxPatrial: ProofOfYourIncomeCalculationCapitalGainsTaxPatrial
 )
 
 @(backUrl: Option[String], isAgent: Boolean, viewModel: ProofOfYourIncomeCalculationViewModel)(implicit request: Request[_], messages: Messages)
 
+@maybeInsetMessage(messageId: String) = @{
+
+    val messageIdPrefix: String = "proof-of-your-income.calculation.message."
+
+    messageId match {
+        case "C22201" =>
+            messages(s"${messageIdPrefix}C22201", viewModel.sa302Data.flatMap(_.basicRateLimitExtension.flatMap(_.giftAidPayments).map(v => BigDecimal(v))).getOrElse(BigDecimal(0)).toCurrency, viewModel.sa302Data.flatMap(_.basicRateLimitExtension.flatMap(_.extendedBasicRateBand)).getOrElse(BigDecimal(0)).toCurrency)
+
+        case "C22208" =>
+            messages(s"${messageIdPrefix}C22208", viewModel.sa302Data.flatMap(_.basicRateLimitExtension.flatMap(_.giftAidPayments)).map(v => BigDecimal(v)).getOrElse(BigDecimal(0)).toCurrency, viewModel.sa302Data.flatMap(_.basicRateLimitExtension.flatMap(_.pensionContributions)).getOrElse(BigDecimal(0)).toCurrency)
+
+        case "C22209" =>
+            messages(s"${messageIdPrefix}C22209", viewModel.sa302Data.flatMap(_.basicRateLimitExtension.flatMap(_.extendedBasicRateBand)).getOrElse(BigDecimal(0)).toCurrency)
+    }
+
+}
+
+@insetContent = @{
+    viewModel.maybeHowWeHaveWorkedOutYourIncomeTaxMessageKey.map { messageId =>
+        govUkInsetText(InsetText(
+            id = Some("how-we-have-worked-out-your-income-inset-text"),
+            content = HtmlContent(maybeInsetMessage(messageId))
+        ))
+    }
+}
+
+@insetC22214 = @{
+    govUkInsetText(InsetText(
+        id = Some("C22214-inset-message"),
+        content = HtmlContent(messages("taxCal_breakdown.message.C22214"))
+    ))
+}
+
+@insetC22220 = @{
+    govUkInsetText(InsetText(
+        id = Some("C22220-inset-message"),
+        content = HtmlContent(messages("proof-of-your-income.calculation.message.C22220"))
+    ))
+}
 
 @mainTemplate(
     pageTitle = messages("proof-of-your-income.calculation.page.title"),
@@ -79,4 +131,34 @@
 }
 
 @incomeReceivedPartial(viewModel)
+
+@h2(msg = messages("proof-of-your-income.calculation.howWeHaveWorkedOutYourIncomeTax"), optId = Some("how-we-have-worked-out-your-income-tax-heading"))
+
+@insetContent
+
+@payPensionsAndProfitPatrial(viewModel)
+
+@savingsAndGainsPatrial(viewModel)
+
+@dividendsFromCompaniesPatrial(viewModel)
+
+@redundancyAndLumpSumsAndCompensation(viewModel)
+
+@* TODO check where we are going to get this data *@
+@* @propertyPatrial(viewModel) *@
+
+@gainsOnLifePolicies(viewModel)
+
+@insetC22214
+
+@nicPartial(viewModel)
+
+@insetC22220
+
+@nicPart2Partial(viewModel)
+
+@taxDeducted(viewModel)
+
+@capitalGainsTaxPatrial(viewModel)
+
 }
