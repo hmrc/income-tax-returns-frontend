@@ -293,7 +293,7 @@
             Seq(
                 Seq(
                     TableRow(
-                        content = HtmlContent(messages(s"proof-of-your-income.calculation.table.gainsOnLifePolicies.pensionSavingsTaxCharges", grossPensionCharges, totalTaxPaid)),
+                        content = HtmlContent(messages(s"proof-of-your-income.calculation.table.gainsOnLifePolicies.pensionSavingsTaxCharges", grossPensionCharges.toCurrency, totalTaxPaid.toCurrency)),
                     ),
                     TableRow(
                         HtmlContent(""),

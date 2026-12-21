@@ -535,7 +535,7 @@ proof-of-your-income.calculation.table.gainsOnLifePolicies.notionalTaxFromGainsO
 proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxDueAfterTaxDeductions                 = Income Tax due after tax reductions
 proof-of-your-income.calculation.table.gainsOnLifePolicies.giftAid                                        = <em>plus</em> Tax due on Gift Aid payments
 proof-of-your-income.calculation.table.gainsOnLifePolicies.basicRateDifferenceTaxCharged                  = <em>plus</em> Basic rate difference Tax Charge
-proof-of-your-income.calculation.table.gainsOnLifePolicies.pensionSavingsTaxCharges                       = <em>plus</em> Total pension savings charges ({0} minus tax treated as paid {1})
+proof-of-your-income.calculation.table.gainsOnLifePolicies.pensionSavingsTaxCharges                       = <em>plus</em> Total pension savings charges (£{0} minus tax treated as paid £{1})
 proof-of-your-income.calculation.table.gainsOnLifePolicies.statePensionLumpSum                            = <em>plus</em> State Pension lump sum payment
 proof-of-your-income.calculation.table.gainsOnLifePolicies.highIncomeChildBenefitCharge                   = <em>plus</em> High Income Child Benefit Charge
 proof-of-your-income.calculation.table.gainsOnLifePolicies.winterFuelPayments                             = Winter Fuel Payment Charge

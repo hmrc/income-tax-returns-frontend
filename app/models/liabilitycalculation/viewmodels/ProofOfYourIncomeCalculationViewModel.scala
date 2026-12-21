@@ -484,7 +484,7 @@ case class ProofOfYourIncomeCalculationViewModel(
         amountRow("incomeTaxAndNics2AndNics4AndCgtDue", sa302Data.flatMap(_.incomeTaxAndNics2AndNics4AndCgtDue), bold = true),
         amountRow("incomeTaxAndCgtDue", sa302Data.flatMap(_.incomeTaxAndCgtDue), bold = true),
         //     TODO  check why the taxAlreadyRefundedInTheYear does not exist on the current API version
-        amountRow("taxAlreadyRefundedInTheYear", Some(BigDecimal(999.90)), bold = true),
+        amountRow("taxAlreadyRefundedInTheYear", Some(BigDecimal(999.90))),
         amountRow("taxOverpaid", sa302Data.flatMap(_.incomeTaxOverPaid), bold = true),
         amountRow("totalTaxAndNationalInsuranceContributionsDue", sa302Data.flatMap(_.totalTaxAndNationalInsuranceContributionsDue), bold = true),
         amountRow("totalTaxDue", sa302Data.flatMap(_.totalTaxDue), bold = true),
