@@ -122,6 +122,26 @@ case class ProofOfYourIncomeCalculationViewModel(
 
   }
 
+  def savingsAndGainsRowData: Seq[(String, Int, BigDecimal, BigDecimal, Boolean)] = {
+    val taxBands = for {
+      sa302Data <- sa302Data
+      sg <- sa302Data.savingsAndGains
+      tb <- sg.taxBands
+    } yield tb
+
+    getTaxBandsRowData(taxBands)
+  }
+
+  def dividendsFromCompaniesRowData: Seq[(String, Int, BigDecimal, BigDecimal, Boolean)] = {
+    val taxBands = for {
+      sa302Data <- sa302Data
+      sg <- sa302Data.dividends
+      tb <- sg.taxBands
+    } yield tb
+
+    getTaxBandsRowData(taxBands)
+  }
+
   private def getTaxBandsRowData(maybeTaxBands: Option[Seq[TaxBands]]) = {
     maybeTaxBands match {
       case Some(tb) => tb.map { tbr =>
@@ -146,31 +166,6 @@ case class ProofOfYourIncomeCalculationViewModel(
     }
   }
 
-  def savingsAndGainsRowData: Seq[(String, Int, BigDecimal, BigDecimal, Boolean)] = {
-    val taxBands = for {
-      sa302Data <- sa302Data
-      sg <- sa302Data.savingsAndGains
-      tb <- sg.taxBands
-    } yield tb
-
-    getTaxBandsRowData(taxBands)
-  }
-
-  def dividendsFromCompaniesRowData: Seq[(String, Int, BigDecimal, BigDecimal, Boolean)] = {
-    if (sa302Data.isDefined) {
-      val taxBands = for {
-        sa302Data <- sa302Data
-        sg <- sa302Data.dividends
-        tb <- sg.taxBands
-      } yield tb
-
-      getTaxBandsRowData(taxBands)
-
-    } else {
-      Seq.empty
-    }
-  }
-
   def redundancyAndLumpSumsAndCompensationRowData: Seq[(String, Int, BigDecimal, BigDecimal, Boolean)] = {
     val taxBands = for {
       sa302Data <- sa302Data
@@ -181,7 +176,7 @@ case class ProofOfYourIncomeCalculationViewModel(
     getTaxBandsRowData(taxBands)
   }
 
-// TODO This will be implemented when the new version of API will be done by this Jira ticket https://jira.tools.tax.service.gov.uk/browse/MISUV-12422
+  // TODO This will be implemented when the new version of API will be done by this Jira ticket https://jira.tools.tax.service.gov.uk/browse/MISUV-12422
   def propertyRowData: Seq[(String, Int, BigDecimal, BigDecimal, Boolean)] = {
     val taxBands = for {
       sa302Data <- sa302Data
@@ -344,20 +339,16 @@ case class ProofOfYourIncomeCalculationViewModel(
   }
 
   def studentLoanRepaymentRowData: Seq[(String, BigDecimal, Boolean)] = {
-    if (sa302Data.isDefined) {
-      val studentLoanRepayments = for {
-        sa302Data <- sa302Data
-        slr <- sa302Data.studentLoanRepayments
-      } yield slr
+    val studentLoanRepayments = for {
+      sa302Data <- sa302Data
+      slr <- sa302Data.studentLoanRepayments
+    } yield slr
 
-      studentLoanRepayments.map(_.filter(_.amount > 0)) match {
-        case Some(slr) => slr.map { studentLoanRepayment =>
-          (getStudentLoanRepaymentsMessage(studentLoanRepayment.planType), studentLoanRepayment.amount, false)
-        }
-        case _ => Seq.empty
+    studentLoanRepayments.map(_.filter(_.amount > 0)) match {
+      case Some(slr) => slr.map { studentLoanRepayment =>
+        (getStudentLoanRepaymentsMessage(studentLoanRepayment.planType), studentLoanRepayment.amount, false)
       }
-    } else {
-      Seq.empty
+      case _ => Seq.empty
     }
   }
 
@@ -372,22 +363,18 @@ case class ProofOfYourIncomeCalculationViewModel(
   }
 
   def class4NationalInsuranceContributionsRowData: Seq[(BigDecimal, BigDecimal, BigDecimal)] = {
-    if (sa302Data.isDefined) {
-      val maybeNic4Bands = for {
-        sa302Data <- sa302Data
-        nics <- sa302Data.nics
-        class4Nics <- nics.class4Nics
-        nic4Bands = class4Nics.nic4Bands
-      } yield nic4Bands
+    val maybeNic4Bands = for {
+      sa302Data <- sa302Data
+      nics <- sa302Data.nics
+      class4Nics <- nics.class4Nics
+      nic4Bands = class4Nics.nic4Bands
+    } yield nic4Bands
 
-      maybeNic4Bands.map(_.filter(_.amount > 0)) match {
-        case Some(slr) => slr.map { nic4BandsRow =>
-          (nic4BandsRow.income, nic4BandsRow.rate, nic4BandsRow.amount)
-        }
-        case _ => Seq.empty
+    maybeNic4Bands.map(_.filter(_.amount > 0)) match {
+      case Some(slr) => slr.map { nic4BandsRow =>
+        (nic4BandsRow.income, nic4BandsRow.rate, nic4BandsRow.amount)
       }
-    } else {
-      Seq.empty
+      case _ => Seq.empty
     }
   }
 
@@ -399,6 +386,15 @@ case class ProofOfYourIncomeCalculationViewModel(
     } yield tb.filter(_.name == "lowerRate")
 
     getCgtTaxBands(cgtTaxBands)
+  }
+
+  private def getCgtTaxBands(maybeTaxBands: Option[Seq[CgtTaxBands]]) = {
+    maybeTaxBands match {
+      case Some(tb) => tb.map { tbr =>
+        (tbr.income, tbr.rate, tbr.taxAmount, false)
+      }
+      case _ => Seq.empty
+    }
   }
 
   def residentialPropertyRowData: Seq[(BigDecimal, BigDecimal, BigDecimal, Boolean)] = {
@@ -419,15 +415,6 @@ case class ProofOfYourIncomeCalculationViewModel(
     } yield ctb.filter(_.name == "higherRate")
 
     getCgtTaxBands(cgtTaxBands)
-  }
-
-  private def getCgtTaxBands(maybeTaxBands: Option[Seq[CgtTaxBands]]) = {
-    maybeTaxBands match {
-      case Some(tb) => tb.map { tbr =>
-        (tbr.income, tbr.rate, tbr.taxAmount, false)
-      }
-      case _ => Seq.empty
-    }
   }
 
   def otherGainsBasicRateRowData: Seq[(BigDecimal, BigDecimal, BigDecimal, Boolean)] = {
