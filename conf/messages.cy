@@ -504,10 +504,11 @@ proof-of-your-income.calculation.table.gainsOnLifePolicies.underpaidTaxForEarlie
 proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxLiability                             = Rhwymedigaeth Treth Incwm
 proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxDue                                   = Treth Incwm sy’n ddyledus
 proof-of-your-income.calculation.table.gainsOnLifePolicies.class4NationalInsuranceContributions           = <em>plws</em> Cyfraniadau Yswiriant Gwladol Dosbarth 4
-proof-of-your-income.calculation.table.gainsOnLifePolicies.class4NationalInsuranceContributionsDue        = Cyfanswm y Cyfraniadau Yswiriant Gwladol Dosbarth 4 sy'n ddyledus
+proof-of-your-income.calculation.table.gainsOnLifePolicies.class4NationalInsuranceContributionsDue        = Cyfanswm y Cyfraniadau Yswiriant Gwladol Dosbarth 4 sy’n ddyledus
 proof-of-your-income.calculation.table.gainsOnLifePolicies.class2NationalInsuranceContributions           = <em>plws</em> Class 2 National Insurance contributions
+proof-of-your-income.calculation.table.gainsOnLifePolicies.totalClass2NationalInsuranceContributionsDue   = Cyfanswm y Cyfraniadau Yswiriant Gwladol Dosbarth 2 sy’n ddyledus
 proof-of-your-income.calculation.table.gainsOnLifePolicies.totalClass2AndClass4NicsDue                    = Cyfanswm y Cyfraniadau Yswiriant Gwladol Dosbarth 2 a Dosbarth 4 sy’n ddyledus
-proof-of-your-income.calculation.table.gainsOnLifePolicies.totalClass4NationalInsuranceContributionsDue   = Cyfanswm y Cyfraniadau Yswiriant Gwladol Dosbarth 4 sy'n ddyledus
+proof-of-your-income.calculation.table.gainsOnLifePolicies.totalClass4NationalInsuranceContributionsDue   = Cyfanswm y Cyfraniadau Yswiriant Gwladol Dosbarth 4 sy’n ddyledus
 proof-of-your-income.calculation.table.gainsOnLifePolicies.studentLoanRepayments01                        = <em>plws</em> Ad-daliadau Benthyciad Myfyriwr (cynllun 01)
 proof-of-your-income.calculation.table.gainsOnLifePolicies.studentLoanRepayments02                        = <em>plws</em> Ad-daliadau Benthyciad Myfyriwr (cynllun 02)
 proof-of-your-income.calculation.table.gainsOnLifePolicies.postgraduateLoanRepayments                     = <em>plws</em> Ad-daliadau Benthyciad Ôl-raddedig
@@ -515,9 +516,9 @@ proof-of-your-income.calculation.table.gainsOnLifePolicies.studentLoanRepayments
 proof-of-your-income.calculation.table.gainsOnLifePolicies.studentLoanRepayments05                        = <em>plws</em> Ad-daliadau Benthyciad Myfyriwr (cynllun 05)
 proof-of-your-income.calculation.table.gainsOnLifePolicies.taxDueOnAnnuityAndRoyaltyPayments              = <em>plws</em> Treth sy’n ddyledus ar daliadau blwydd-dal a breindaliadau
 proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxAndClass2NicsCharged                  = Treth Incwm a chyfraniadau Yswiriant Gwladol Dosbarth 2 sy’n ddyledus
-proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxAndClass4NicsCharged                  = Treth Incwm a chyfraniadau Yswiriant Gwladol Dosbarth 4 sy'n ddyledus
+proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxAndClass4NicsCharged                  = Treth Incwm a chyfraniadau Yswiriant Gwladol Dosbarth 4 sy’n ddyledus
 proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxAndClass2NicsAndClass4NicsCharged     = Treth Incwm a chyfraniadau Yswiriant Gwladol Dosbarth 2 a Dosbarth 4 sy’n ddyledus
-proof-of-your-income.calculation.table.gainsOnLifePolicies.totalIncomeTaxDue                              = Cyfanswm Treth Incwm sy'n ddyledus
+proof-of-your-income.calculation.table.gainsOnLifePolicies.totalIncomeTaxDue                              = Cyfanswm Treth Incwm sy’n ddyledus
 
 proof-of-your-income.calculation.table.taxDeducted.head                                                            = Treth a ddidynnwyd
 proof-of-your-income.calculation.table.taxDeducted.taxDeductedFromAllEmploymentsAndUkPensionsAndStateBenefits      = O bob cyflogaeth, pensiynau’r DU a budd-daliadau’r wladwriaeth
@@ -534,10 +535,10 @@ proof-of-your-income.calculation.table.taxDeducted.taxPaidOther                 
 proof-of-your-income.calculation.table.taxDeducted.underpaidTaxAdjustedInLaterTaxYear                              = Treth a danddalwyd ar gyfer {0} sydd wedi’i chynnwys yn eich cod treth ar gyfer {1}
 proof-of-your-income.calculation.table.taxDeducted.totalTaxDeducted                                                = Cyfanswm y dreth a ddidynnwyd
 proof-of-your-income.calculation.table.taxDeducted.IncomeTaxOverPaid                                               = Treth Incwm a ordalwyd
-proof-of-your-income.calculation.table.taxDeducted.incomeTaxAndClass2NicsDue                                       = Treth Incwm a chyfraniadau Yswiriant Gwladol Dosbarth 2 sy'n ddyledus
-proof-of-your-income.calculation.table.taxDeducted.incomeTaxAndClass4NicsDue                                       = Treth Incwm a chyfraniadau Yswiriant Gwladol Dosbarth 4 sy'n ddyledus
+proof-of-your-income.calculation.table.taxDeducted.incomeTaxAndClass2NicsDue                                       = Treth Incwm a chyfraniadau Yswiriant Gwladol Dosbarth 2 sy’n ddyledus
+proof-of-your-income.calculation.table.taxDeducted.incomeTaxAndClass4NicsDue                                       = Treth Incwm a chyfraniadau Yswiriant Gwladol Dosbarth 4 sy’n ddyledus
 proof-of-your-income.calculation.table.taxDeducted.incomeTaxAndClass2NicsAndClass4NicsDue                          = Treth Incwm a chyfraniadau Yswiriant Gwladol Dosbarth 2 a Dosbarth 4 sy’n ddyledus
-proof-of-your-income.calculation.table.taxDeducted.totalIncomeTaxDue                                               = Cyfanswm Treth Incwm sy'n ddyledus
+proof-of-your-income.calculation.table.taxDeducted.totalIncomeTaxDue                                               = Cyfanswm Treth Incwm sy’n ddyledus
 
 proof-of-your-income.calculation.table.capitalGainsTax.heading                                                     = Treth Enillion Cyfalaf
 proof-of-your-income.calculation.table.capitalGainsTax.businessAssetsDisposalAndInvestorsRelief                    = Enillion Rhyddhad Gwaredu Ased Busnes a neu Ryddhad Buddsoddwyr

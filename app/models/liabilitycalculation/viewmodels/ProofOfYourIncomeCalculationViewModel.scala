@@ -133,8 +133,6 @@ case class ProofOfYourIncomeCalculationViewModel(
 
   private def getTaxBandAsMessageKey(taxBandName: String): String = {
     taxBandName match {
-      //      TODO missing message with Welsh translation
-      case "ZRT" => "Zero rate"
       case "SSR" => "startingRate"
       case "SRT" => "starterRate"
       case "BRT" => "basicRate"
