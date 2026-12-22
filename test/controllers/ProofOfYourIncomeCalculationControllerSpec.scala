@@ -50,7 +50,7 @@ with MockCalculationService {
   val authActions: AuthActions = app.injector.instanceOf(classOf[AuthActions])
   val testController: ProofOfYourIncomeCalculationController = app.injector.instanceOf[ProofOfYourIncomeCalculationController]
 
-  val taxYear = "2026"
+  val taxYear = 2026
   val calculationId = "adb267f3-4f87-4d46-9da8-5391c685b829"
 
   val calculationCompleteParagraph = "Your tax return is complete"
@@ -60,7 +60,7 @@ with MockCalculationService {
   def getSA302Response(calculationType: CalculationType): TaxLiabilitySummaryDataSA302Model = TaxLiabilitySummaryDataSA302Model(
     metadata = Some(Metadata(
       calculationId = calculationId,
-      taxYear = taxYear.toInt,
+      taxYear = taxYear,
       calculationReason = CustomerRequest,
       calculationTimestamp = "2026-12-01 09:11:54",
       calculationType = calculationType,
