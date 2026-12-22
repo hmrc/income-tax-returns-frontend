@@ -3818,3 +3818,4 @@ triggered-migration.completeSteps.ul.li3                                        
 
 # PDF keys
 pdf.hmrc.date                                                          = CThEF {0}
+label.alt.hmrc_logo                                                    = HMRC logo
