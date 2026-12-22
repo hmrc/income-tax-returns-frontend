@@ -181,6 +181,7 @@ case class ProofOfYourIncomeCalculationViewModel(
     getTaxBandsRowData(taxBands)
   }
 
+// TODO This will be implemented when the new version of API will be done by this Jira ticket https://jira.tools.tax.service.gov.uk/browse/MISUV-12422
   def propertyRowData: Seq[(String, Int, BigDecimal, BigDecimal, Boolean)] = {
     val taxBands = for {
       sa302Data <- sa302Data

@@ -416,4 +416,37 @@ object TaxLiabilitySummaryDataSA302TestConstants {
       )
     )
   )
+
+  val c22208Message = Messages(
+    info = Some(
+      Seq(
+        Message(
+          id = "C22208",
+          text = "Your Basic Rate limit has been increased by £2200.00 to £125.55 for Pension Contribution."
+        )
+      )
+    )
+  )
+
+  val c22209Message = Messages(
+    info = Some(
+      Seq(
+        Message(
+          id = "C22209",
+          text = "Your Basic Rate limit has been increased to £4500.00 for Pension Contribution and Gift Aid payments."
+        )
+      )
+    )
+  )
+  
+  val c22210Message = Messages(
+    info = Some(
+      Seq(
+        Message(
+          id = "C22210",
+          text = "Employment related expenses are capped at the total amount of employment income."
+        )
+      )
+    )
+  )
 }
