@@ -97,8 +97,9 @@ GET         /mortgage-evidence/proof-of-income                            contro
 GET         /agents/mortgage-evidence/proof-of-income                     controllers.ProofOfYourIncomeController.showAgent()
 
 #Proof of your income calculation
-GET         /proof-of-income/:taxYear/sa302                               controllers.ProofOfYourIncomeCalculationController.show(taxYear: String)
-GET         /agents/proof-of-income/:taxYear/sa302                        controllers.ProofOfYourIncomeCalculationController.showAgent(taxYear: String)
+GET         /proof-of-income/:taxYear/sa302                               controllers.ProofOfYourIncomeCalculationController.show(taxYear: Int)
+GET         /agents/proof-of-income/:taxYear/sa302                        controllers.ProofOfYourIncomeCalculationController.showAgent(taxYear: Int)
+GET         /proof-of-income/:taxYear/sa302/save-as-pdf                   controllers.ProofOfYourIncomeCalculationController.savePOICalculationsAsPDF(taxYear: Int)
 
 #Proof of your tax
 GET         /proof-of-income/:taxYear/tax-overview                        controllers.ProofOfYourTaxCalculationController.show(taxYear: String)

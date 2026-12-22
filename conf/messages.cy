@@ -3815,3 +3815,6 @@ triggered-migration.completeSteps.p2                                            
 triggered-migration.completeSteps.ul.li1                                                   = cadarnhau eich ffynonellau incwm
 triggered-migration.completeSteps.ul.li2                                                   = cael meddalwedd sy’n cydweddu
 triggered-migration.completeSteps.ul.li3                                                   = anfon eich diweddariad chwarterol mwyaf diweddar
+
+# PDF keys
+pdf.hmrc.date                                                          = CThEF {0}

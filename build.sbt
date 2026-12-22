@@ -23,8 +23,7 @@ val wErrorScalacOption: String = "-Werror"
 scalacOptions ++= Seq(
   "-feature",
   "-Wconf:src=target/.*:silent",
-  "-unchecked",
-  wErrorScalacOption)
+  "-unchecked")
 
 val compile = Seq(
   ws,

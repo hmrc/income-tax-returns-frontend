@@ -3830,3 +3830,6 @@ triggered-migration.completeSteps.p2                                            
 triggered-migration.completeSteps.ul.li1                                                   = confirm your income sources
 triggered-migration.completeSteps.ul.li2                                                   = get compatible software
 triggered-migration.completeSteps.ul.li3                                                   = send your most recent quarterly update
+
+# PDF keys
+pdf.hmrc.date                                                          = HMRC {0}

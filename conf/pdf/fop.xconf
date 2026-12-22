@@ -12,6 +12,13 @@
                 </font>
                 <font kerning="yes" embed-url="pdf/fonts/OpenSans-Bold.ttf" encoding-mode="single-byte">
                     <font-triplet name="OpenSans-Bold" style="normal" weight="bold"/>
+                    <font-triplet name="OpenSans" style="normal" weight="bold"/>
+                </font>
+                <font kerning="yes" embed-url="pdf/fonts/OpenSans-Italic.ttf" encoding-mode="single-byte">
+                    <font-triplet name="OpenSans" style="italic" weight="normal"/>
+                </font>
+                <font kerning="yes" embed-url="pdf/fonts/OpenSans-BoldItalic.ttf" encoding-mode="single-byte">
+                    <font-triplet name="OpenSans" style="italic" weight="bold"/>
                 </font>
             </fonts>
         </renderer>
