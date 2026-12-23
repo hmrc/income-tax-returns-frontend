@@ -619,7 +619,7 @@ proof-of-your-tax.overview.table-row.subTotal                   = Sub total
 proof-of-your-tax.overview.table-row.repaid                     = Tax repaid
 proof-of-your-tax.overview.table-row.payments                   = Less payments for this year
 proof-of-your-tax.overview.table-row.adjustments                = Less other adjustments
-proof-of-your-tax.overview.table-row.total
+proof-of-your-tax.overview.table-row.total                      = Total
 
 ### Help Tab
 new.home.help.heading                                           = Making Tax Digital
