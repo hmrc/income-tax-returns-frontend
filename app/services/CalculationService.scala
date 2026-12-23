@@ -23,7 +23,7 @@ import connectors.IncomeTaxCalculationConnector
 import enums.TaxYearSummary.CalculationRecord.{LATEST, PREVIOUS}
 import models.admin.PostFinalisationAmendmentsR18
 import models.liabilitycalculation.sa302.TaxLiabilitySummaryDataSA302ResponseModel
-import models.liabilitycalculation.{LiabilityCalculationResponse, LiabilityCalculationResponseModel}
+import models.liabilitycalculation.{LiabilityCalculationResponse, LiabilityCalculationResponseModel, TaxYearOverviewResponseModel}
 import play.api.Logging
 import uk.gov.hmrc.http.HeaderCarrier
 
@@ -86,4 +86,9 @@ class CalculationService @Inject()(
                                                  ec: ExecutionContext): Future[TaxLiabilitySummaryDataSA302ResponseModel] = {
     incomeTaxCalculationConnector.getCalculationsFinalisationSummaryResponse(mtditid, taxYear, taxableEntityId)
   }
+
+  def getTaxYearOverviewResponse(mtditid: String, taxYear: String, nino: String)
+                                                (implicit headerCarrier: HeaderCarrier,
+                                                 ec: ExecutionContext): Future[TaxYearOverviewResponseModel] =
+    incomeTaxCalculationConnector.getTaxYearOverview(mtditid, nino, taxYear)
 }
