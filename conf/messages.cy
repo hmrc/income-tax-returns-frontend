@@ -350,6 +350,15 @@ new.home.yourTasks.overdue-quarterly-submission-single-label           = Dyddiad
 new.home.yourTasks.overdue-quarterly-submission-multiple-body          = Mae gennych {0} o gyflwyniadau chwarterol sy’n hwyr.
 new.home.yourTasks.overdue-quarterly-submission-multiple-label         = Dyddiad Dyledus yr hynaf {0}
 
+proof-of-your-income.calculation.howWeHaveWorkedOutYourIncomeTax     = Sut rydym wedi cyfrifo’ch Treth Incwm
+
+proof-of-your-income.calculation.message.C22201                      = Mae eich terfyn Cyfradd Sylfaenol wedi’i gynyddu o {0} i {1} ar gyfer taliadau Rhodd Cymorth.
+proof-of-your-income.calculation.message.C22208                      = Mae eich terfyn Cyfradd Sylfaenol wedi’i gynyddu o {0} i {1} ar gyfer cyfraniadau pensiwn.
+proof-of-your-income.calculation.message.C22209                      = Mae eich terfyn Cyfradd Sylfaenol wedi’i gynyddu i {0} ar gyfer Cyfraniad Pensiwn a thaliadau Rhodd Cymorth.
+
+proof-of-your-income.calculation.message.C22220                      = Os yw eich elw trethadwy yn £6,845 neu’n fwy, ni fydd angen i chi dalu cyfraniadau Yswiriant Gwladol Dosbarth 2. Bydd eich hawl i Bensiwn y Wladwriaeth, ac i rai budd-daliadau penodol, yn dal i fod yn gymwys.
+
+
 proof-of-your-income.calculation.page.title                     = Gweld eich cyfrifiad
 proof-of-your-income.calculation.title                          = Gweld eich cyfrifiad
 proof-of-your-income.calculation.incomplete.warning             = Mae angen i chi gwblhau a chyflwyno’ch Ffurflen Dreth cyn y gallwch ddefnyddio hon fel tystiolaeth o’ch incwm.
@@ -384,6 +393,176 @@ proof-of-your-income.calculation.table.gainsOnLifeInsurancePoliciesAsTaxPaid    
 proof-of-your-income.calculation.table.otherIncome                                              = Incwm arall
 proof-of-your-income.calculation.table.redundancyLumpSumsAndCompensation                        = Taliadau diswyddo, iawndal a chyfandaliadau
 proof-of-your-income.calculation.table.totalIncomeReceived                                      = Cyfanswm yr incwm a gafwyd
+
+proof-of-your-income.calculation.table.paymentsToRetirementAnnuityContract                      = <em>llai</em> Taliadau i gytundeb blwydd-dal ymddeol
+proof-of-your-income.calculation.table.incomeTaxRelief                                          = <em>llai</em> Rhyddhad treth incwm
+proof-of-your-income.calculation.table.capitalGainsLosses                                       = <em>llai</em> Colledion Enillion Cyfalaf
+proof-of-your-income.calculation.table.tradeUnionDeathBenefitsPayments                          = <em>llai</em> Budd-daliadau marwolaeth Undebau Llafur
+proof-of-your-income.calculation.table.postCessationTradeReceipts                               = <em>llai</em> Derbyniadau masnach ôl-derfynu
+proof-of-your-income.calculation.table.qualifyingLoanInterestPayments                           = <em>llai</em> Taliadau llog ar fenthyciadau cymwys
+proof-of-your-income.calculation.table.annuities                                                = <em>llai</em> Blwydd-daliadau
+proof-of-your-income.calculation.table.giftOfInvestmentsAndPropertyToCharity                    = <em>llai</em> Rhoddion ar ffurf buddsoddiadau ac eiddo i elusennau
+proof-of-your-income.calculation.table.personalAllowance                                        = <em>llai</em> Lwfans Personol
+proof-of-your-income.calculation.table.reducedPersonalAllowance                                 = <em>llai</em> Lwfans Personol wedi’i Ostwng
+proof-of-your-income.calculation.table.marriageAllowanceTransfer                                = <em>llai</em> Trosglwyddiad Lwfans Priodasol
+proof-of-your-income.calculation.table.totalAllowancesAndDeductions                             = Total
+proof-of-your-income.calculation.table.totalTaxableIncomeDue                                    = Cyfanswm yr incwm y mae treth yn ddyledus arno
+
+proof-of-your-income.calculation.table.percentage                                    = x {0}%
+
+proof-of-your-income.calculation.table.payPensionsAndProfit.header                              = Cyflog, pensiynau ac elw (Cyfradd y DU ar gyfer Lloegr a Gogledd Iwerddon)
+proof-of-your-income.calculation.table.payPensionsAndProfit.amountHeader                        = Swm
+proof-of-your-income.calculation.table.payPensionsAndProfit.percentageHeader                    = Canran
+proof-of-your-income.calculation.table.payPensionsAndProfit.totalHeader                         = Total
+proof-of-your-income.calculation.table.payPensionsAndProfit.starterRate                         = Cyfradd cychwyn
+proof-of-your-income.calculation.table.payPensionsAndProfit.basicRate                           = Cyfradd sylfaenol
+proof-of-your-income.calculation.table.payPensionsAndProfit.intermediateRate                    = Cyfradd ganolradd
+proof-of-your-income.calculation.table.payPensionsAndProfit.higherRate                          = Cyfradd uwch
+proof-of-your-income.calculation.table.payPensionsAndProfit.additionalRate                      = Cyfradd ychwanegol
+proof-of-your-income.calculation.table.payPensionsAndProfit.advancedRate                        = Cyfradd uwch bellach
+
+proof-of-your-income.calculation.table.savingsAndGains.header                                   = Savings interest from banks or building societies and securities ??? no Welsh translation provides
+proof-of-your-income.calculation.table.savingsAndGains.amountHeader                             = Swm
+proof-of-your-income.calculation.table.savingsAndGains.percentageHeader                         = Canran
+proof-of-your-income.calculation.table.savingsAndGains.totalHeader                              = Total
+proof-of-your-income.calculation.table.savingsAndGains.startingRate                             = Cyfradd gychwynnol
+proof-of-your-income.calculation.table.savingsAndGains.basicRateBandAtNilRate                   = Haen cyfradd sylfaenol ar y gyfradd sero
+proof-of-your-income.calculation.table.savingsAndGains.higherRateBandAtNilRate                  = Haen cyfradd uwch ar y gyfradd sero
+proof-of-your-income.calculation.table.savingsAndGains.basicRate                                = Cyfradd sylfaenol
+proof-of-your-income.calculation.table.savingsAndGains.higherRate                               = Cyfradd uwch
+proof-of-your-income.calculation.table.savingsAndGains.additionalRate                           = Cyfradd ychwanegol
+
+proof-of-your-income.calculation.table.dividendsFromCompanies.header                                   = Dividends from companies ??? no Welsh translation provided
+proof-of-your-income.calculation.table.dividendsFromCompanies.amountHeader                             = Swm
+proof-of-your-income.calculation.table.dividendsFromCompanies.percentageHeader                         = Canran
+proof-of-your-income.calculation.table.dividendsFromCompanies.totalHeader                              = Total
+proof-of-your-income.calculation.table.dividendsFromCompanies.startingRate                             = Cyfradd gychwynnol
+proof-of-your-income.calculation.table.dividendsFromCompanies.basicRateBandAtNilRate                   = Haen cyfradd sylfaenol ar y gyfradd sero
+proof-of-your-income.calculation.table.dividendsFromCompanies.higherRateBandAtNilRate                  = Haen cyfradd uwch ar y gyfradd sero
+proof-of-your-income.calculation.table.dividendsFromCompanies.additionalRateBandAtNilRate              = Haen cyfradd ychwanegol ar y gyfradd sero
+proof-of-your-income.calculation.table.dividendsFromCompanies.basicRate                                = Cyfradd sylfaenol
+proof-of-your-income.calculation.table.dividendsFromCompanies.higherRate                               = Cyfradd uwch
+proof-of-your-income.calculation.table.dividendsFromCompanies.additionalRate                           = Cyfradd ychwanegol
+
+proof-of-your-income.calculation.table.redundancyAndLumpSumsAndCompensation.header                                   = Taliadau diswyddo, iawndal a chyfandaliadau (Cyfradd y DU ar gyfer Lloegr a Gogledd Iwerddon)
+proof-of-your-income.calculation.table.redundancyAndLumpSumsAndCompensation.amountHeader                             = Swm
+proof-of-your-income.calculation.table.redundancyAndLumpSumsAndCompensation.percentageHeader                         = Canran
+proof-of-your-income.calculation.table.redundancyAndLumpSumsAndCompensation.totalHeader                              = Total
+proof-of-your-income.calculation.table.redundancyAndLumpSumsAndCompensation.starterRate                              = Cyfradd cychwyn
+proof-of-your-income.calculation.table.redundancyAndLumpSumsAndCompensation.basicRate                                = Cyfradd sylfaenol
+proof-of-your-income.calculation.table.redundancyAndLumpSumsAndCompensation.intermediateRate                         = Cyfradd ganolradd
+proof-of-your-income.calculation.table.redundancyAndLumpSumsAndCompensation.higherRate                               = Cyfradd uwch
+proof-of-your-income.calculation.table.redundancyAndLumpSumsAndCompensation.additionalRate                           = Cyfradd ychwanegol
+proof-of-your-income.calculation.table.redundancyAndLumpSumsAndCompensation.advancedRate                             = Cyfradd uwch bellach
+
+proof-of-your-income.calculation.table.property.header                                                 = Eiddo
+proof-of-your-income.calculation.table.property.amountHeader                                           = Swm
+proof-of-your-income.calculation.table.property.percentageHeader                                       = Canran
+proof-of-your-income.calculation.table.property.totalHeader                                            = Total
+proof-of-your-income.calculation.table.property.starterRate                                            = Cyfradd cychwyn
+proof-of-your-income.calculation.table.property.basicRate                                              = Cyfradd sylfaenol
+proof-of-your-income.calculation.table.property.higherRate                                             = Cyfradd uwch
+proof-of-your-income.calculation.table.property.additionalRate                                         = Cyfradd ychwanegol
+
+proof-of-your-income.calculation.table.gainsOnLifePolicies.header                                         = Enillion ar bolisïau yswiriant bywyd, â’r dreth wedi’i thrin fel petai wedi’i thalu
+proof-of-your-income.calculation.table.gainsOnLifePolicies.amountHeader                                   = Swm
+proof-of-your-income.calculation.table.gainsOnLifePolicies.percentageHeader                               = Canran
+proof-of-your-income.calculation.table.gainsOnLifePolicies.totalHeader                                    = Total
+proof-of-your-income.calculation.table.gainsOnLifePolicies.startingRate                                   = Starting rate  ??? no Welsh translation provided
+proof-of-your-income.calculation.table.gainsOnLifePolicies.basicRateBandAtNilRate                         = Haen cyfradd sylfaenol ar y gyfradd sero
+proof-of-your-income.calculation.table.gainsOnLifePolicies.higherRateBandAtNilRate                        = Haen cyfradd uwch ar y gyfradd sero
+proof-of-your-income.calculation.table.gainsOnLifePolicies.basicRate                                      = Cyfradd sylfaenol
+proof-of-your-income.calculation.table.gainsOnLifePolicies.higherRate                                     = Cyfradd uwch
+proof-of-your-income.calculation.table.gainsOnLifePolicies.additionalRate                                 = Cyfradd ychwanegol
+proof-of-your-income.calculation.table.gainsOnLifePolicies.totalChargedTaxableIncome                      = Cyfanswm yr Incwm y codwyd treth arno
+proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxDueAfterAllowancesAndReliefs          = Treth Incwm sy’n ddyledus ar ôl lwfansau a rhyddhadau
+proof-of-your-income.calculation.table.gainsOnLifePolicies.totalTaxableTransitionProfit                   = <em>plws</em> Cyfanswm yr elw trosiannol
+proof-of-your-income.calculation.table.gainsOnLifePolicies.taxDueOnTransitionProfit                       = <em>plws</em> Treth sy’n ddyledus ar elw trosiannol o £{0}
+proof-of-your-income.calculation.table.gainsOnLifePolicies.totalIncomeTaxDueAfterAllowancesAndReliefs     = Treth Incwm sy’n ddyledus ar ôl lwfansau a rhyddhadau
+proof-of-your-income.calculation.table.gainsOnLifePolicies.deficiencyRelief                               = <em>llai</em> Rhyddhad am Ddiffyg
+proof-of-your-income.calculation.table.gainsOnLifePolicies.topSlicingRelief                               = <em>llai</em> Rhyddhad Haenen Uchaf
+proof-of-your-income.calculation.table.gainsOnLifePolicies.ventureCapitalTrustRelief                      = <em>llai</em> Rhyddhad Ymddiriedolaeth Cyfalaf Menter
+proof-of-your-income.calculation.table.gainsOnLifePolicies.enterpriseInvestmentSchemeRelief               = <em>llai</em> Rhyddhad Cynllun Buddsoddiad Menter
+proof-of-your-income.calculation.table.gainsOnLifePolicies.seedEnterpriseInvestmentSchemeRelief           = <em>llai</em> Rhyddhad Cynllun Buddsoddiad Menter Seed
+proof-of-your-income.calculation.table.gainsOnLifePolicies.communityInvestmentTaxRelief                   = <em>llai</em> Rhyddhad Treth ar gyfer Buddsoddiad Cymunedol
+proof-of-your-income.calculation.table.gainsOnLifePolicies.maintenanceAndAlimonyPaid                      = <em>llai</em> Cynhaliaeth ac alimoni a dalwyd
+proof-of-your-income.calculation.table.gainsOnLifePolicies.marriageAllowanceTransferDetails               = <em>llai</em> Trosglwyddiad Lwfans Priodasol
+proof-of-your-income.calculation.table.gainsOnLifePolicies.reliefForFinanceCosts                          = <em>llai</em> Rhyddhad am gostau ariannol
+proof-of-your-income.calculation.table.gainsOnLifePolicies.reliefForLoanInterestFromInvestments           = <em>llai</em> Rhyddhad ar gyfer llog ar fenthyciadau o fuddsoddiadau
+proof-of-your-income.calculation.table.gainsOnLifePolicies.basicRateDifferenceTaxReduction                = <em>llai</em> Gostyngiad Treth ar gyfer y gwahaniaeth yn y gyfradd sylfaenol
+proof-of-your-income.calculation.table.gainsOnLifePolicies.foreignTaxCreditRelief                         = <em>llai</em> Rhyddhad Credyd Treth Tramor
+proof-of-your-income.calculation.table.gainsOnLifePolicies.reliefClaimedOnQualifyingDistribution          = <em>llai</em> Rhyddhad a hawliwyd ar ddosbarthiad cymhwysol
+proof-of-your-income.calculation.table.gainsOnLifePolicies.notionalTaxFromGainsOnLifePolicies             = <em>llai</em> Treth dybiannol ar enillion o bolisïau yswiriant bywyd
+proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxDueAfterTaxDeductions                 = Treth Incwm sy’n ddyledus ar ôl gostyngiadau treth
+proof-of-your-income.calculation.table.gainsOnLifePolicies.giftAid                                        = <em>plws</em> Treth sy’n ddyledus ar daliadau Rhodd Cymorth
+proof-of-your-income.calculation.table.gainsOnLifePolicies.basicRateDifferenceTaxCharged                  = <em>plws</em> Tâl Treth ar y gwahaniaeth yn y gyfradd sylfaenol
+proof-of-your-income.calculation.table.gainsOnLifePolicies.pensionSavingsTaxCharges                       = <em>plws</em> Cyfanswm y taliadau treth ar gynilion pensiwn ({0} llai’r dreth yr ystyrir ei bod wedi’i thalu {1})
+proof-of-your-income.calculation.table.gainsOnLifePolicies.statePensionLumpSum                            = <em>plws</em> Cyfandaliad pensiwn y wladwriaeth
+proof-of-your-income.calculation.table.gainsOnLifePolicies.highIncomeChildBenefitCharge                   = <em>plws</em> Tâl Treth Budd-dal Plant Incwm Uchel
+proof-of-your-income.calculation.table.gainsOnLifePolicies.winterFuelPayments                             = Tâl Taliad Tanwydd Gaeaf
+proof-of-your-income.calculation.table.gainsOnLifePolicies.underpaidTaxForEarlierYears                    = Treth a danddalwyd ar gyfer blynyddoedd blaenorol yn eich cod treth ar gyfer {0}
+proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxLiability                             = Rhwymedigaeth Treth Incwm
+proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxDue                                   = Treth Incwm sy’n ddyledus
+proof-of-your-income.calculation.table.gainsOnLifePolicies.class4NationalInsuranceContributions           = <em>plws</em> Cyfraniadau Yswiriant Gwladol Dosbarth 4
+proof-of-your-income.calculation.table.gainsOnLifePolicies.class4NationalInsuranceContributionsDue        = Cyfanswm y Cyfraniadau Yswiriant Gwladol Dosbarth 4 sy’n ddyledus
+proof-of-your-income.calculation.table.gainsOnLifePolicies.class2NationalInsuranceContributions           = <em>plws</em> Cyfraniadau Yswiriant Gwladol Dosbarth 2
+proof-of-your-income.calculation.table.gainsOnLifePolicies.totalClass2NationalInsuranceContributionsDue   = Cyfanswm y Cyfraniadau Yswiriant Gwladol Dosbarth 2 sy’n ddyledus
+proof-of-your-income.calculation.table.gainsOnLifePolicies.totalClass2AndClass4NicsDue                    = Cyfanswm y Cyfraniadau Yswiriant Gwladol Dosbarth 2 a Dosbarth 4 sy’n ddyledus
+proof-of-your-income.calculation.table.gainsOnLifePolicies.totalClass4NationalInsuranceContributionsDue   = Cyfanswm y Cyfraniadau Yswiriant Gwladol Dosbarth 4 sy’n ddyledus
+proof-of-your-income.calculation.table.gainsOnLifePolicies.studentLoanRepayments01                        = <em>plws</em> Ad-daliadau Benthyciad Myfyriwr (cynllun 01)
+proof-of-your-income.calculation.table.gainsOnLifePolicies.studentLoanRepayments02                        = <em>plws</em> Ad-daliadau Benthyciad Myfyriwr (cynllun 02)
+proof-of-your-income.calculation.table.gainsOnLifePolicies.postgraduateLoanRepayments                     = <em>plws</em> Ad-daliadau Benthyciad Ôl-raddedig
+proof-of-your-income.calculation.table.gainsOnLifePolicies.studentLoanRepayments04                        = <em>plws</em> Ad-daliadau Benthyciad Myfyriwr (cynllun 04)
+proof-of-your-income.calculation.table.gainsOnLifePolicies.studentLoanRepayments05                        = <em>plws</em> Ad-daliadau Benthyciad Myfyriwr (cynllun 05)
+proof-of-your-income.calculation.table.gainsOnLifePolicies.taxDueOnAnnuityAndRoyaltyPayments              = <em>plws</em> Treth sy’n ddyledus ar daliadau blwydd-dal a breindaliadau
+proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxAndClass2NicsCharged                  = Treth Incwm a chyfraniadau Yswiriant Gwladol Dosbarth 2 sy’n ddyledus
+proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxAndClass4NicsCharged                  = Treth Incwm a chyfraniadau Yswiriant Gwladol Dosbarth 4 sy’n ddyledus
+proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxAndClass2NicsAndClass4NicsCharged     = Treth Incwm a chyfraniadau Yswiriant Gwladol Dosbarth 2 a Dosbarth 4 sy’n ddyledus
+proof-of-your-income.calculation.table.gainsOnLifePolicies.totalIncomeTaxDue                              = Cyfanswm Treth Incwm sy’n ddyledus
+
+proof-of-your-income.calculation.table.taxDeducted.head                                                            = Treth a ddidynnwyd
+proof-of-your-income.calculation.table.taxDeducted.taxDeductedFromAllEmploymentsAndUkPensionsAndStateBenefits      = O bob cyflogaeth, pensiynau’r DU a budd-daliadau’r wladwriaeth
+proof-of-your-income.calculation.table.taxDeducted.saUnderpaymentsCodedOut                                         = <em>llai</em> Tandaliadau Hunanasesiad a gasglwyd drwy’r cod treth
+proof-of-your-income.calculation.table.taxDeducted.balanceOfPayeTax                                                = Balans treth TWE
+proof-of-your-income.calculation.table.taxDeducted.stateBenefits                                                   = Budd-daliadau’r Wladwriaeth
+proof-of-your-income.calculation.table.taxDeducted.cisAndTradingIncome                                             = CIS ac incwm masnachu
+proof-of-your-income.calculation.table.taxDeducted.partnerships                                                    = Partneriaethau
+proof-of-your-income.calculation.table.taxDeducted.ukLandAndProperty                                               = Tir ac eiddo yn y DU
+proof-of-your-income.calculation.table.taxDeducted.specialWithholdingTaxOrUkTaxPaid                                = Incwm tramor
+proof-of-your-income.calculation.table.taxDeducted.interestReceivedFromUkBanksAndBuildingSocieties                 = Llog a gafwyd o fanciau a chymdeithasau adeiladu yn y DU
+proof-of-your-income.calculation.table.taxDeducted.voidISAs                                                        = VISAs di-rym
+proof-of-your-income.calculation.table.taxDeducted.taxPaidOther                                                    = Incwm arall
+proof-of-your-income.calculation.table.taxDeducted.underpaidTaxAdjustedInLaterTaxYear                              = Treth a danddalwyd ar gyfer {0} sydd wedi’i chynnwys yn eich cod treth ar gyfer {1}
+proof-of-your-income.calculation.table.taxDeducted.totalTaxDeducted                                                = Cyfanswm y dreth a ddidynnwyd
+proof-of-your-income.calculation.table.taxDeducted.IncomeTaxOverPaid                                               = Treth Incwm a ordalwyd
+proof-of-your-income.calculation.table.taxDeducted.incomeTaxAndClass2NicsDue                                       = Treth Incwm a chyfraniadau Yswiriant Gwladol Dosbarth 2 sy’n ddyledus
+proof-of-your-income.calculation.table.taxDeducted.incomeTaxAndClass4NicsDue                                       = Treth Incwm a chyfraniadau Yswiriant Gwladol Dosbarth 4 sy’n ddyledus
+proof-of-your-income.calculation.table.taxDeducted.incomeTaxAndClass2NicsAndClass4NicsDue                          = Treth Incwm a chyfraniadau Yswiriant Gwladol Dosbarth 2 a Dosbarth 4 sy’n ddyledus
+proof-of-your-income.calculation.table.taxDeducted.totalIncomeTaxDue                                               = Cyfanswm Treth Incwm sy’n ddyledus
+
+proof-of-your-income.calculation.table.capitalGainsTax.heading                                                     = Treth Enillion Cyfalaf
+proof-of-your-income.calculation.table.capitalGainsTax.businessAssetsDisposalAndInvestorsRelief                    = Enillion Rhyddhad Gwaredu Ased Busnes a neu Ryddhad Buddsoddwyr
+proof-of-your-income.calculation.table.capitalGainsTax.residentialPropertyBasicRate                                = Cyfradd sylfaenol ar gyfer eiddo preswyl
+proof-of-your-income.calculation.table.capitalGainsTax.residentialProperty                                         = REiddo man preswylio
+proof-of-your-income.calculation.table.capitalGainsTax.otherGainsBasicRate                                         = Enillion eraill cyfradd sylfaenol
+proof-of-your-income.calculation.table.capitalGainsTax.otherGains                                                  = Enillion eraill
+proof-of-your-income.calculation.table.capitalGainsTax.taxableCapitalGains                                         = Enillion Cyfalaf Trethadwy
+proof-of-your-income.calculation.table.capitalGainsTax.capitalGainsTax                                             = CTreth Enillion Cyfalaf
+proof-of-your-income.calculation.table.capitalGainsTax.capitalGainsTaxAdjustment                                   = Addasiad ar gyfer Treth Enillion Cyfalaf
+proof-of-your-income.calculation.table.capitalGainsTax.capitalGainsTaxDue                                          = Treth Enillion Cyfalaf sy’n ddyledus
+proof-of-your-income.calculation.table.capitalGainsTax.foreignTaxCreditReliefOnCapitalGains                        = Rhyddhad Credyd Treth Dramor ar enillion cyfalaf
+proof-of-your-income.calculation.table.capitalGainsTax.capitalGainsTaxLiability                                    = Rhwymedigaeth Treth Enillion Cyfalaf
+proof-of-your-income.calculation.table.capitalGainsTax.taxOnCapitalGainsAlreadyPaid                                = <em>minus<em/> Treth ar Enillion Cyfalaf a dalwyd eisoes
+proof-of-your-income.calculation.table.capitalGainsTax.totalCapitalGainsTaxDue                                     = Cyfanswm y Dreth Enillion Cyfalaf sy’n ddyledus
+proof-of-your-income.calculation.table.capitalGainsTax.capitalGainsTaxOverpaid                                     = Treth Enillion Cyfalaf a ordalwyd
+proof-of-your-income.calculation.table.capitalGainsTax.incomeTaxAndNics2AndCgtDue                                  = Treth Incwm, Treth Enillion Cyfalaf a chyfraniadau Yswiriant Gwladol Dosbarth 2 sy’n ddyledus
+proof-of-your-income.calculation.table.capitalGainsTax.incomeTaxAndNics4AndCgtDue                                  = Treth Incwm, Treth Enillion Cyfalaf a chyfraniadau Yswiriant Gwladol Dosbarth 4 sy’n ddyledus
+proof-of-your-income.calculation.table.capitalGainsTax.incomeTaxAndNics2AndNics4AndCgtDue                          = Treth Incwm, Treth Enillion Cyfalaf a chyfraniadau Yswiriant Gwladol Dosbarth 2 a Dosbarth 4 sy’n ddyledus
+proof-of-your-income.calculation.table.capitalGainsTax.incomeTaxAndCgtDue                                          = Treth Incwm a Threth Enillion Cyfalaf sy’n ddyledus
+proof-of-your-income.calculation.table.capitalGainsTax.taxAlreadyRefundedInTheYear                                 = <em>plws</em> Treth a ad-dalwyd eisoes yn ystod y flwyddyn
+proof-of-your-income.calculation.table.capitalGainsTax.taxOverpaid                                                 = Treth a ordalwyd
+proof-of-your-income.calculation.table.capitalGainsTax.totalTaxAndNationalInsuranceContributionsDue                = Cyfanswm y dreth a chyfraniadau Yswiriant Gwladol sy’n ddyledus
+proof-of-your-income.calculation.table.capitalGainsTax.totalTaxDue                                                 = Cyfanswm y dreth sy’n ddyledus
 
 
 ### Overview Tab

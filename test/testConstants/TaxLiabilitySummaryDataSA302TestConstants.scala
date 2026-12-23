@@ -83,11 +83,29 @@ object TaxLiabilitySummaryDataSA302TestConstants {
             Some(
               Seq(
                 TaxBands(
-                  name = "SSR",
+                  name = "SRT",
+                  rate = BigDecimal(0),
+                  income = 4500,
+                  taxAmount = BigDecimal(0.00)
+                ),
+                TaxBands(
+                  name = "BRT",
                   rate = BigDecimal(20),
-                  income = 12500,
-                  taxAmount = BigDecimal(4500.22)
-                )
+                  income = 37500,
+                  taxAmount = BigDecimal(7500.00)
+                ),
+                TaxBands(
+                  name = "HRT",
+                  rate = BigDecimal(40),
+                  income = 65000,
+                  taxAmount = BigDecimal(12000.00)
+                ),
+                TaxBands(
+                  name = "ART",
+                  rate = BigDecimal(45),
+                  income = 133000,
+                  taxAmount = BigDecimal(32000.00)
+                ),
               )
             )
           )
@@ -98,9 +116,15 @@ object TaxLiabilitySummaryDataSA302TestConstants {
               Seq(
                 TaxBands(
                   name = "SSR",
+                  rate = BigDecimal(0),
+                  income = 4500,
+                  taxAmount = BigDecimal(0.00)
+                ),
+                TaxBands(
+                  name = "BRT",
                   rate = BigDecimal(20),
-                  income = 12500,
-                  taxAmount = BigDecimal(3200.50)
+                  income = 14300,
+                  taxAmount = BigDecimal(350.00)
                 )
               )
             )
@@ -111,10 +135,22 @@ object TaxLiabilitySummaryDataSA302TestConstants {
             Some(
               Seq(
                 TaxBands(
-                  name = "SSR",
-                  rate = BigDecimal(20),
-                  income = 8000,
-                  taxAmount = BigDecimal(6700.10)
+                  name = "BRT",
+                  rate = BigDecimal(10.75),
+                  income = 18000,
+                  taxAmount = BigDecimal(200.50)
+                ),
+                TaxBands(
+                  name = "HRT",
+                  rate = BigDecimal(33.75),
+                  income = 63000,
+                  taxAmount = BigDecimal(4500.00)
+                ),
+                TaxBands(
+                  name = "ART",
+                  rate = BigDecimal(39.35),
+                  income = 153000,
+                  taxAmount = BigDecimal(12200.20)
                 )
               )
             )
@@ -125,10 +161,22 @@ object TaxLiabilitySummaryDataSA302TestConstants {
             Some(
               Seq(
                 TaxBands(
-                  name = "SSR",
+                  name = "BRT",
+                  rate = BigDecimal(20),
+                  income = 32510,
+                  taxAmount = BigDecimal(6100.00)
+                ),
+                TaxBands(
+                  name = "HRT",
                   rate = BigDecimal(40),
-                  income = 4000,
-                  taxAmount = BigDecimal(1700.25)
+                  income = 72000,
+                  taxAmount = BigDecimal(20000.00)
+                ),
+                TaxBands(
+                  name = "ART",
+                  rate = BigDecimal(45),
+                  income = 145000,
+                  taxAmount = BigDecimal(41000.00)
                 )
               )
             )
@@ -139,10 +187,22 @@ object TaxLiabilitySummaryDataSA302TestConstants {
             Some(
               Seq(
                 TaxBands(
-                  name = "SSR",
-                  rate = BigDecimal(22),
-                  income = 3000,
-                  taxAmount = BigDecimal(650.00)
+                  name = "BRT",
+                  rate = BigDecimal(20),
+                  income = 2000,
+                  taxAmount = BigDecimal(400.00)
+                ),
+                TaxBands(
+                  name = "HRT",
+                  rate = BigDecimal(40),
+                  income = 8000,
+                  taxAmount = BigDecimal(3600.00)
+                ),
+                TaxBands(
+                  name = "ART",
+                  rate = BigDecimal(45),
+                  income = 10000,
+                  taxAmount = BigDecimal(4500.00)
                 )
               )
             )
@@ -210,13 +270,18 @@ object TaxLiabilitySummaryDataSA302TestConstants {
             totalClass2AndClass4NicsDue = BigDecimal(1234.00),
             class4Nics = Some(
               Class4Nics(
-                totalClass4NicsDue = BigDecimal(650.00),
+                totalClass4NicsDue = BigDecimal(6500.00),
                 nic4Bands = Seq(
                   Nic4Bands(
-                    rate = BigDecimal(20),
+                    rate = BigDecimal(6),
                     income = 32000,
-                    amount = BigDecimal(32000.00)
-                  )
+                    amount = BigDecimal(1920.00)
+                  ),
+                  Nic4Bands(
+                    rate = BigDecimal(2),
+                    income = 75000,
+                    amount = BigDecimal(1500.00)
+                  ),
                 )
               )
             ),
@@ -232,6 +297,22 @@ object TaxLiabilitySummaryDataSA302TestConstants {
             StudentLoanRepayments(
               planType = PlanType.One,
               amount = BigDecimal(5000.99)
+            ),
+            StudentLoanRepayments(
+              planType = PlanType.Two,
+              amount = BigDecimal(3090.00)
+            ),
+            StudentLoanRepayments(
+              planType = PlanType.Three,
+              amount = BigDecimal(6280.20)
+            ),
+            StudentLoanRepayments(
+              planType = PlanType.Four,
+              amount = BigDecimal(7600.50)
+            ),
+            StudentLoanRepayments(
+              planType = PlanType.Five,
+              amount = BigDecimal(9800.50)
             )
           )
         ),
@@ -269,6 +350,12 @@ object TaxLiabilitySummaryDataSA302TestConstants {
                   rate = BigDecimal(20),
                   income = BigDecimal(5000.99),
                   taxAmount = BigDecimal(1700.20)
+                ),
+                CgtTaxBands(
+                  name = "higherRate",
+                  rate = BigDecimal(40),
+                  income = BigDecimal(35000.00),
+                  taxAmount = BigDecimal(14000.00)
                 )
               )
             )
@@ -283,6 +370,12 @@ object TaxLiabilitySummaryDataSA302TestConstants {
                   rate = BigDecimal(20),
                   income = BigDecimal(3300.00),
                   taxAmount = BigDecimal(615.10)
+                ),
+                CgtTaxBands(
+                  name = "higherRate",
+                  rate = BigDecimal(40),
+                  income = BigDecimal(22400.00),
+                  taxAmount = BigDecimal(8960.00)
                 )
               )
             )
@@ -312,9 +405,46 @@ object TaxLiabilitySummaryDataSA302TestConstants {
           Seq(
             Message(
               id = "C22201",
-              text = "Some message content"
+              text = "Your Basic Rate limit has been increased by £1200.00 to £125.55 for Gift Aid payments."
+            ),
+            Message(
+              id = "C22214",
+              text = "Your Class 4 has been adjusted for Class 2 due and primary Class 1 contributions."
             )
           )
+        )
+      )
+    )
+  )
+
+  val c22208Message = Messages(
+    info = Some(
+      Seq(
+        Message(
+          id = "C22208",
+          text = "Your Basic Rate limit has been increased by £2200.00 to £125.55 for Pension Contribution."
+        )
+      )
+    )
+  )
+
+  val c22209Message = Messages(
+    info = Some(
+      Seq(
+        Message(
+          id = "C22209",
+          text = "Your Basic Rate limit has been increased to £4500.00 for Pension Contribution and Gift Aid payments."
+        )
+      )
+    )
+  )
+  
+  val c22210Message = Messages(
+    info = Some(
+      Seq(
+        Message(
+          id = "C22210",
+          text = "Employment related expenses are capped at the total amount of employment income."
         )
       )
     )

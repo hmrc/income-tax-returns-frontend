@@ -1,0 +1,523 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import views.html.layouts.unifiedLayout
+@import implicits.ImplicitCurrencyFormatter._
+@import views.html.components._
+@import uk.gov.hmrc.govukfrontend.views.html.components._
+@import uk.gov.hmrc.govukfrontend.views.html.components.GovukInsetText
+@import models.liabilitycalculation.viewmodels.ProofOfYourIncomeCalculationViewModel
+@import models.liabilitycalculation.sa302.PensionSavingsTaxCharges
+
+@this(
+    mainTemplate: unifiedLayout,
+    govukTable: GovukTable,
+    govukInsetText: GovukInsetText
+)
+
+@(viewModel: ProofOfYourIncomeCalculationViewModel)(implicit messages: Messages)
+
+@getMessage(message: String) = @{
+    messages(s"proof-of-your-income.calculation.table.gainsOnLifePolicies.$message")
+}
+
+@gainsOnLifePoliciesTableHeading = @{
+    Some(Seq(
+        HeadCell(
+            content = Text("")
+        ),
+        HeadCell(
+            content = Text(""),
+            classes = "govuk-table__cell--numeric bold"
+        ),
+        HeadCell(
+            content = Text(""),
+            classes = "govuk-table__cell--numeric bold"
+        ),
+        HeadCell(
+            content = Text(""),
+            classes = "govuk-table__cell--numeric bold"
+        )
+    ))
+}
+
+@gainsOnLifePoliciesTableRows = @{
+    viewModel.gainsOnLifePoliciesRowData.map { case (messageKey, amount, percentage, total, bold) =>
+        Seq(
+            TableRow(
+                content = HtmlContent(getMessage(messageKey)),
+            ),
+            TableRow(
+                HtmlContent(amount.toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+            ),
+            TableRow(
+                HtmlContent(messages("proof-of-your-income.calculation.table.percentage", percentage)),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+            ),
+            TableRow(
+                HtmlContent(total.toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+            )
+        )
+    }
+}
+
+@emptyTableRow = @{
+    Seq(
+        Seq.fill(4)(
+            TableRow(
+                content = Text(""),
+                classes = "govuk-table__cell sa302-empty-row no-wrap"
+            )
+        )
+    )
+}
+
+@gainsOnLifePoliciesPart2TableRows = @{
+    viewModel.gainsOnLifePoliciesPart2RowData.map { case (messageKey, total, bold) =>
+        val labelClasses = if (bold) "govuk-table__cell govuk-!-font-weight-bold" else "govuk-table__cell"
+        val valueClasses = if (bold) {
+            "govuk-table__cell govuk-!-font-weight-bold govuk-table__cell--numeric no-wrap bold"
+        } else {
+            "govuk-table__cell govuk-table__cell--numeric no-wrap"
+        }
+
+        Seq(
+            TableRow(
+                content = HtmlContent(getMessage(messageKey)),
+                classes = labelClasses
+            ),
+            TableRow(
+                HtmlContent(""),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+            ),
+            TableRow(
+                HtmlContent(""),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+            ),
+            TableRow(
+                HtmlContent(total.toCurrency),
+                classes = valueClasses
+            )
+        )
+    }
+}
+
+@gainsOnLifePoliciesPart3TableRows = @{
+    viewModel.gainsOnLifePoliciesPart3RowData.map { case (messageKey, total, bold) =>
+        val labelClasses = if (bold) "govuk-table__cell govuk-!-font-weight-bold" else "govuk-table__cell"
+        val valueClasses = if (bold) {
+            "govuk-table__cell govuk-!-font-weight-bold govuk-table__cell--numeric no-wrap bold"
+        } else {
+            "govuk-table__cell govuk-table__cell--numeric no-wrap"
+        }
+
+        Seq(
+            TableRow(
+                content = HtmlContent(getMessage(messageKey)),
+                classes = labelClasses
+            ),
+            TableRow(
+                HtmlContent(""),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+            ),
+            TableRow(
+                HtmlContent(""),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+            ),
+            TableRow(
+                HtmlContent(total.toCurrency),
+                classes = valueClasses
+            )
+        )
+    }
+}
+
+@marriageAllowanceTransferDetails = @{
+        viewModel.sa302Data.flatMap(_.marriageAllowanceTransferDetails) match {
+        case Some(matdv) =>
+            Seq(
+                Seq(
+                    TableRow(
+                        content = HtmlContent(getMessage("marriageAllowanceTransferDetails")),
+                    ),
+                    TableRow(
+                        HtmlContent(matdv.amount.toCurrency),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    ),
+                    TableRow(
+                        HtmlContent(messages("proof-of-your-income.calculation.table.percentage", matdv.rate)),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    ),
+                    TableRow(
+                        HtmlContent(matdv.marriageAllowanceRelief.toCurrency),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    )
+                )
+            )
+
+        case _ =>  Seq.empty
+    }
+}
+
+@reliefForFinanceCosts = @{
+    viewModel.sa302Data.flatMap(_.reliefForFinanceCosts) match {
+        case Some(rffcv) =>
+            Seq(
+                Seq(
+                    TableRow(
+                        content = HtmlContent(getMessage("reliefForFinanceCosts")),
+                    ),
+                    TableRow(
+                        HtmlContent(rffcv.amount.toCurrency),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    ),
+                    TableRow(
+                        HtmlContent(messages("proof-of-your-income.calculation.table.percentage", rffcv.rate)),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    ),
+                    TableRow(
+                        HtmlContent(rffcv.totalResidentialFinanceCostsRelief.toCurrency),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    )
+                )
+            )
+
+        case _ =>  Seq.empty
+    }
+}
+
+@gainsOnLifePoliciesPart4TableRows = @{
+    viewModel.gainsOnLifePoliciesPart4RowData.map { case (messageKey, total, bold) =>
+        val labelClasses = if (bold) "govuk-table__cell govuk-!-font-weight-bold" else "govuk-table__cell"
+        val valueClasses = if (bold) {
+            "govuk-table__cell govuk-!-font-weight-bold govuk-table__cell--numeric no-wrap bold"
+        } else {
+            "govuk-table__cell govuk-table__cell--numeric no-wrap"
+        }
+
+        Seq(
+            TableRow(
+                content = HtmlContent(getMessage(messageKey)),
+                classes = labelClasses
+            ),
+            TableRow(
+                HtmlContent(""),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+            ),
+            TableRow(
+                HtmlContent(""),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+            ),
+            TableRow(
+                HtmlContent(total.toCurrency),
+                classes = valueClasses
+            )
+        )
+    }
+}
+
+@giftAid = @{
+    viewModel.sa302Data.flatMap(_.giftAid) match {
+        case Some(ga) =>
+            Seq(
+                Seq(
+                    TableRow(
+                        content = HtmlContent(getMessage("giftAid")),
+                    ),
+                    TableRow(
+                        HtmlContent(ga.incomeTaxDueOnGiftAidPayments.toCurrency),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    ),
+                    TableRow(
+                        HtmlContent(messages("proof-of-your-income.calculation.table.percentage", ga.rate)),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    ),
+                    TableRow(
+                        HtmlContent(ga.grossGiftAidPayments.toCurrency),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    )
+                )
+            )
+
+        case _ =>  Seq.empty
+    }
+}
+
+@basicRateDifferenceTaxCharged = @{
+    viewModel.sa302Data.flatMap(_.basicRateDifferenceTaxCharged) match {
+        case Some(brdtcv) if brdtcv > 0 =>
+            Seq(
+                Seq(
+                    TableRow(
+                        content = HtmlContent(getMessage("basicRateDifferenceTaxCharged")),
+                    ),
+                    TableRow(
+                        HtmlContent(""),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    ),
+                    TableRow(
+                        HtmlContent(""),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    ),
+                    TableRow(
+                        HtmlContent(brdtcv.toCurrency),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    )
+                )
+            )
+
+        case _ =>  Seq.empty
+    }
+}
+
+@pensionSavingsTaxCharges = @{
+    val pensionSavingsTaxChargesValue = viewModel.sa302Data.flatMap(_.pensionSavingsTaxCharges)
+
+    pensionSavingsTaxChargesValue match {
+        case Some(PensionSavingsTaxCharges(Some(_), Some(totalTaxPaid), Some(grossPensionCharges))) if grossPensionCharges > 0 =>
+            Seq(
+                Seq(
+                    TableRow(
+                        content = HtmlContent(messages(s"proof-of-your-income.calculation.table.gainsOnLifePolicies.pensionSavingsTaxCharges", grossPensionCharges.toCurrency, totalTaxPaid.toCurrency)),
+                    ),
+                    TableRow(
+                        HtmlContent(""),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    ),
+                    TableRow(
+                        HtmlContent(""),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    ),
+                    TableRow(
+                        HtmlContent(grossPensionCharges.toCurrency),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    )
+                )
+            )
+
+        case _ =>  Seq.empty
+    }
+}
+
+@statePensionLumpSum = @{
+    viewModel.sa302Data.flatMap(_.statePensionLumpSum) match {
+        case Some(sa) =>
+            Seq(
+                Seq(
+                    TableRow(
+                        content = HtmlContent(getMessage("statePensionLumpSum")),
+                    ),
+                    TableRow(
+                        HtmlContent(sa.amount.toCurrency),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    ),
+                    TableRow(
+                        HtmlContent(messages("proof-of-your-income.calculation.table.percentage", sa.rate)),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    ),
+                    TableRow(
+                        HtmlContent(sa.statePensionLumpSumCharges.toCurrency),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    )
+                )
+            )
+
+        case _ =>  Seq.empty
+    }
+}
+
+@gainsOnLifePoliciesPart5TableRows = @{
+    viewModel.gainsOnLifePoliciesPart5RowData.map { case (messageKey, total, bold) =>
+        val labelClasses = if (bold) "govuk-table__cell govuk-!-font-weight-bold" else "govuk-table__cell"
+        val valueClasses = if (bold) {
+            "govuk-table__cell govuk-!-font-weight-bold govuk-table__cell--numeric no-wrap bold"
+        } else {
+            "govuk-table__cell govuk-table__cell--numeric no-wrap"
+        }
+
+        Seq(
+            TableRow(
+                content = HtmlContent(getMessage(messageKey)),
+                classes = labelClasses
+            ),
+            TableRow(
+                HtmlContent(""),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+            ),
+            TableRow(
+                HtmlContent(""),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+            ),
+            TableRow(
+                HtmlContent(total.toCurrency),
+                classes = valueClasses
+            )
+        )
+    }
+}
+
+@studentLoanRepaymentTableRows = @{
+    viewModel.studentLoanRepaymentRowData.map { case (messageKey, total, bold) =>
+        val labelClasses = if (bold) "govuk-table__cell govuk-!-font-weight-bold" else "govuk-table__cell"
+        val valueClasses = if (bold) {
+            "govuk-table__cell govuk-!-font-weight-bold govuk-table__cell--numeric no-wrap bold"
+        } else {
+            "govuk-table__cell govuk-table__cell--numeric no-wrap"
+        }
+
+        Seq(
+            TableRow(
+                content = HtmlContent(getMessage(messageKey)),
+                classes = labelClasses
+            ),
+            TableRow(
+                HtmlContent(""),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+            ),
+            TableRow(
+                HtmlContent(""),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+            ),
+            TableRow(
+                HtmlContent(total.toCurrency),
+                classes = valueClasses
+            )
+        )
+    }
+}
+
+@incomeTaxAndClass2AndClass4NICTableRows = @{
+    viewModel.incomeTaxAndClass2AndClass4NICRowData.map { case (messageKey, total, bold) =>
+        val labelClasses = if (bold) "govuk-table__cell govuk-!-font-weight-bold" else "govuk-table__cell"
+        val valueClasses = if (bold) {
+            "govuk-table__cell govuk-!-font-weight-bold govuk-table__cell--numeric no-wrap bold"
+        } else {
+            "govuk-table__cell govuk-table__cell--numeric no-wrap"
+        }
+
+        Seq(
+            TableRow(
+                content = HtmlContent(getMessage(messageKey)),
+                classes = labelClasses
+            ),
+            TableRow(
+                HtmlContent(""),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+            ),
+            TableRow(
+                HtmlContent(""),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+            ),
+            TableRow(
+                HtmlContent(total.toCurrency),
+                classes = valueClasses
+            )
+        )
+    }
+}
+
+@* TODO what should we map class4NationalInsuranceContributionsDue - Class 4 National Insurance contributions due  *@
+@class4NationalInsuranceContributionsDue = @{
+    /*viewModel.sa302Data.flatMap(_.class4NationalInsuranceContributionsDue) match {
+        case Some(sa) =>*/
+            Seq(
+                Seq(
+                    TableRow(
+                        content = HtmlContent(getMessage("class4NationalInsuranceContributionsDue")),
+                        classes = "govuk-table__cell govuk-!-font-weight-bold"
+                    ),
+                    TableRow(
+                        HtmlContent(""),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    ),
+                    TableRow(
+                        HtmlContent(""),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    ),
+                    TableRow(
+                        HtmlContent(BigDecimal(999.90).toCurrency),
+                        classes = "govuk-table__cell govuk-!-font-weight-bold govuk-table__cell--numeric no-wrap bold"
+                    )
+                )
+            )
+
+       /* case _ =>  Seq.empty
+    } */
+}
+
+@* @insetC22214Content = @{
+        govukInsetText(InsetText(
+            id = Some("how-we-have-worked-out-your-income-inset-text"),
+            content = HtmlContent(messages("taxCal_breakdown.message.C22214"))
+        ))
+} *@
+
+@class4NationalInsuranceContributionsTableRows = @{
+   val tableRows = viewModel.class4NationalInsuranceContributionsRowData.map { case (amount, rate, total) =>
+         Seq(
+            TableRow(
+                content = HtmlContent(""),
+                classes = "govuk-table__cell"
+            ),
+            TableRow(
+                HtmlContent(amount.toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+            ),
+            TableRow(
+                HtmlContent(messages("proof-of-your-income.calculation.table.percentage", rate)),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+            ),
+            TableRow(
+                HtmlContent(total.toCurrency),
+                classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+            )
+        )
+    }
+
+    tableRows.headOption
+            .flatMap(_.headOption)
+            .fold(tableRows) { row =>
+              tableRows.updated(
+                  0,
+                  tableRows.head.updated(
+                      0,
+                      row.copy(content = HtmlContent(getMessage("class4NationalInsuranceContributions")))
+                  )
+              )
+            }
+
+}
+
+@gainsOnLifePoliciesTableRowsCombined = @{
+    gainsOnLifePoliciesTableRows ++ gainsOnLifePoliciesPart2TableRows ++ emptyTableRow ++
+      gainsOnLifePoliciesPart3TableRows ++ marriageAllowanceTransferDetails ++ reliefForFinanceCosts ++
+      gainsOnLifePoliciesPart4TableRows ++ giftAid ++ basicRateDifferenceTaxCharged ++
+      pensionSavingsTaxCharges ++ statePensionLumpSum ++ gainsOnLifePoliciesPart5TableRows ++
+      emptyTableRow ++ class4NationalInsuranceContributionsTableRows ++
+      class4NationalInsuranceContributionsDue
+}
+
+@govukTable(Table(
+    head = gainsOnLifePoliciesTableHeading,
+    rows = gainsOnLifePoliciesTableRowsCombined,
+    caption = Some(messages("proof-of-your-income.calculation.table.gainsOnLifePolicies.header")),
+    captionClasses = "govuk-table__caption--s",
+    firstCellIsHeader = false,
+    attributes = Map("id" -> "gains-on-life-policies-table")
+))
+
