@@ -425,7 +425,7 @@ proof-of-your-income.calculation.table.savingsAndGains.header                   
 proof-of-your-income.calculation.table.savingsAndGains.amountHeader                             = Swm
 proof-of-your-income.calculation.table.savingsAndGains.percentageHeader                         = Canran
 proof-of-your-income.calculation.table.savingsAndGains.totalHeader                              = Total
-proof-of-your-income.calculation.table.savingsAndGains.startingRate                             = Starting rate ??? no Welsh translation provided
+proof-of-your-income.calculation.table.savingsAndGains.startingRate                             = Cyfradd gychwynnol
 proof-of-your-income.calculation.table.savingsAndGains.basicRateBandAtNilRate                   = Haen cyfradd sylfaenol ar y gyfradd sero
 proof-of-your-income.calculation.table.savingsAndGains.higherRateBandAtNilRate                  = Haen cyfradd uwch ar y gyfradd sero
 proof-of-your-income.calculation.table.savingsAndGains.basicRate                                = Cyfradd sylfaenol
@@ -436,7 +436,7 @@ proof-of-your-income.calculation.table.dividendsFromCompanies.header            
 proof-of-your-income.calculation.table.dividendsFromCompanies.amountHeader                             = Swm
 proof-of-your-income.calculation.table.dividendsFromCompanies.percentageHeader                         = Canran
 proof-of-your-income.calculation.table.dividendsFromCompanies.totalHeader                              = Total
-proof-of-your-income.calculation.table.dividendsFromCompanies.startingRate                             = Starting rate  ??? no Welsh translation provided
+proof-of-your-income.calculation.table.dividendsFromCompanies.startingRate                             = Cyfradd gychwynnol
 proof-of-your-income.calculation.table.dividendsFromCompanies.basicRateBandAtNilRate                   = Haen cyfradd sylfaenol ar y gyfradd sero
 proof-of-your-income.calculation.table.dividendsFromCompanies.higherRateBandAtNilRate                  = Haen cyfradd uwch ar y gyfradd sero
 proof-of-your-income.calculation.table.dividendsFromCompanies.additionalRateBandAtNilRate              = Haen cyfradd ychwanegol ar y gyfradd sero
@@ -505,7 +505,7 @@ proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxLiability   
 proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxDue                                   = Treth Incwm sy’n ddyledus
 proof-of-your-income.calculation.table.gainsOnLifePolicies.class4NationalInsuranceContributions           = <em>plws</em> Cyfraniadau Yswiriant Gwladol Dosbarth 4
 proof-of-your-income.calculation.table.gainsOnLifePolicies.class4NationalInsuranceContributionsDue        = Cyfanswm y Cyfraniadau Yswiriant Gwladol Dosbarth 4 sy’n ddyledus
-proof-of-your-income.calculation.table.gainsOnLifePolicies.class2NationalInsuranceContributions           = <em>plws</em> Class 2 National Insurance contributions
+proof-of-your-income.calculation.table.gainsOnLifePolicies.class2NationalInsuranceContributions           = <em>plws</em> Cyfraniadau Yswiriant Gwladol Dosbarth 2
 proof-of-your-income.calculation.table.gainsOnLifePolicies.totalClass2NationalInsuranceContributionsDue   = Cyfanswm y Cyfraniadau Yswiriant Gwladol Dosbarth 2 sy’n ddyledus
 proof-of-your-income.calculation.table.gainsOnLifePolicies.totalClass2AndClass4NicsDue                    = Cyfanswm y Cyfraniadau Yswiriant Gwladol Dosbarth 2 a Dosbarth 4 sy’n ddyledus
 proof-of-your-income.calculation.table.gainsOnLifePolicies.totalClass4NationalInsuranceContributionsDue   = Cyfanswm y Cyfraniadau Yswiriant Gwladol Dosbarth 4 sy’n ddyledus
