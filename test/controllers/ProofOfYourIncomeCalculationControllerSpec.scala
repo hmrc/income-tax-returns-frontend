@@ -59,7 +59,7 @@ class ProofOfYourIncomeCalculationControllerSpec extends MockAuthActions
   val roles: List[MTDUserRole] = List(MTDIndividual, MTDPrimaryAgent)
 
   def getSA302Response(calculationType: CalculationType): TaxLiabilitySummaryDataSA302Model = TaxLiabilitySummaryDataSA302Model(
-    metadata = Some(Metadata(
+    metadata = Metadata(
       calculationId = calculationId,
       taxYear = taxYear.toInt,
       calculationReason = CustomerRequest,
@@ -67,10 +67,13 @@ class ProofOfYourIncomeCalculationControllerSpec extends MockAuthActions
       calculationType = calculationType,
       taxRegime = UK,
       uniqueTaxpayerReference = "utr-123"
-    )),
+    ),
     data = Some(Data(
       payFromAllEmployments = Some(BigDecimal(25_000)),
-      totalIncomeReceived = Some(25_000)
+      totalIncomeReceived = 25_000,
+      totalAllowancesAndDeductions = 0,
+      totalTaxableIncomeDue = 0,
+      totalChargedTaxableIncome = 0,
     )),
     messages = None
   )

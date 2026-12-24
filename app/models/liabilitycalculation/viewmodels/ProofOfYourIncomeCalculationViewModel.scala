@@ -23,7 +23,7 @@ import uk.gov.hmrc.auth.core.retrieve.Name
 case class DefinedField(name: String, value: BigDecimal)
 
 case class ProofOfYourIncomeCalculationViewModel(
-                                                  calculationType: Option[String],
+                                                  calculationType: String,
                                                   name: Option[Name],
                                                   startYear: String,
                                                   endYear: String,
@@ -32,7 +32,7 @@ case class ProofOfYourIncomeCalculationViewModel(
                                                   utr: Option[String]
                                                 ) {
 
-  val isCalculationConfirmed: Boolean = calculationType.exists(t => t == "DF" || t == "CA")
+  val isCalculationConfirmed: Boolean = Set("DF", "CA").contains(calculationType)
 
   val usersName: Option[String] =
     name.flatMap: record =>
@@ -73,7 +73,7 @@ case class ProofOfYourIncomeCalculationViewModel(
         amountRow("gainsOnLifeInsurancePoliciesAsTaxPaid", sa302Data.flatMap(_.gainsOnLifeInsurancePoliciesAsTaxPaid).map(BigDecimal(_))),
         amountRow("otherIncome", sa302Data.flatMap(_.otherIncome)),
         amountRow("redundancyLumpSumsAndCompensation", sa302Data.flatMap(_.redundancyLumpSumsAndCompensation)),
-        amountRow("totalIncomeReceived", sa302Data.flatMap(_.totalIncomeReceived).map(BigDecimal(_)), bold = true)
+        amountRow("totalIncomeReceived", sa302Data.map(_.totalIncomeReceived).map(BigDecimal(_)), bold = true)
       ).flatten
     } else {
       Seq.empty
@@ -103,8 +103,8 @@ case class ProofOfYourIncomeCalculationViewModel(
         amountRow("personalAllowance", sa302Data.flatMap(_.personalAllowance).map(BigDecimal(_))),
         amountRow("reducedPersonalAllowance", sa302Data.flatMap(_.reducedPersonalAllowance).map(BigDecimal(_))),
         amountRow("marriageAllowanceTransfer", sa302Data.flatMap(_.marriageAllowanceTransfer)),
-        amountRow("totalAllowancesAndDeductions", sa302Data.flatMap(_.totalAllowancesAndDeductions).map(BigDecimal(_)), bold = true),
-        amountRow("totalTaxableIncomeDue", sa302Data.flatMap(_.totalTaxableIncomeDue).map(BigDecimal(_)), bold = true)
+        amountRow("totalAllowancesAndDeductions", sa302Data.map(_.totalAllowancesAndDeductions).map(BigDecimal(_)), bold = true),
+        amountRow("totalTaxableIncomeDue", sa302Data.map(_.totalTaxableIncomeDue).map(BigDecimal(_)), bold = true)
       ).flatten
     } else {
       Seq.empty
@@ -115,8 +115,7 @@ case class ProofOfYourIncomeCalculationViewModel(
     val taxBands = for {
       sa302Data <- sa302Data
       ppp <- sa302Data.payPensionsProfit
-      tb <- ppp.taxBands
-    } yield tb
+    } yield ppp.taxBands
 
     getTaxBandsRowData(taxBands)
 
@@ -126,8 +125,7 @@ case class ProofOfYourIncomeCalculationViewModel(
     val taxBands = for {
       sa302Data <- sa302Data
       sg <- sa302Data.savingsAndGains
-      tb <- sg.taxBands
-    } yield tb
+    } yield sg.taxBands
 
     getTaxBandsRowData(taxBands)
   }
@@ -136,8 +134,7 @@ case class ProofOfYourIncomeCalculationViewModel(
     val taxBands = for {
       sa302Data <- sa302Data
       sg <- sa302Data.dividends
-      tb <- sg.taxBands
-    } yield tb
+    } yield sg.taxBands
 
     getTaxBandsRowData(taxBands)
   }
@@ -170,19 +167,16 @@ case class ProofOfYourIncomeCalculationViewModel(
     val taxBands = for {
       sa302Data <- sa302Data
       sg <- sa302Data.redundancyAndLumpSumsAndCompensation
-      tb <- sg.taxBands
-    } yield tb
+    } yield sg.taxBands
 
     getTaxBandsRowData(taxBands)
   }
 
-  // TODO This will be implemented when the new version of API will be done by this Jira ticket https://jira.tools.tax.service.gov.uk/browse/MISUV-12422
   def propertyRowData: Seq[(String, Int, BigDecimal, BigDecimal, Boolean)] = {
     val taxBands = for {
       sa302Data <- sa302Data
-      sg <- sa302Data.redundancyAndLumpSumsAndCompensation
-      tb <- sg.taxBands
-    } yield tb
+      sg <- sa302Data.property
+    } yield sg.taxBands
 
     getTaxBandsRowData(taxBands)
   }
@@ -191,8 +185,7 @@ case class ProofOfYourIncomeCalculationViewModel(
     val taxBands = for {
       sa302Data <- sa302Data
       sg <- sa302Data.gainsOnLifePolicies
-      tb <- sg.taxBands
-    } yield tb
+    } yield sg.taxBands
 
     getTaxBandsRowData(taxBands)
   }
@@ -209,8 +202,8 @@ case class ProofOfYourIncomeCalculationViewModel(
 
     if (sa302Data.isDefined) {
       Seq(
-        amountRow("totalChargedTaxableIncome", sa302Data.flatMap(_.totalChargedTaxableIncome).map(BigDecimal(_)), bold = true),
-        amountRow("incomeTaxDueAfterAllowancesAndReliefs", sa302Data.flatMap(_.incomeTaxDueAfterAllowancesAndReliefs), bold = true),
+        amountRow("totalChargedTaxableIncome", sa302Data.map(_.totalChargedTaxableIncome).map(BigDecimal(_)), bold = true),
+        amountRow("incomeTaxDueAfterAllowancesAndReliefs", sa302Data.map(_.incomeTaxDueAfterAllowancesAndReliefs), bold = true),
         //        TODO this field is missing on the API. Needs to be checked
         amountRow("totalTaxableTransitionProfit", Some(BigDecimal(0)), bold = true),
         amountRow("taxDueOnTransitionProfit", sa302Data.flatMap(_.taxDueOnTransitionProfit)),
@@ -382,8 +375,7 @@ case class ProofOfYourIncomeCalculationViewModel(
     val cgtTaxBands = for {
       sa302Data <- sa302Data
       rp <- sa302Data.residentialProperty
-      tb <- rp.cgtTaxBands
-    } yield tb.filter(_.name == "lowerRate")
+    } yield rp.cgtTaxBands.filter(_.name == "lowerRate")
 
     getCgtTaxBands(cgtTaxBands)
   }
@@ -401,8 +393,7 @@ case class ProofOfYourIncomeCalculationViewModel(
     val cgtTaxBands = for {
       sa302Data <- sa302Data
       rp <- sa302Data.residentialProperty
-      tb <- rp.cgtTaxBands
-    } yield tb.filter(_.name == "higherRate")
+    } yield rp.cgtTaxBands.filter(_.name == "higherRate")
 
     getCgtTaxBands(cgtTaxBands)
   }
@@ -411,8 +402,7 @@ case class ProofOfYourIncomeCalculationViewModel(
     val cgtTaxBands = for {
       sa302Data <- sa302Data
       og <- sa302Data.otherGains
-      ctb <- og.cgtTaxBands
-    } yield ctb.filter(_.name == "higherRate")
+    } yield og.cgtTaxBands.filter(_.name == "higherRate")
 
     getCgtTaxBands(cgtTaxBands)
   }
@@ -421,8 +411,7 @@ case class ProofOfYourIncomeCalculationViewModel(
     val cgtTaxBands = for {
       sa302Data <- sa302Data
       og <- sa302Data.otherGains
-      ctb <- og.cgtTaxBands
-    } yield ctb.filter(_.name == "lowerRate")
+    } yield og.cgtTaxBands.filter(_.name == "lowerRate")
 
     getCgtTaxBands(cgtTaxBands)
   }

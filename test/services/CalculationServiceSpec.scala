@@ -45,7 +45,7 @@ class CalculationServiceSpec extends TestSupport with MockIncomeTaxCalculationCo
   )
 
   val SA302ResponseModel: TaxLiabilitySummaryDataSA302Model = TaxLiabilitySummaryDataSA302Model(
-    metadata = Some(sa302Metadata(
+    metadata = sa302Metadata(
       calculationId = calculationId,
       taxYear = 2026,
       calculationReason = CustomerRequest,
@@ -53,10 +53,13 @@ class CalculationServiceSpec extends TestSupport with MockIncomeTaxCalculationCo
       calculationType = DECLARE_FINALISATION,
       taxRegime = UK,
       uniqueTaxpayerReference = "utr-123"
-    )),
+    ),
     data = Some(Data(
       payFromAllEmployments = Some(BigDecimal(25_000)),
-      totalIncomeReceived = Some(25_000)
+      totalIncomeReceived = 25_000,
+      totalAllowancesAndDeductions = 0,
+      totalTaxableIncomeDue = 0,
+      totalChargedTaxableIncome = 0,
     )),
     messages = None
   )

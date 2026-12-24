@@ -514,7 +514,7 @@ proof-of-your-income.calculation.table.gainsOnLifePolicies.studentLoanRepayments
 proof-of-your-income.calculation.table.gainsOnLifePolicies.postgraduateLoanRepayments                     = <em>plws</em> Ad-daliadau Benthyciad Ôl-raddedig
 proof-of-your-income.calculation.table.gainsOnLifePolicies.studentLoanRepayments04                        = <em>plws</em> Ad-daliadau Benthyciad Myfyriwr (cynllun 04)
 proof-of-your-income.calculation.table.gainsOnLifePolicies.studentLoanRepayments05                        = <em>plws</em> Ad-daliadau Benthyciad Myfyriwr (cynllun 05)
-proof-of-your-income.calculation.table.gainsOnLifePolicies.taxDueOnAnnuityAndRoyaltyPayments              = <em>plws</em> Treth sy’n ddyledus ar daliadau blwydd-dal a breindaliadau
+proof-of-your-income.calculation.table.gainsOnLifePolicies.annuityAndRoyaltyPayments                      = <em>plws</em> Treth sy’n ddyledus ar daliadau blwydd-dal a breindaliadau
 proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxAndClass2NicsCharged                  = Treth Incwm a chyfraniadau Yswiriant Gwladol Dosbarth 2 sy’n ddyledus
 proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxAndClass4NicsCharged                  = Treth Incwm a chyfraniadau Yswiriant Gwladol Dosbarth 4 sy’n ddyledus
 proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxAndClass2NicsAndClass4NicsCharged     = Treth Incwm a chyfraniadau Yswiriant Gwladol Dosbarth 2 a Dosbarth 4 sy’n ddyledus
