@@ -64,12 +64,12 @@ class TaxLiabilitySummaryDataSA302ModelSpec extends UnitSpec {
         giftAidPayments = Some(500)
       )
     ),
-    payPensionsProfit = Some(PayPensionsProfit(Some(Seq(sampleTaxBand)))),
+    payPensionsProfit = Some(PayPensionsProfit(Seq(sampleTaxBand))),
     property = Some(Property(Seq(sampleTaxBand))),
-    savingsAndGains = Some(SavingsAndGains(Some(Seq(sampleTaxBand)))),
-    dividends = Some(Dividends(Some(Seq(sampleTaxBand)))),
-    redundancyAndLumpSumsAndCompensation = Some(RedundancyAndLumpSumsAndCompensation(Some(Seq(sampleTaxBand)))),
-    gainsOnLifePolicies = Some(GainsOnLifePolicies(Some(Seq(sampleTaxBand)))),
+    savingsAndGains = Some(SavingsAndGains(Seq(sampleTaxBand))),
+    dividends = Some(Dividends(Seq(sampleTaxBand))),
+    redundancyAndLumpSumsAndCompensation = Some(RedundancyAndLumpSumsAndCompensation(Seq(sampleTaxBand))),
+    gainsOnLifePolicies = Some(GainsOnLifePolicies(Seq(sampleTaxBand))),
     marriageAllowanceTransferDetails = Some(
       MarriageAllowanceTransferDetails(BigDecimal("1260"), BigDecimal("20"), BigDecimal("252"))
     ),
@@ -81,7 +81,7 @@ class TaxLiabilitySummaryDataSA302ModelSpec extends UnitSpec {
     ),
     giftAid = Some(GiftAid(BigDecimal("100"), BigDecimal("20"), 500)),
     pensionSavingsTaxCharges = Some(
-      PensionSavingsTaxCharges(Some(BigDecimal("100")), Some(BigDecimal("20")), Some(BigDecimal("500")))
+      PensionSavingsTaxCharges(BigDecimal("100"), BigDecimal("20"), BigDecimal("500"))
     ),
     statePensionLumpSum = Some(StatePensionLumpSum(BigDecimal("1000"), BigDecimal("20"), BigDecimal("200"))),
     nics = Some(
@@ -96,8 +96,8 @@ class TaxLiabilitySummaryDataSA302ModelSpec extends UnitSpec {
     businessAssetsDisposalAndInvestorsRelief = Some(
       BusinessAssetsDisposalAndInvestorsRelief(BigDecimal("10000"), BigDecimal("10"), BigDecimal("1000"))
     ),
-    residentialProperty = Some(ResidentialProperty(Some(Seq(sampleCgtBand)))),
-    otherGains = Some(OtherGains(Some(Seq(sampleCgtBand)))),
+    residentialProperty = Some(ResidentialProperty(Seq(sampleCgtBand))),
+    otherGains = Some(OtherGains(Seq(sampleCgtBand))),
     totalTaxDue = Some(BigDecimal("3486.0"))
   )
 

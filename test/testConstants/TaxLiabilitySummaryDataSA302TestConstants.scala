@@ -45,6 +45,32 @@ object TaxLiabilitySummaryDataSA302TestConstants {
         dividendsFromPartnerships = Some(BigDecimal(900.00)),
         ukLandAndPropertyProfit = Some(7000),
         foreignProperty = Some(600),
+        property = Some(Property(
+          Seq(TaxBands(
+              name = "SRT",
+              rate = BigDecimal(0),
+              income = 4500,
+              taxAmount = BigDecimal(0.00)
+            ),
+            TaxBands(
+              name = "BRT",
+              rate = BigDecimal(20),
+              income = 37500,
+              taxAmount = BigDecimal(7500.00)
+            ),
+            TaxBands(
+              name = "HRT",
+              rate = BigDecimal(40),
+              income = 65000,
+              taxAmount = BigDecimal(12000.00)
+            )
+          ))
+        ),
+        annuityAndRoyaltyPayments = Some(AnnuityAndRoyaltyPayments(
+          amount = BigDecimal(1_500),
+          rate = 20.0,
+          taxDueOnAnnuityAndRoyaltyPayments = BigDecimal(300)
+        )),
         foreignIncome = Some(BigDecimal(600.00)),
         dividendsFromForeignCompanies = Some(800),
         foreignSavings = Some(4000),
@@ -79,7 +105,6 @@ object TaxLiabilitySummaryDataSA302TestConstants {
         ),
         payPensionsProfit = Some(
           PayPensionsProfit(
-            Some(
               Seq(
                 TaxBands(
                   name = "SRT",
@@ -107,11 +132,9 @@ object TaxLiabilitySummaryDataSA302TestConstants {
                 ),
               )
             )
-          )
         ),
         savingsAndGains = Some(
           SavingsAndGains(
-            Some(
               Seq(
                 TaxBands(
                   name = "SSR",
@@ -126,12 +149,10 @@ object TaxLiabilitySummaryDataSA302TestConstants {
                   taxAmount = BigDecimal(350.00)
                 )
               )
-            )
           )
         ),
         dividends = Some(
           Dividends(
-            Some(
               Seq(
                 TaxBands(
                   name = "BRT",
@@ -152,12 +173,10 @@ object TaxLiabilitySummaryDataSA302TestConstants {
                   taxAmount = BigDecimal(12200.20)
                 )
               )
-            )
           )
         ),
         redundancyAndLumpSumsAndCompensation = Some(
           RedundancyAndLumpSumsAndCompensation(
-            Some(
               Seq(
                 TaxBands(
                   name = "BRT",
@@ -179,11 +198,9 @@ object TaxLiabilitySummaryDataSA302TestConstants {
                 )
               )
             )
-          )
         ),
         gainsOnLifePolicies = Some(
           GainsOnLifePolicies(
-            Some(
               Seq(
                 TaxBands(
                   name = "BRT",
@@ -205,7 +222,6 @@ object TaxLiabilitySummaryDataSA302TestConstants {
                 )
               )
             )
-          )
         ),
         totalChargedTaxableIncome = 95000,
         incomeTaxDueAfterAllowancesAndReliefs = BigDecimal(62000.00),
@@ -247,9 +263,9 @@ object TaxLiabilitySummaryDataSA302TestConstants {
         basicRateDifferenceTaxCharged = Some(BigDecimal(300.00)),
         pensionSavingsTaxCharges = Some(
           PensionSavingsTaxCharges(
-            totalPensionSavingsCharges = Some(BigDecimal(4100.24)),
-            totalTaxPaid = Some(BigDecimal(1400.00)),
-            grossPensionCharges = Some(BigDecimal(5000.00))
+            totalPensionSavingsCharges = BigDecimal(4100.24),
+            totalTaxPaid = BigDecimal(1400.00),
+            grossPensionCharges = BigDecimal(5000.00)
           )
         ),
         statePensionLumpSum = Some(
@@ -340,8 +356,7 @@ object TaxLiabilitySummaryDataSA302TestConstants {
         ),
         residentialProperty = Some(
           ResidentialProperty(
-            cgtTaxBands = Some(
-              Seq(
+            cgtTaxBands = Seq(
                 CgtTaxBands(
                   name = "lowerRate",
                   rate = BigDecimal(20),
@@ -354,13 +369,11 @@ object TaxLiabilitySummaryDataSA302TestConstants {
                   income = BigDecimal(35000.00),
                   taxAmount = BigDecimal(14000.00)
                 )
-              )
             )
           )
         ),
         otherGains = Some(
           OtherGains(
-            Some(
               Seq(
                 CgtTaxBands(
                   name = "lowerRate",
@@ -373,7 +386,6 @@ object TaxLiabilitySummaryDataSA302TestConstants {
                   rate = BigDecimal(40),
                   income = BigDecimal(22400.00),
                   taxAmount = BigDecimal(8960.00)
-                )
               )
             )
           )

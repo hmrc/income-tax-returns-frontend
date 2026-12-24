@@ -113,9 +113,35 @@
         )
     }
 }
+@annuityAndRoyaltyPayments = @{
+    viewModel.sa302Data.flatMap(_.annuityAndRoyaltyPayments) match {
+        case Some(aarp) =>
+            Seq(
+                Seq(
+                    TableRow(
+                        content = HtmlContent(getMessage("annuityAndRoyaltyPayments")),
+                    ),
+                    TableRow(
+                        HtmlContent(aarp.amount.toCurrency),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    ),
+                    TableRow(
+                        HtmlContent(messages("proof-of-your-income.calculation.table.percentage", aarp.rate)),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    ),
+                    TableRow(
+                        HtmlContent(aarp.taxDueOnAnnuityAndRoyaltyPayments.toCurrency),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    )
+                )
+            )
+
+        case _ =>  Seq.empty
+    }
+}
 
 @nicPart2TableRowsCombined = @{
-    studentLoanRepaymentTableRows ++ incomeTaxAndClass2AndClass4NICTableRows
+    studentLoanRepaymentTableRows ++ annuityAndRoyaltyPayments ++ incomeTaxAndClass2AndClass4NICTableRows
 }
 
 @govukTable(Table(

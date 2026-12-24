@@ -211,6 +211,26 @@ class ProofOfYourIncomeCalculationViewSpec extends ViewSpec {
     dividendsFromCompaniesTable.select("> tbody > tr:nth-child(3) > td:nth-child(3)").text shouldBe messages("proof-of-your-income.calculation.table.percentage", 39.35)
     dividendsFromCompaniesTable.select("> tbody > tr:nth-child(3) > td:nth-child(4)").text shouldBe "£12,200.20"
 
+    // Property
+    val propertyTable: Element = document.selectById("property-table")
+
+    propertyTable.select("> thead > tr:nth-child(1)").text shouldBe ""
+
+    propertyTable.firstElementChild().text shouldBe messages("proof-of-your-income.calculation.table.property.header")
+    propertyTable.select("> tbody > tr:nth-child(1) > td:nth-child(1)").text shouldBe messages("proof-of-your-income.calculation.table.property.starterRate")
+    propertyTable.select("> tbody > tr:nth-child(1) > td:nth-child(2)").text shouldBe "£4,500.00"
+    propertyTable.select("> tbody > tr:nth-child(1) > td:nth-child(3)").text shouldBe messages("proof-of-your-income.calculation.table.percentage", 0)
+    propertyTable.select("> tbody > tr:nth-child(1) > td:nth-child(4)").text shouldBe "£0.00"
+
+    propertyTable.select("> tbody > tr:nth-child(2) > td:nth-child(1)").text shouldBe messages("proof-of-your-income.calculation.table.property.basicRate")
+    propertyTable.select("> tbody > tr:nth-child(2) > td:nth-child(2)").text shouldBe "£37,500.00"
+    propertyTable.select("> tbody > tr:nth-child(2) > td:nth-child(3)").text shouldBe messages("proof-of-your-income.calculation.table.percentage", 20)
+    propertyTable.select("> tbody > tr:nth-child(2) > td:nth-child(4)").text shouldBe "£7,500.00"
+
+    propertyTable.select("> tbody > tr:nth-child(3) > td:nth-child(1)").text shouldBe messages("proof-of-your-income.calculation.table.property.higherRate")
+    propertyTable.select("> tbody > tr:nth-child(3) > td:nth-child(2)").text shouldBe "£65,000.00"
+    propertyTable.select("> tbody > tr:nth-child(3) > td:nth-child(3)").text shouldBe messages("proof-of-your-income.calculation.table.percentage", 40)
+    propertyTable.select("> tbody > tr:nth-child(3) > td:nth-child(4)").text shouldBe "£12,000.00"
     // Redundancy and Lump Sums and Compensation
     val redundancyAndLumpSumsAndCompensationTable: Element = document.selectById("redundancy-lump-sums-and-compensation-gains-table")
 
@@ -403,21 +423,26 @@ class ProofOfYourIncomeCalculationViewSpec extends ViewSpec {
     nicPart2Table.select("> tbody > tr:nth-child(5) > td:nth-child(1)").text shouldBe "plus Student Loan repayments (plan 05)"
     nicPart2Table.select("> tbody > tr:nth-child(5) > td:nth-child(4)").text shouldBe "£9,800.50"
 
-    nicPart2Table.select("> tbody > tr:nth-child(6) > td:nth-child(1)") hasClass "govuk-table__cell govuk-table__cell govuk-!-font-weight-bold"
-    nicPart2Table.select("> tbody > tr:nth-child(6) > td:nth-child(1)").text shouldBe messages("proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxAndClass2NicsCharged")
-    nicPart2Table.select("> tbody > tr:nth-child(6) > td:nth-child(4)").text shouldBe "£1,450.00"
+    nicPart2Table.select("> tbody > tr:nth-child(6) > td:nth-child(1)").text shouldBe "plus Tax due on annuity and royalty payments"
+    nicPart2Table.select("> tbody > tr:nth-child(6) > td:nth-child(2)").text shouldBe "£1,500.00"
+    nicPart2Table.select("> tbody > tr:nth-child(6) > td:nth-child(3)").text shouldBe "x 20%"
+    nicPart2Table.select("> tbody > tr:nth-child(6) > td:nth-child(4)").text shouldBe "£300.00"
 
     nicPart2Table.select("> tbody > tr:nth-child(7) > td:nth-child(1)") hasClass "govuk-table__cell govuk-table__cell govuk-!-font-weight-bold"
-    nicPart2Table.select("> tbody > tr:nth-child(7) > td:nth-child(1)").text shouldBe messages("proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxAndClass4NicsCharged")
-    nicPart2Table.select("> tbody > tr:nth-child(7) > td:nth-child(4)").text shouldBe "£780.00"
+    nicPart2Table.select("> tbody > tr:nth-child(7) > td:nth-child(1)").text shouldBe messages("proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxAndClass2NicsCharged")
+    nicPart2Table.select("> tbody > tr:nth-child(7) > td:nth-child(4)").text shouldBe "£1,450.00"
 
     nicPart2Table.select("> tbody > tr:nth-child(8) > td:nth-child(1)") hasClass "govuk-table__cell govuk-table__cell govuk-!-font-weight-bold"
-    nicPart2Table.select("> tbody > tr:nth-child(8) > td:nth-child(1)").text shouldBe messages("proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxAndClass2NicsAndClass4NicsCharged")
-    nicPart2Table.select("> tbody > tr:nth-child(8) > td:nth-child(4)").text shouldBe "£2,150.00"
+    nicPart2Table.select("> tbody > tr:nth-child(8) > td:nth-child(1)").text shouldBe messages("proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxAndClass4NicsCharged")
+    nicPart2Table.select("> tbody > tr:nth-child(8) > td:nth-child(4)").text shouldBe "£780.00"
 
     nicPart2Table.select("> tbody > tr:nth-child(9) > td:nth-child(1)") hasClass "govuk-table__cell govuk-table__cell govuk-!-font-weight-bold"
-    nicPart2Table.select("> tbody > tr:nth-child(9) > td:nth-child(1)").text shouldBe messages("proof-of-your-income.calculation.table.gainsOnLifePolicies.totalIncomeTaxDue")
-    nicPart2Table.select("> tbody > tr:nth-child(9) > td:nth-child(4)").text shouldBe "£64,500.00"
+    nicPart2Table.select("> tbody > tr:nth-child(9) > td:nth-child(1)").text shouldBe messages("proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxAndClass2NicsAndClass4NicsCharged")
+    nicPart2Table.select("> tbody > tr:nth-child(9) > td:nth-child(4)").text shouldBe "£2,150.00"
+
+    nicPart2Table.select("> tbody > tr:nth-child(10) > td:nth-child(1)") hasClass "govuk-table__cell govuk-table__cell govuk-!-font-weight-bold"
+    nicPart2Table.select("> tbody > tr:nth-child(10) > td:nth-child(1)").text shouldBe messages("proof-of-your-income.calculation.table.gainsOnLifePolicies.totalIncomeTaxDue")
+    nicPart2Table.select("> tbody > tr:nth-child(10) > td:nth-child(4)").text shouldBe "£64,500.00"
 
     // Tax deducted section
     val taxDeductedTable: Element = document.selectById("tax-deducted-table")
