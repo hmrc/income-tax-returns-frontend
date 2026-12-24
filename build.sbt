@@ -8,13 +8,12 @@ import uk.gov.hmrc.versioning.SbtGitVersioning.autoImport.majorVersion
 
 val appName = "income-tax-returns-frontend"
 val cryptoJsonVersion = "8.4.0"
-val bootstrapPlayVersion = "10.8.0"
+val bootstrapPlayVersion = "10.10.0"
 val playPartialsVersion = "10.2.0"
-val playFrontendHMRCVersion = "13.13.0"
+val playFrontendHMRCVersion = "13.19.0"
 val catsVersion = "2.13.0"
-val jsoupVersion = "1.23.2"
-val mockitoVersion = "5.23.0"
-val scalaMockVersion = "7.5.5"
+val jsoupVersion = "1.24.1"
+val mockitoVersion = "5.25.0"
 val wiremockVersion = "3.0.1"
 val currentScalaVersion = "3.3.6"
 val playVersion = "play-30"
@@ -31,17 +30,16 @@ val compile = Seq(
   ws,
   "uk.gov.hmrc"   %% s"bootstrap-frontend-$playVersion" % bootstrapPlayVersion,
   "uk.gov.hmrc"   %% s"play-partials-$playVersion"      % playPartialsVersion,
-  "org.apache.xmlgraphics"        % "fop"                                         % "2.11",
-  "org.apache.xmlgraphics"        % "fop-pdf-images"                              % "2.11",
+  "org.apache.xmlgraphics"        % "fop"                                         % "2.12",
+  "org.apache.xmlgraphics"        % "fop-pdf-images"                              % "2.12",
   "org.typelevel" %% "cats-core"                        % catsVersion,
   "uk.gov.hmrc"   %% s"play-frontend-hmrc-$playVersion" % playFrontendHMRCVersion,
   "uk.gov.hmrc"   %% s"crypto-json-$playVersion"        % cryptoJsonVersion,
   "org.jsoup"      % "jsoup"                            % jsoupVersion,
-  "com.fasterxml.jackson.module" %% "jackson-module-scala"                        % "2.21.2"
+  "com.fasterxml.jackson.module" %% "jackson-module-scala"                        % "2.23.1"
 )
 
 def test(scope: String = "test"): Seq[ModuleID] = Seq(
-  "org.scalamock"     %% "scalamock"                    % scalaMockVersion      % scope,
   "org.jsoup"          % "jsoup"                        % jsoupVersion          % scope,
   "org.mockito"        % "mockito-core"                 % mockitoVersion        % scope,
   "org.scalacheck"    %% "scalacheck"                   % "1.20.0"              % scope,
@@ -52,7 +50,6 @@ def test(scope: String = "test"): Seq[ModuleID] = Seq(
 )
 
 def it(scope: String = "test"): Seq[ModuleID] = Seq(
-  "org.scalamock"         %% "scalamock"    % scalaMockVersion  % scope,
   "org.jsoup"              % "jsoup"        % jsoupVersion      % scope,
   "org.mockito"            % "mockito-core" % mockitoVersion    % scope,
   "com.github.tomakehurst" % "wiremock"     % wiremockVersion   % scope,

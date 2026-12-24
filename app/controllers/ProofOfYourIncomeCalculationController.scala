@@ -17,8 +17,8 @@
 package controllers
 
 import auth.{AuthActions, MtdItUser}
-import config.{FrontendAppConfig, ItvcErrorHandler}
 import config.featureswitch.FeatureSwitching
+import config.{FrontendAppConfig, ItvcErrorHandler}
 import models.admin.MortgageEvidence
 import models.incomeSourceDetails.TaxYear
 import models.liabilitycalculation.sa302.{TaxLiabilitySummaryDataSA302Error, TaxLiabilitySummaryDataSA302Model}
@@ -44,17 +44,41 @@ class ProofOfYourIncomeCalculationController @Inject()(authActions: AuthActions,
                                                        val appConfig: FrontendAppConfig)
   extends FrontendController(mcc) with I18nSupport with FeatureSwitching with Logging {
 
-  
+
   def show(taxYear: String): Action[AnyContent] = authActions.asMTDIndividual().async {
-    implicit user => 
-      if(isEnabled(MortgageEvidence)){
+    implicit user =>
+      if (isEnabled(MortgageEvidence)) {
         handleRequest(appConfig.individualProofOfYourIncome, false, user.mtditid, taxYear, user.nino)
-      }else {
+      } else {
         Future.successful(Redirect(appConfig.individualYourTasksUrl))
       }
   }
 
-  def showAgent(taxYear: String): Action[AnyContent] = authActions.asMTDPrimaryAgent().async  {
+  def handleRequest(backUrl: String, isAgent: Boolean, mtditid: String, taxYear: String,
+                    taxableEntityId: String)
+                   (implicit user: MtdItUser[_], hc: HeaderCarrier, ec: ExecutionContext): Future[Result] = {
+
+    taxYear.toIntOption match {
+
+      case Some(tyAsInt) =>
+        val taxYearTemp: TaxYear = TaxYear(tyAsInt - 1, tyAsInt)
+
+        calculationService.getCalculationsFinalisationSummaryResponse(mtditid, taxYearTemp.formatAsShortYearRange, taxableEntityId).map {
+          case successModel: TaxLiabilitySummaryDataSA302Model => {
+            val viewModel = ProofOfYourIncomeCalculationViewModel(successModel.metadata.map(_.calculationType.name), user.userName,
+              taxYearTemp.startYear.toString, taxYearTemp.endYear.toString, successModel.data, successModel.messages, user.saUtr)
+            Ok(view(Some(backUrl), isAgent, viewModel))
+          }
+          case _: TaxLiabilitySummaryDataSA302Error => itvcErrorHandler.showInternalServerError()
+        }
+
+      case _ =>
+        logger.error(s"[ProofOfYourIncomeCalculationController][handleRequest] - taxYear - Is not valid")
+        Future.successful(itvcErrorHandler.showInternalServerError())
+    }
+  }
+
+  def showAgent(taxYear: String): Action[AnyContent] = authActions.asMTDPrimaryAgent().async {
     implicit user =>
       if (isEnabled(MortgageEvidence)) {
         handleRequest(appConfig.agentProofOfYourIncome, true, user.mtditid, taxYear, user.nino)
@@ -62,20 +86,4 @@ class ProofOfYourIncomeCalculationController @Inject()(authActions: AuthActions,
         Future.successful(Redirect(appConfig.agentYourTasksUrl))
       }
   }
-
-  def handleRequest(backUrl: String, isAgent: Boolean, mtditid: String, taxYear: String,
-                    taxableEntityId: String)
-                   (implicit user: MtdItUser[_], hc: HeaderCarrier, ec: ExecutionContext): Future[Result] = {
-    val tyAsInt = taxYear.toInt
-    val taxYearTemp = TaxYear(tyAsInt - 1, tyAsInt)
-
-      calculationService.getCalculationsFinalisationSummaryResponse(mtditid, taxYearTemp.formatAsShortYearRange, taxableEntityId).map {
-              case successModel: TaxLiabilitySummaryDataSA302Model => {
-                val viewModel = ProofOfYourIncomeCalculationViewModel(successModel.metadata.calculationType.name, user.userName,
-                  taxYearTemp.startYear.toString, taxYearTemp.endYear.toString, successModel.data, user.saUtr)
-                Ok(view(Some(backUrl), isAgent, viewModel))
-              }
-              case _: TaxLiabilitySummaryDataSA302Error => itvcErrorHandler.showInternalServerError()
-            }
-    }
 }

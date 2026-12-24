@@ -24,7 +24,7 @@ import enums.{CalculationType, MTDIndividual, MTDPrimaryAgent, MTDUserRole}
 import mocks.auth.MockAuthActions
 import mocks.services.MockCalculationService
 import models.admin.MortgageEvidence
-import models.liabilitycalculation.sa302.{Data, Metadata, TaxLiabilitySummaryDataSA302Model}
+import models.liabilitycalculation.sa302.{Data, Metadata, TaxLiabilitySummaryDataSA302Error, TaxLiabilitySummaryDataSA302Model}
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import org.mockito.ArgumentMatchers.any
@@ -39,7 +39,7 @@ import views.html.ProofOfYourIncomeCalculationView
 import scala.concurrent.Future
 
 class ProofOfYourIncomeCalculationControllerSpec extends MockAuthActions
-with MockCalculationService {
+  with MockCalculationService {
 
   override lazy val app: Application = applicationBuilderWithAuthBindings
     .overrides(
@@ -56,6 +56,7 @@ with MockCalculationService {
   val calculationCompleteParagraph = "Your tax return is complete"
   val calculationIncompleteParagraph = "Your tax return is incomplete"
   val calculationCompleteParagraph1 = "You can use this calculation as proof of your income."
+  val roles: List[MTDUserRole] = List(MTDIndividual, MTDPrimaryAgent)
 
   def getSA302Response(calculationType: CalculationType): TaxLiabilitySummaryDataSA302Model = TaxLiabilitySummaryDataSA302Model(
     metadata = Metadata(
@@ -76,7 +77,6 @@ with MockCalculationService {
     )),
     messages = None
   )
-  val roles: List[MTDUserRole] = List(MTDIndividual, MTDPrimaryAgent)
 
   roles.foreach { mtdRole =>
     val fakeRequest = fakeGetRequestBasedOnMTDUserType(mtdRole)
@@ -84,7 +84,7 @@ with MockCalculationService {
     s"show(isAgent = $isAgent)" when {
       val action = if (isAgent) testController.showAgent(taxYear) else testController.show(taxYear)
       s"the user is authenticated as $mtdRole" should {
-        "render view your calculation page" when{
+        "render view your calculation page" when {
           "return is complete and FS is enabled" in {
             mockSingleBusinessIncomeSource()
             when(mockCalculationService.getCalculationsFinalisationSummaryResponse(any(), any(), any())(any(), any()))
@@ -113,7 +113,32 @@ with MockCalculationService {
             val document: Document = Jsoup.parse(contentAsString(result))
             document.getElementById("calculation-not-complete-p").text() should include(calculationIncompleteParagraph)
           }
+
+          "return INTERNAL_SERVER_ERROR when 'taxYear' is not valid 'Int' value and FS is enabled" in {
+            val actionError = if (isAgent) testController.showAgent("InvalidIntFormatTaxYear") else testController.show("InvalidIntFormatTaxYear")
+            mockSingleBusinessIncomeSource()
+            when(mockCalculationService.getCalculationsFinalisationSummaryResponse(any(), any(), any())(any(), any()))
+              .thenReturn(Future.successful(getSA302Response(INTENT_TO_AMEND)))
+            val activeSwitches = List(MortgageEvidence)
+            setupMockSuccess(mtdRole, enabledFeatures = activeSwitches)
+            val result = actionError(fakeRequest)
+
+            status(result) shouldBe Status.INTERNAL_SERVER_ERROR
+          }
+
+          "return Error when 'getCalculationsFinalisationSummaryResponse' returns 'TaxLiabilitySummaryDataSA302Error' and FS is enabled" in {
+            val actionError = if (isAgent) testController.showAgent("InvalidIntFormatTaxYear") else testController.show("InvalidIntFormatTaxYear")
+            mockSingleBusinessIncomeSource()
+            when(mockCalculationService.getCalculationsFinalisationSummaryResponse(any(), any(), any())(any(), any()))
+              .thenReturn(Future.successful(TaxLiabilitySummaryDataSA302Error(INTERNAL_SERVER_ERROR, "Something went wrong")))
+            val activeSwitches = List(MortgageEvidence)
+            setupMockSuccess(mtdRole, enabledFeatures = activeSwitches)
+            val result = actionError(fakeRequest)
+
+            status(result) shouldBe Status.INTERNAL_SERVER_ERROR
+          }
         }
+
         "Issue a 303 redirect call" when {
           "FS is disabled" in {
             mockSingleBusinessIncomeSource()

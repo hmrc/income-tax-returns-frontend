@@ -24,7 +24,7 @@ appConfig: config.FrontendAppConfig
 
 @(model: ProofOfYourIncomeCardViewModel, isAgent: Boolean)(implicit messages: Messages)
 
-@getLegacyLink() = @{
+@getIncomeLink() = @{
     if(model.isLegacy) {
         appConfig.saViewLandPService(model.saUtr.get)
     }else {
@@ -35,6 +35,22 @@ appConfig: config.FrontendAppConfig
         }
     }
 }
+
+@getTaxLink() = @{
+    if (isAgent) {
+        controllers.routes.ProofOfYourTaxCalculationController.showAgent(model.taxYearEnd.toString).url
+    } else {
+        controllers.routes.ProofOfYourTaxCalculationController.show(model.taxYearEnd.toString).url
+    }
+}
+
+@getLink(rowType: RowType) = @{
+    rowType match {
+        case RowType.Income => getIncomeLink()
+        case RowType.Tax => getTaxLink()
+    }
+}
+
 @getSummaryList = @{
     val cardRows = model.getCardRows()
     govukSummaryList(SummaryList(
@@ -51,7 +67,7 @@ appConfig: config.FrontendAppConfig
                     Actions(
                         items = Seq(
                             ActionItem(
-                                href = getLegacyLink(),
+                                href = getLink(cardRow.rowType),
                                 content = Text(actionText),
                                 classes = "govuk-link"
                             )
