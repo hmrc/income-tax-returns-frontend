@@ -35,7 +35,7 @@ val compile = Seq(
   "uk.gov.hmrc"   %% s"play-frontend-hmrc-$playVersion" % playFrontendHMRCVersion,
   "uk.gov.hmrc"   %% s"crypto-json-$playVersion"        % cryptoJsonVersion,
   "org.jsoup"      % "jsoup"                            % jsoupVersion,
-  "com.fasterxml.jackson.module" %% "jackson-module-scala"                        % "2.21.2"
+  "com.fasterxml.jackson.module" %% "jackson-module-scala"                        % "2.23.1"
 )
 
 def test(scope: String = "test"): Seq[ModuleID] = Seq(
