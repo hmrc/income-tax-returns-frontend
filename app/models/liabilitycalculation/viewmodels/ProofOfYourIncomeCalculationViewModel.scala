@@ -204,7 +204,6 @@ case class ProofOfYourIncomeCalculationViewModel(
       Seq(
         amountRow("totalChargedTaxableIncome", sa302Data.map(_.totalChargedTaxableIncome).map(BigDecimal(_)), bold = true),
         amountRow("incomeTaxDueAfterAllowancesAndReliefs", sa302Data.map(_.incomeTaxDueAfterAllowancesAndReliefs), bold = true),
-        //        TODO this field is missing on the API. Needs to be checked
         amountRow("totalTaxableTransitionProfit", Some(BigDecimal(0)), bold = true),
         amountRow("taxDueOnTransitionProfit", sa302Data.flatMap(_.taxDueOnTransitionProfit)),
         amountRow("totalIncomeTaxDueAfterAllowancesAndReliefs", sa302Data.flatMap(_.totalIncomeTaxDueAfterAllowancesAndReliefs), bold = true)
