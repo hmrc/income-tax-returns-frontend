@@ -93,7 +93,7 @@ case class Data(
                  gainsOnLifePolicies: Option[GainsOnLifePolicies] = None,
                  totalChargedTaxableIncome: Int = 0,
                  incomeTaxDueAfterAllowancesAndReliefs: BigDecimal = BigDecimal(0),
-                 totalTaxableTransitionProfit: BigDecimal = BigDecimal(0),
+                 totalTaxableTransitionProfit: Option[Int] = None,
                  taxDueOnTransitionProfit: Option[BigDecimal] = None,
                  totalIncomeTaxDueAfterAllowancesAndReliefs: Option[BigDecimal] = None,
                  deficiencyRelief: Option[BigDecimal] = None,
