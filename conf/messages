@@ -554,7 +554,7 @@ proof-of-your-income.calculation.table.gainsOnLifePolicies.studentLoanRepayments
 proof-of-your-income.calculation.table.gainsOnLifePolicies.postgraduateLoanRepayments                     = <em>plus</em> Postgraduate Loan repayments
 proof-of-your-income.calculation.table.gainsOnLifePolicies.studentLoanRepayments04                        = <em>plus</em> Student Loan repayments (plan 04)
 proof-of-your-income.calculation.table.gainsOnLifePolicies.studentLoanRepayments05                        = <em>plus</em> Student Loan repayments (plan 05)
-proof-of-your-income.calculation.table.gainsOnLifePolicies.taxDueOnAnnuityAndRoyaltyPayments              = <em>plus</em> Tax due on annuity and royalty payments
+proof-of-your-income.calculation.table.gainsOnLifePolicies.annuityAndRoyaltyPayments                      = <em>plus</em> Tax due on annuity and royalty payments
 proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxAndClass2NicsCharged                  = Income Tax and Class 2 national Insurance contributions due
 proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxAndClass4NicsCharged                  = Income Tax and Class 4 National Insurance contributions due
 proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxAndClass2NicsAndClass4NicsCharged     = Income Tax, Class 2 and Class 4 National Insurance contributions due

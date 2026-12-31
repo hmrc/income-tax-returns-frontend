@@ -31,7 +31,7 @@ import scala.language.implicitConversions
 class ProofOfYourIncomeCalculationViewModelSpec extends AnyWordSpec with Matchers with OptionValues with ScalaFutures with LiabilityCalculationDataHelper {
 
   val proofOfYourIncomeCalculationViewModelFull = ProofOfYourIncomeCalculationViewModel(
-    calculationType = Some("DF"),
+    calculationType = "DF",
     name = Some(Name(Some("John"), Some("Doe"))),
     startYear = "2025",
     endYear = "2026",
@@ -49,11 +49,11 @@ class ProofOfYourIncomeCalculationViewModelSpec extends AnyWordSpec with Matcher
       }
 
       "return true for the CalculationType 'CA'" in {
-        proofOfYourIncomeCalculationViewModelFull.copy(calculationType = Some("CA")).isCalculationConfirmed shouldBe true
+        proofOfYourIncomeCalculationViewModelFull.copy(calculationType = "CA").isCalculationConfirmed shouldBe true
       }
 
       "return false for the CalculationType 'IF'" in {
-        proofOfYourIncomeCalculationViewModelFull.copy(calculationType = Some("IF")).isCalculationConfirmed shouldBe false
+        proofOfYourIncomeCalculationViewModelFull.copy(calculationType = "IF").isCalculationConfirmed shouldBe false
       }
     }
 

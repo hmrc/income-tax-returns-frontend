@@ -201,6 +201,33 @@
     }
 }
 
+@reliefForLoanInterestFromInvestments = @{
+    viewModel.sa302Data.flatMap(_.reliefForLoanInterestFromInvestments) match {
+        case Some(rflifi) =>
+            Seq(
+                Seq(
+                    TableRow(
+                        content = HtmlContent(getMessage("reliefForLoanInterestFromInvestments")),
+                    ),
+                    TableRow(
+                        HtmlContent(rflifi.amount.toCurrency),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    ),
+                    TableRow(
+                        HtmlContent(messages("proof-of-your-income.calculation.table.percentage", rflifi.rate)),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    ),
+                    TableRow(
+                        HtmlContent(rflifi.loanInterestFromInvestmentsRelief.toCurrency),
+                        classes = "govuk-table__cell govuk-table__cell--numeric no-wrap"
+                    )
+                )
+            )
+
+        case _ =>  Seq.empty
+    }
+}
+
 @gainsOnLifePoliciesPart4TableRows = @{
     viewModel.gainsOnLifePoliciesPart4RowData.map { case (messageKey, total, bold) =>
         val labelClasses = if (bold) "govuk-table__cell govuk-!-font-weight-bold" else "govuk-table__cell"
@@ -289,7 +316,7 @@
     val pensionSavingsTaxChargesValue = viewModel.sa302Data.flatMap(_.pensionSavingsTaxCharges)
 
     pensionSavingsTaxChargesValue match {
-        case Some(PensionSavingsTaxCharges(Some(_), Some(totalTaxPaid), Some(grossPensionCharges))) if grossPensionCharges > 0 =>
+        case Some(PensionSavingsTaxCharges(_, totalTaxPaid, grossPensionCharges)) if grossPensionCharges > 0 =>
             Seq(
                 Seq(
                     TableRow(
@@ -506,7 +533,7 @@
 @gainsOnLifePoliciesTableRowsCombined = @{
     gainsOnLifePoliciesTableRows ++ gainsOnLifePoliciesPart2TableRows ++ emptyTableRow ++
       gainsOnLifePoliciesPart3TableRows ++ marriageAllowanceTransferDetails ++ reliefForFinanceCosts ++
-      gainsOnLifePoliciesPart4TableRows ++ giftAid ++ basicRateDifferenceTaxCharged ++
+      reliefForLoanInterestFromInvestments ++ gainsOnLifePoliciesPart4TableRows ++ giftAid ++ basicRateDifferenceTaxCharged ++
       pensionSavingsTaxCharges ++ statePensionLumpSum ++ gainsOnLifePoliciesPart5TableRows ++
       emptyTableRow ++ class4NationalInsuranceContributionsTableRows ++
       class4NationalInsuranceContributionsDue
