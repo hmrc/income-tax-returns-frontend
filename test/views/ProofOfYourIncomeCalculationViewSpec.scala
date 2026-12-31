@@ -354,10 +354,8 @@ class ProofOfYourIncomeCalculationViewSpec extends ViewSpec {
     gainsOnLifePoliciesTable.select("> tbody > tr:nth-child(27) > td:nth-child(1)").text shouldBe "plus High Income Child Benefit Charge"
     gainsOnLifePoliciesTable.select("> tbody > tr:nth-child(27) > td:nth-child(4)").text shouldBe "£1,400.00"
 
-    //TODO this one using stub data. As the field is not available for this version of the API.
     gainsOnLifePoliciesTable.select("> tbody > tr:nth-child(28) > td:nth-child(1)").text shouldBe "Winter Fuel Payment Charge"
-    gainsOnLifePoliciesTable.select("> tbody > tr:nth-child(28) > td:nth-child(4)").text shouldBe "£999.90"
-    //TODO Check if we have a mapping for it
+    gainsOnLifePoliciesTable.select("> tbody > tr:nth-child(28) > td:nth-child(4)").text shouldBe "£250.00"
     gainsOnLifePoliciesTable.select("> tbody > tr:nth-child(29) > td:nth-child(1)").text shouldBe "Underpaid tax for earlier years in your tax code for {0}"
     gainsOnLifePoliciesTable.select("> tbody > tr:nth-child(29) > td:nth-child(4)").text shouldBe "£400.00"
 
@@ -378,7 +376,6 @@ class ProofOfYourIncomeCalculationViewSpec extends ViewSpec {
     gainsOnLifePoliciesTable.select("> tbody > tr:nth-child(34) > td:nth-child(2)").text shouldBe "£75,000.00"
     gainsOnLifePoliciesTable.select("> tbody > tr:nth-child(34) > td:nth-child(3)").text shouldBe messages("proof-of-your-income.calculation.table.percentage", 2)
     gainsOnLifePoliciesTable.select("> tbody > tr:nth-child(34) > td:nth-child(4)").text shouldBe "£1,500.00"
-    //TODO Check if we have a mapping for it
     gainsOnLifePoliciesTable.select("> tbody > tr:nth-child(35) > td:nth-child(1)") hasClass "govuk-table__cell govuk-table__cell govuk-!-font-weight-bold"
     gainsOnLifePoliciesTable.select("> tbody > tr:nth-child(35) > td:nth-child(1)").text shouldBe messages("proof-of-your-income.calculation.table.gainsOnLifePolicies.class4NationalInsuranceContributionsDue")
     gainsOnLifePoliciesTable.select("> tbody > tr:nth-child(35) > td:nth-child(4)").text shouldBe "£999.90"
@@ -479,7 +476,7 @@ class ProofOfYourIncomeCalculationViewSpec extends ViewSpec {
     taxDeductedTable.select("> tbody > tr:nth-child(10) > td:nth-child(4)").text shouldBe "£200.00"
 
     taxDeductedTable.select("> tbody > tr:nth-child(11) > td:nth-child(1)").text shouldBe messages("proof-of-your-income.calculation.table.taxDeducted.taxPaidOther")
-    taxDeductedTable.select("> tbody > tr:nth-child(11) > td:nth-child(4)").text shouldBe "£999.90"
+    taxDeductedTable.select("> tbody > tr:nth-child(11) > td:nth-child(4)").text shouldBe "£1,500.00"
 
     taxDeductedTable.select("> tbody > tr:nth-child(12) > td:nth-child(1)").text shouldBe "Underpaid tax for 2,025 included in your tax code for 2,026"
     taxDeductedTable.select("> tbody > tr:nth-child(12) > td:nth-child(4)").text shouldBe "£1,500.00"
@@ -585,9 +582,8 @@ class ProofOfYourIncomeCalculationViewSpec extends ViewSpec {
     capitalGainsTaxTable.select("> tbody > tr:nth-child(20) > td:nth-child(1)") hasClass "govuk-table__cell govuk-table__cell govuk-!-font-weight-bold"
     capitalGainsTaxTable.select("> tbody > tr:nth-child(20) > td:nth-child(1)").text shouldBe messages("proof-of-your-income.calculation.table.capitalGainsTax.incomeTaxAndCgtDue")
     capitalGainsTaxTable.select("> tbody > tr:nth-child(20) > td:nth-child(4)").text shouldBe "£1,200.00"
-    // TODO this valus is missing in the current API version
     capitalGainsTaxTable.select("> tbody > tr:nth-child(21) > td:nth-child(1)").text shouldBe "plus Tax already refunded in the year"
-    capitalGainsTaxTable.select("> tbody > tr:nth-child(21) > td:nth-child(4)").text shouldBe "£999.90"
+    capitalGainsTaxTable.select("> tbody > tr:nth-child(21) > td:nth-child(4)").text shouldBe "£350.00"
 
     capitalGainsTaxTable.select("> tbody > tr:nth-child(22) > td:nth-child(1)") hasClass "govuk-table__cell govuk-table__cell govuk-!-font-weight-bold"
     capitalGainsTaxTable.select("> tbody > tr:nth-child(22) > td:nth-child(1)").text shouldBe messages("proof-of-your-income.calculation.table.capitalGainsTax.taxOverpaid")

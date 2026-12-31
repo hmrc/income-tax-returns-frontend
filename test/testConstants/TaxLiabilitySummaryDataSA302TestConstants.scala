@@ -96,6 +96,8 @@ object TaxLiabilitySummaryDataSA302TestConstants {
         marriageAllowanceTransfer = Some(BigDecimal(4300.00)),
         totalAllowancesAndDeductions = 4300,
         totalTaxableIncomeDue = 85000,
+        taxPaidOther = Some(BigDecimal(1_500)),
+        taxAlreadyRefundedInTheYear = Some(BigDecimal(350)),
         basicRateLimitExtension = Some(
           BasicRateLimitExtension(
             extendedBasicRateBand = Some(BigDecimal(125.55)),
@@ -276,6 +278,7 @@ object TaxLiabilitySummaryDataSA302TestConstants {
           )
         ),
         highIncomeChildBenefitCharge = Some(BigDecimal(1400.00)),
+        winterFuelPayments = Some(BigDecimal(250.00)),
         underpaidTaxForEarlierYears = Some(BigDecimal(400.00)),
         incomeTaxLiability = Some(BigDecimal(2400.00)),
         incomeTaxDue = Some(BigDecimal(1800.12)),

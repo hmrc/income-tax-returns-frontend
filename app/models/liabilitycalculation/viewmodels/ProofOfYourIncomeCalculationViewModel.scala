@@ -274,8 +274,7 @@ case class ProofOfYourIncomeCalculationViewModel(
     if (sa302Data.isDefined) {
       Seq(
         amountRow("highIncomeChildBenefitCharge", sa302Data.flatMap(_.highIncomeChildBenefitCharge)),
-        //        TODO this winterFuelPayments filed is missing in the current API version
-        amountRow("winterFuelPayments", Some(BigDecimal(999.90))),
+        amountRow("winterFuelPayments", sa302Data.flatMap(_.winterFuelPayments)),
         amountRow("underpaidTaxForEarlierYears", sa302Data.flatMap(_.underpaidTaxForEarlierYears)),
         amountRow("incomeTaxLiability", sa302Data.flatMap(_.incomeTaxLiability), bold = true),
         amountRow("incomeTaxDue", sa302Data.flatMap(_.incomeTaxDue), bold = true)
@@ -457,8 +456,7 @@ case class ProofOfYourIncomeCalculationViewModel(
         amountRow("incomeTaxAndNics4AndCgtDue", sa302Data.flatMap(_.incomeTaxAndNics4AndCgtDue), bold = true),
         amountRow("incomeTaxAndNics2AndNics4AndCgtDue", sa302Data.flatMap(_.incomeTaxAndNics2AndNics4AndCgtDue), bold = true),
         amountRow("incomeTaxAndCgtDue", sa302Data.flatMap(_.incomeTaxAndCgtDue), bold = true),
-        //     TODO  check why the taxAlreadyRefundedInTheYear does not exist on the current API version
-        amountRow("taxAlreadyRefundedInTheYear", Some(BigDecimal(999.90))),
+        amountRow("taxAlreadyRefundedInTheYear", sa302Data.flatMap(_.taxAlreadyRefundedInTheYear)),
         amountRow("taxOverpaid", sa302Data.flatMap(_.incomeTaxOverPaid), bold = true),
         amountRow("totalTaxAndNationalInsuranceContributionsDue", sa302Data.flatMap(_.totalTaxAndNationalInsuranceContributionsDue), bold = true),
         amountRow("totalTaxDue", sa302Data.flatMap(_.totalTaxDue), bold = true),
@@ -490,8 +488,7 @@ case class ProofOfYourIncomeCalculationViewModel(
         amountRow("specialWithholdingTaxOrUkTaxPaid", sa302Data.flatMap(_.specialWithholdingTaxOrUkTaxPaid)),
         amountRow("interestReceivedFromUkBanksAndBuildingSocieties", sa302Data.flatMap(_.interestReceivedFromUkBanksAndBuildingSocieties)),
         amountRow("voidISAs", sa302Data.flatMap(_.voidISAs)),
-        //        TODO the taxPaidOther filed is missing in the current API version
-        amountRow("taxPaidOther", Some(BigDecimal(999.90)))
+        amountRow("taxPaidOther", sa302Data.flatMap(_.taxPaidOther))
       ).flatten
     } else {
       Seq.empty
