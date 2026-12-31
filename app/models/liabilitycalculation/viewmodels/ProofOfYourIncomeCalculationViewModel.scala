@@ -300,7 +300,7 @@ case class ProofOfYourIncomeCalculationViewModel(
         amountRow("incomeTaxAndClass2NicsCharged", sa302Data.flatMap(_.incomeTaxAndClass2NicsDue), bold = true),
         amountRow("incomeTaxAndClass4NicsCharged", sa302Data.flatMap(_.incomeTaxAndClass4NicsDue), bold = true),
         amountRow("incomeTaxAndClass2NicsAndClass4NicsCharged", sa302Data.flatMap(_.incomeTaxAndClass2NicsAndClass4NicsDue), bold = true),
-        amountRow("totalIncomeTaxDue", sa302Data.flatMap(_.totalIncomeTaxDue), bold = true)
+        amountRow("incomeTaxDue", sa302Data.flatMap(_.incomeTaxDue), bold = true)
       ).flatten
     } else {
       Seq.empty

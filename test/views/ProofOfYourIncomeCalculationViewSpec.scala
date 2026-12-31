@@ -438,8 +438,8 @@ class ProofOfYourIncomeCalculationViewSpec extends ViewSpec {
     nicPart2Table.select("> tbody > tr:nth-child(9) > td:nth-child(4)").text shouldBe "£2,150.00"
 
     nicPart2Table.select("> tbody > tr:nth-child(10) > td:nth-child(1)") hasClass "govuk-table__cell govuk-table__cell govuk-!-font-weight-bold"
-    nicPart2Table.select("> tbody > tr:nth-child(10) > td:nth-child(1)").text shouldBe messages("proof-of-your-income.calculation.table.gainsOnLifePolicies.totalIncomeTaxDue")
-    nicPart2Table.select("> tbody > tr:nth-child(10) > td:nth-child(4)").text shouldBe "£64,500.00"
+    nicPart2Table.select("> tbody > tr:nth-child(10) > td:nth-child(1)").text shouldBe messages("proof-of-your-income.calculation.table.gainsOnLifePolicies.incomeTaxDue")
+    nicPart2Table.select("> tbody > tr:nth-child(10) > td:nth-child(4)").text shouldBe "£1,800.12"
 
     // Tax deducted section
     val taxDeductedTable: Element = document.selectById("tax-deducted-table")
